@@ -1,6 +1,7 @@
 name: nea-news
-# 阶段 3 新增（D-028）：每小时 :30 读 lumen 已发布的公开 RSS，解析后推 core-ingest。
-# hub 没有这个任务、dispatcher 还没接管，影子期先用 cron 跑；切调度时改由 core-dispatcher 派发。
+# 阶段 3 新增（D-028），D-036 已停定时：rss.xlat.kdns.fr 不存在，公开 RSS 未发布；
+# 只留手动触发。NEA 新闻改由 VM 每小时 cron（nea-bridge）从旧 yarr D1 经 ingest 桥接，
+# 直到阶段 7 nea-web 发布公开 RSS。
 on:
   workflow_dispatch:
 permissions:
