@@ -13,7 +13,7 @@ function parseSourcesYaml(text) {
   let cur = null;
   for (const line of text.split("\n")) {
     if (line.trim().startsWith("#") || !line.trim()) continue;
-    const head = line.match(/^-\s+source_key:\s*(.+?)\s*$/);
+    const head = line.match(/^\s*-\s+source_key:\s*(.+?)\s*$/);
     if (head) {
       cur = { source_key: head[1].replace(/^['"]|['"]$/g, "") };
       sources.push(cur);
@@ -32,6 +32,7 @@ function parseSourcesYaml(text) {
 
 const SOURCES = parseSourcesYaml(readFileSync(new URL("./sources.yaml", import.meta.url), "utf8"))
   .filter((s) => s.source_key && s.source_key !== "nea-news" && s.feed_url);
+if (!SOURCES.length) { console.log("no sources in sources.yaml"); process.exit(1); } // 空源绝不能算成功（0/0 假成功）
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 const URL_ = process.env.PUSH_URL, KEY = process.env.PUSH_KEY;
 const TOKEN = process.env.YARR_INGEST_TOKEN;
