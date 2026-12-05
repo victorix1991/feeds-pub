@@ -7,7 +7,7 @@ import { parseRss, postBatches } from "./ingest.mjs";
 const TOKEN = process.env.YARR_INGEST_TOKEN;
 if (!TOKEN) { console.log("missing config"); process.exit(1); }
 const yaml = readFileSync(new URL("./sources.yaml", import.meta.url), "utf8");
-const block = yaml.split(/^-\s+source_key:\s*nea-news\s*$/m)[1] || "";
+const block = yaml.split(/^\s*-\s+source_key:\s*nea-news\s*$/m)[1] || "";
 const url = (block.match(/^\s+feed_url:\s*(.+?)\s*$/m) || [])[1];
 if (!url) { console.log("nea-news feed_url missing in sources.yaml"); process.exit(1); }
 const r = await fetch(url, { headers: { accept: "application/rss+xml, application/xml, text/xml, */*" }, signal: AbortSignal.timeout(25000) });
