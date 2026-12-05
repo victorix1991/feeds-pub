@@ -1,0 +1,25 @@
+name: nea-news
+# 阶段 3 新增（D-028）：每小时 :30 读 lumen 已发布的公开 RSS，解析后推 core-ingest。
+# hub 没有这个任务、dispatcher 还没接管，影子期先用 cron 跑；切调度时改由 core-dispatcher 派发。
+on:
+  schedule:
+    - cron: "30 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nea-news
+jobs:
+  nea-news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: Install RSS parser
+        run: npm install fast-xml-parser --no-audit --no-fund
+      - name: Push NEA news to ingest
+        env:
+          YARR_INGEST_TOKEN: ${{ secrets.YARR_INGEST_TOKEN }}
+        run: node nea-news.mjs
