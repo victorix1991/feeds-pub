@@ -1,9 +1,7 @@
-// Fetch public RSS feeds, push each one unchanged to the signed legacy endpoint
-// (双写期旧路，PUSH_URL/PUSH_KEY 不变），and push parsed items to core-ingest (新路，D-030).
+// Fetch public RSS feeds and push parsed items to core-ingest（阶段 3 第 5 步起只走新路，旧 yarr /_push/put 已停）。
 // 源定义只认 sources.yaml（一处真相）；nea-news 不走这里，它有自己的 nea-news.yml。
-// 两路 try/catch 独立：旧路失败只记日志不影响新路；新路失败则本趟判失败（exit 1）。
-// Endpoint URL and keys come from repository secrets. Logs print counts only; no feed content is committed.
-import crypto from "node:crypto";
+// 新路失败则本源失败、本趟判失败（exit 1）。
+// Ingest token comes from repository secrets. Logs print counts only; no feed content is committed.
 import { readFileSync } from "node:fs";
 import { parseRss, postBatches } from "./ingest.mjs";
 
@@ -34,10 +32,8 @@ const SOURCES = parseSourcesYaml(readFileSync(new URL("./sources.yaml", import.m
   .filter((s) => s.source_key && s.source_key !== "nea-news" && s.feed_url);
 if (!SOURCES.length) { console.log("no sources in sources.yaml"); process.exit(1); } // 空源绝不能算成功（0/0 假成功）
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
-const URL_ = process.env.PUSH_URL, KEY = process.env.PUSH_KEY;
 const TOKEN = process.env.YARR_INGEST_TOKEN;
-if (!URL_ || !KEY || !TOKEN) { console.log("missing config"); process.exit(1); }
-const key = Buffer.from(KEY, "base64");
+if (!TOKEN) { console.log("missing config"); process.exit(1); }
 async function get(u) {
   for (let a = 1; a <= 2; a++) {
     try {
@@ -48,18 +44,9 @@ async function get(u) {
     await new Promise((s) => setTimeout(s, 3000));
   }
 }
-async function push(feed, xml) {
-  const body = Buffer.from(JSON.stringify({ feed, xml, raw: true }));
-  const ts = Math.floor(Date.now() / 1000);
-  const bh = crypto.createHash("sha256").update(body).digest("hex");
-  const path = new URL(URL_).pathname;
-  const sig = crypto.createHmac("sha256", key).update(ts + "|" + path + "|" + bh).digest("hex");
-  const r = await fetch(URL_, { method: "POST", body, headers: { "content-type": "application/json", "user-agent": UA, "x-push-ts": String(ts), "x-push-sig": sig }, signal: AbortSignal.timeout(30000) });
-  return r.status;
-}
 let ok = 0, n = 0;
 for (const src of SOURCES) {
-  const feed = "ext-" + src.source_key; // 旧路 feed 名保持 ext- 前缀不变
+  const feed = "ext-" + src.source_key;
   n++;
   let xml;
   try {
@@ -70,9 +57,6 @@ for (const src of SOURCES) {
   }
   const count = (xml.match(/<item[\s>]|<entry[\s>]/g) || []).length;
   if (!/<(rss|feed|rdf:RDF)[\s>]/.test(xml) || !count) { console.log(feed, "bad feed"); continue; }
-  // 旧路：失败只记日志，不影响新路。
-  let oldSt = null;
-  try { oldSt = await push(feed, xml); } catch (e) { console.log(feed, "legacy push error", String(e.message || e).slice(0, 60)); }
   // 新路：失败记为本源失败。
   let newNote = "";
   try {
@@ -84,7 +68,7 @@ for (const src of SOURCES) {
   } catch (e) {
     newNote = "ingest fail " + String(e.message || e).slice(0, 120);
   }
-  console.log(feed, count, "items, legacy push", oldSt === 200 ? "ok" : "fail " + oldSt, "|", newNote);
+  console.log(feed, count, "items |", newNote);
 }
 console.log(`${ok}/${n} feeds ok (new road)`);
 process.exit(ok === n ? 0 : 1);
