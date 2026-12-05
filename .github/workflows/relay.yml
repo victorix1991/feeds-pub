@@ -14,8 +14,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: "20" }
+      - name: Install RSS parser
+        run: npm install fast-xml-parser --no-audit --no-fund
       - name: Relay feeds
         env:
           PUSH_URL: ${{ secrets.PUSH_URL }}
           PUSH_KEY: ${{ secrets.PUSH_KEY }}
+          YARR_INGEST_TOKEN: ${{ secrets.YARR_INGEST_TOKEN }}
         run: node relay.mjs

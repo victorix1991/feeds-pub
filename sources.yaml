@@ -1,0 +1,33 @@
+# feeds-pub 源定义（一处真相，D-027）。改源 = 改这里 + PR；yarr-db sources 表种子跟着改。
+# relay.yml 只推下面 5 个 ext 源（旧路 feed 名 = ext-<source_key>）；nea-news 走 nea-news.yml。
+sources:
+  - source_key: sspai
+    title: 少数派
+    category: 科技
+    max_items: 200
+    feed_url: http://sspai.me/feed
+  - source_key: ifanr
+    title: 爱范儿
+    category: 科技
+    max_items: 200
+    feed_url: http://www.ifanr.com/feed
+  - source_key: apprcn
+    title: 反斗限免
+    category: 科技
+    max_items: 200
+    feed_url: http://free.apprcn.com/feed/
+  - source_key: appinn
+    title: 小众软件
+    category: 科技
+    max_items: 200
+    feed_url: http://feed.appinn.com/
+  - source_key: ruyo
+    title: 如有乐享
+    category: 科技
+    max_items: 200
+    feed_url: https://51.ruyo.net/feed
+  - source_key: nea-news
+    title: 国家能源局新闻
+    category: 能源局
+    max_items: 0
+    feed_url: https://rss.xlat.kdns.fr/nea-news.xml
