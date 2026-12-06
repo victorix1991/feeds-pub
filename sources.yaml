@@ -30,4 +30,4 @@ sources:
     title: 国家能源局新闻
     category: 能源局
     max_items: 0
-    feed_url: https://rss.xlat.kdns.fr/nea-news.xml
+    feed_url: https://nea.xlat.kdns.fr/news.xml
