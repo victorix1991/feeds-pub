@@ -1,8 +1,7 @@
 name: yt-live
-# Hourly: build the YouTube live list, commit it (ytlive.m3u + yt-state.json) and also
-# hand it to a signed endpoint (URL/key from secrets). 过渡期双发：提交 + 签名推送都保留。
-# 2026-12-13 合规 D-110（YouTube 直播迁 A 号）：改为提交文件，pushes to B 号停后另单去掉。
-# Logs print counts only; secrets are never logged.
+# Hourly: build the YouTube live list and commit it (ytlive.m3u + yt-state.json).
+# 2026-12-13 合规 D-110 第二步（B 号 youtube 将停）：只提交文件，不再签名推送（无双发）。
+# Logs print counts only.
 on:
   # schedule removed 2026-11-23: GitHub schedule never fired here; the status hub dispatches this (workflow_dispatch)
   workflow_dispatch:
@@ -19,10 +18,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: "20" }
-      - name: Build and push
-        env:
-          YT_URL: ${{ secrets.YT_URL }}
-          YT_PUSH: ${{ secrets.YT_PUSH }}
+      - name: Build
         run: node yt_build.mjs
       - name: Commit ytlive.m3u
         run: |

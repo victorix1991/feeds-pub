@@ -1,22 +1,10 @@
 // GENERATED from the youtube Worker build code (Muse 2026-11-23). Do not edit here.
-// Builds the YouTube live m3u and pushes it to a signed endpoint. URL and key come from secrets.
+// Builds the YouTube live m3u and writes it into the repo (ytlive.m3u + yt-state.json) for Actions to commit.
 // Prints counts only.
-// 2026-12-13 (合规 D-110, YouTube 直播迁 A 号, 过渡期双发): 构建成功且 n>0 时同时把列表写进仓库
-// (ytlive.m3u + yt-state.json) 供 Actions 提交;签名推送 /_push/live 照旧保留, B 号停后另单去掉。
-import crypto from "node:crypto";
+// 2026-12-13 (合规 D-110 第二步, B 号 youtube 将停): 只提交文件, 不再向签名端点推送; prev 只读本地 yt-state.json。
 import fs from "node:fs";
-const BASE = (process.env.YT_URL || "").replace(/\/+$/, "");
-const KEY = Buffer.from(process.env.YT_PUSH || "", "base64");
-if (!BASE || KEY.length !== 32) { console.log("missing config"); process.exit(1); }
-async function signed(method, path, body = "") {
-  const ts = Math.floor(Date.now() / 1000);
-  const bh = crypto.createHash("sha256").update(body).digest("hex");
-  const sig = crypto.createHmac("sha256", KEY).update(`${ts}|${path}|${bh}`).digest("hex");
-  const r = await fetch(BASE + path, { method, headers: { "x-yt-ts": String(ts), "x-yt-sig": sig, "content-type": "application/json" }, body: method === "POST" ? body : undefined, signal: AbortSignal.timeout(30000) });
-  return { status: r.status, text: await r.text() };
-}
 const YTL = {
-  TTL: 1800,  // 30 min. 2026-11-23 19:4x: GitHub Actions (public repo feeds-pub, hourly) builds and pushes via /_push/live;
+  TTL: 1800,  // 30 min. 2026-11-23 19:4x: GitHub Actions (public repo feeds-pub, hourly) builds the list and commits it;
               // hub yt-warm (every 20 min) only rebuilds here when the pushed copy is > 70 min old (fallback).
   KV: "yt-live-m3u-v3",
   KEEP_MS: 3 * 86400 * 1000,
@@ -204,7 +192,7 @@ async function ytlBuild(env) {
 }
 
 // 提交用产物：m3u 写 ytlive.m3u，状态写 yt-state.json。只打计数/路径，不打内容。
-// 抽成纯函数便于离线自检；n===0 时一律不写（调用方在此之前已 exit 1）。
+// （n===0 时一律不写；主流程在此之前已 exit 1。）
 export function ytlCommitArtifacts(built, n, dir = ".", log = console.log) {
   if (!(n > 0)) { log("commit skipped n=0"); return false; }
   fs.writeFileSync(`${dir}/ytlive.m3u`, built.m3u);
@@ -213,7 +201,7 @@ export function ytlCommitArtifacts(built, n, dir = ".", log = console.log) {
   return true;
 }
 
-// 上次的 KV 状态：优先读本地 yt-state.json（存在且是合法 JSON 对象时），否则走签名 GET /_push/state。
+// 上次的状态：只读本地 yt-state.json（存在且是合法 JSON 对象时），否则返回 null。
 export function ytlReadLocalState(dir = ".", readFileSync = fs.readFileSync) {
   try {
     const s = readFileSync(`${dir}/yt-state.json`, "utf8");
@@ -224,27 +212,15 @@ export function ytlReadLocalState(dir = ".", readFileSync = fs.readFileSync) {
 }
 
 const t0 = Date.now();
-let prev = ytlReadLocalState();
-let prevSrc = prev ? "local" : "remote";
-if (!prev) {
-  prev = {};
-  try { const s = await signed("GET", "/_push/state"); if (s.status === 200) prev = JSON.parse(s.text); else console.log("state", s.status); } catch (e) { console.log("state fail"); }
-} else {
-  console.log(`state local keys=${Object.keys(prev).length}`);
-}
+let prev = ytlReadLocalState() || {};
+console.log(`state local keys=${Object.keys(prev).length}`);
 const env = { YT_KV: { get: async () => prev } };
 const built = await ytlBuild(env);
 const n = (built.m3u.match(/^#EXTINF/gm) || []).length;
 const st = built.stat;
 console.log(`built n=${n} fresh=${st.fresh} kept=${st.kept} missing=${st.missing.length} queries ok=${st.ok}/${st.queries} retried=${st.retried} ${((Date.now() - t0) / 1000).toFixed(1)}s`);
-// 2026-11-28 手改：一次没取到任何频道时不要把空列表推进 KV（会把上一份好数据覆盖掉 70 分钟），
-// 保留旧值并 exit 1，让 hub 看到失败、yt-warm 在 70 分钟后走 Worker 自建兜底。
-if (n === 0) { console.log("no entries, keep previous KV"); process.exit(1); }
+// 一次没取到任何频道时不要写文件（会把上一份提交的好数据覆盖掉），
+// 保留上一份已提交的 ytlive.m3u / yt-state.json 不动并 exit 1，让上游看到失败。
+if (n === 0) { console.log("no entries, keep previous commit"); process.exit(1); }
 ytlCommitArtifacts(built, n);
-let ps = 0;
-try {
-  const p = await signed("POST", "/_push/live", JSON.stringify({ m3u: built.m3u, state: built.state }));
-  ps = p.status;
-} catch (e) { console.log("push error"); }
-console.log("push", ps, `prev=${prevSrc}`);
-process.exit(ps === 200 ? 0 : 1);
+process.exit(0);
