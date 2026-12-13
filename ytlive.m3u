@@ -31,8 +31,10 @@ https://www.youtube.com/watch?v=qZ1sr-gvc54
 https://www.youtube.com/watch?v=pofUZ9aMAK4
 #EXTINF:-1 tvg-name="Vidol TV" tvg-logo="https://i.ytimg.com/vi/LbA6ncKcUX0/hqdefault.jpg" group-title="马拉松",Vidol TV
 https://www.youtube.com/watch?v=LbA6ncKcUX0
-#EXTINF:-1 tvg-name="終極系列" tvg-logo="https://i.ytimg.com/vi/_XrgiTb4B40/hqdefault.jpg" group-title="马拉松",終極系列
+#EXTINF:-1 tvg-name="終極系列 1" tvg-logo="https://i.ytimg.com/vi/_XrgiTb4B40/hqdefault.jpg" group-title="马拉松",終極系列 1
 https://www.youtube.com/watch?v=_XrgiTb4B40
+#EXTINF:-1 tvg-name="終極系列 2" tvg-logo="https://i.ytimg.com/vi/HKDuzWlyGts/hqdefault.jpg" group-title="马拉松",終極系列 2
+https://www.youtube.com/watch?v=HKDuzWlyGts
 #EXTINF:-1 tvg-name="華視綜藝" tvg-logo="https://i.ytimg.com/vi/0ePhPlTJbGo/hqdefault.jpg" group-title="马拉松",華視綜藝
 https://www.youtube.com/watch?v=0ePhPlTJbGo
 #EXTINF:-1 tvg-name="中国达人秀 24/7" tvg-logo="https://i.ytimg.com/vi/sfoFFg4mvAg/hqdefault.jpg" group-title="大陆其他",中国达人秀 24/7
