@@ -1,6 +1,8 @@
 // GENERATED from the youtube Worker build code (Muse 2026-11-23). Do not edit here.
 // Builds the YouTube live m3u and pushes it to a signed endpoint. URL and key come from secrets.
-// Prints counts only. The list itself is never committed.
+// Prints counts only.
+// 2026-12-13 (合规 D-110, YouTube 直播迁 A 号, 过渡期双发): 构建成功且 n>0 时同时把列表写进仓库
+// (ytlive.m3u + yt-state.json) 供 Actions 提交;签名推送 /_push/live 照旧保留, B 号停后另单去掉。
 import crypto from "node:crypto";
 import fs from "node:fs";
 const BASE = (process.env.YT_URL || "").replace(/\/+$/, "");
@@ -201,10 +203,35 @@ async function ytlBuild(env) {
   return { m3u: lines.join("\n") + "\n", state, stat: { fresh, kept, missing, queries: queries.length, ok: Object.values(res).filter(Boolean).length, retried: failed.length, errors: errs } };
 }
 
+// 提交用产物：m3u 写 ytlive.m3u，状态写 yt-state.json。只打计数/路径，不打内容。
+// 抽成纯函数便于离线自检；n===0 时一律不写（调用方在此之前已 exit 1）。
+export function ytlCommitArtifacts(built, n, dir = ".", log = console.log) {
+  if (!(n > 0)) { log("commit skipped n=0"); return false; }
+  fs.writeFileSync(`${dir}/ytlive.m3u`, built.m3u);
+  fs.writeFileSync(`${dir}/yt-state.json`, JSON.stringify(built.state));
+  log(`commit artifacts n=${n} files=2`);
+  return true;
+}
+
+// 上次的 KV 状态：优先读本地 yt-state.json（存在且是合法 JSON 对象时），否则走签名 GET /_push/state。
+export function ytlReadLocalState(dir = ".", readFileSync = fs.readFileSync) {
+  try {
+    const s = readFileSync(`${dir}/yt-state.json`, "utf8");
+    const o = JSON.parse(s);
+    if (!o || typeof o !== "object" || Array.isArray(o)) return null;
+    return o;
+  } catch (e) { return null; }
+}
 
 const t0 = Date.now();
-let prev = {};
-try { const s = await signed("GET", "/_push/state"); if (s.status === 200) prev = JSON.parse(s.text); else console.log("state", s.status); } catch (e) { console.log("state fail"); }
+let prev = ytlReadLocalState();
+let prevSrc = prev ? "local" : "remote";
+if (!prev) {
+  prev = {};
+  try { const s = await signed("GET", "/_push/state"); if (s.status === 200) prev = JSON.parse(s.text); else console.log("state", s.status); } catch (e) { console.log("state fail"); }
+} else {
+  console.log(`state local keys=${Object.keys(prev).length}`);
+}
 const env = { YT_KV: { get: async () => prev } };
 const built = await ytlBuild(env);
 const n = (built.m3u.match(/^#EXTINF/gm) || []).length;
@@ -213,10 +240,11 @@ console.log(`built n=${n} fresh=${st.fresh} kept=${st.kept} missing=${st.missing
 // 2026-11-28 手改：一次没取到任何频道时不要把空列表推进 KV（会把上一份好数据覆盖掉 70 分钟），
 // 保留旧值并 exit 1，让 hub 看到失败、yt-warm 在 70 分钟后走 Worker 自建兜底。
 if (n === 0) { console.log("no entries, keep previous KV"); process.exit(1); }
+ytlCommitArtifacts(built, n);
 let ps = 0;
 try {
   const p = await signed("POST", "/_push/live", JSON.stringify({ m3u: built.m3u, state: built.state }));
   ps = p.status;
 } catch (e) { console.log("push error"); }
-console.log("push", ps);
+console.log("push", ps, `prev=${prevSrc}`);
 process.exit(ps === 200 ? 0 : 1);

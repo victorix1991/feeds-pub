@@ -1,11 +1,13 @@
 name: yt-live
-# Hourly: build the YouTube live list and hand it to a signed endpoint (URL/key from secrets).
-# Logs print counts only; nothing is committed. If this stops, the endpoint rebuilds the list itself.
+# Hourly: build the YouTube live list, commit it (ytlive.m3u + yt-state.json) and also
+# hand it to a signed endpoint (URL/key from secrets). 过渡期双发：提交 + 签名推送都保留。
+# 2026-12-13 合规 D-110（YouTube 直播迁 A 号）：改为提交文件，pushes to B 号停后另单去掉。
+# Logs print counts only; secrets are never logged.
 on:
   # schedule removed 2026-11-23: GitHub schedule never fired here; the status hub dispatches this (workflow_dispatch)
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: yt-live
   cancel-in-progress: true
@@ -15,9 +17,6 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-        with:
-          sparse-checkout: yt_build.mjs
-          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with: { node-version: "20" }
       - name: Build and push
@@ -25,3 +24,27 @@ jobs:
           YT_URL: ${{ secrets.YT_URL }}
           YT_PUSH: ${{ secrets.YT_PUSH }}
         run: node yt_build.mjs
+      - name: Commit ytlive.m3u
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ytlive.m3u yt-state.json
+          if git diff --cached --quiet; then
+            echo "no changes"
+            exit 0
+          fi
+          n=$(grep -c '^#EXTINF' ytlive.m3u || true)
+          if [ -n "${n:-}" ] && [ "$n" -gt 0 ] 2>/dev/null; then
+            msg="yt-live: update $n entries"
+          else
+            msg="yt-live: update list"
+          fi
+          git commit -m "$msg"
+          git push
+      - name: Purge jsDelivr
+        continue-on-error: true
+        run: |
+          for p in ytlive.m3u yt-state.json; do
+            curl -fsS "https://purge.jsdelivr.net/gh/${{ github.repository }}@${{ github.ref_name }}/$p" || true
+          done
