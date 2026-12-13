@@ -7,10 +7,10 @@ https://www.youtube.com/watch?v=fMbq8IaIDxk
 https://www.youtube.com/watch?v=0i7n3r01L2U
 #EXTINF:-1 tvg-name="CGTN Europe" tvg-logo="https://i.ytimg.com/vi/8aw1QnkbgRU/hqdefault.jpg" group-title="央视",CGTN Europe
 https://www.youtube.com/watch?v=8aw1QnkbgRU
-#EXTINF:-1 tvg-name="CCTV电视剧 1" tvg-logo="https://i.ytimg.com/vi/VaTLqXjEz0k/hqdefault.jpg" group-title="马拉松",CCTV电视剧 1
-https://www.youtube.com/watch?v=VaTLqXjEz0k
-#EXTINF:-1 tvg-name="CCTV电视剧 2" tvg-logo="https://i.ytimg.com/vi/t4IqvJ9eMI0/hqdefault.jpg" group-title="马拉松",CCTV电视剧 2
+#EXTINF:-1 tvg-name="CCTV电视剧 1" tvg-logo="https://i.ytimg.com/vi/t4IqvJ9eMI0/hqdefault.jpg" group-title="马拉松",CCTV电视剧 1
 https://www.youtube.com/watch?v=t4IqvJ9eMI0
+#EXTINF:-1 tvg-name="CCTV电视剧 2" tvg-logo="https://i.ytimg.com/vi/VaTLqXjEz0k/hqdefault.jpg" group-title="马拉松",CCTV电视剧 2
+https://www.youtube.com/watch?v=VaTLqXjEz0k
 #EXTINF:-1 tvg-name="CCTV电视剧 3" tvg-logo="https://i.ytimg.com/vi/clQL5keqAEQ/hqdefault.jpg" group-title="马拉松",CCTV电视剧 3
 https://www.youtube.com/watch?v=clQL5keqAEQ
 #EXTINF:-1 tvg-name="乐视视频" tvg-logo="https://i.ytimg.com/vi/EYWCfX0lNiA/hqdefault.jpg" group-title="马拉松",乐视视频
@@ -23,17 +23,15 @@ https://www.youtube.com/watch?v=2nhLErwKwbw
 https://www.youtube.com/watch?v=xqA16bdTjmU
 #EXTINF:-1 tvg-name="龍華電視" tvg-logo="https://i.ytimg.com/vi/h3A3Yo2GGiU/hqdefault.jpg" group-title="马拉松",龍華電視
 https://www.youtube.com/watch?v=h3A3Yo2GGiU
-#EXTINF:-1 tvg-name="中視經典戲劇 1" tvg-logo="https://i.ytimg.com/vi/qZ1sr-gvc54/hqdefault.jpg" group-title="马拉松",中視經典戲劇 1
-https://www.youtube.com/watch?v=qZ1sr-gvc54
-#EXTINF:-1 tvg-name="中視經典戲劇 2" tvg-logo="https://i.ytimg.com/vi/FN_CQ2A5rPo/hqdefault.jpg" group-title="马拉松",中視經典戲劇 2
+#EXTINF:-1 tvg-name="中視經典戲劇 1" tvg-logo="https://i.ytimg.com/vi/FN_CQ2A5rPo/hqdefault.jpg" group-title="马拉松",中視經典戲劇 1
 https://www.youtube.com/watch?v=FN_CQ2A5rPo
+#EXTINF:-1 tvg-name="中視經典戲劇 2" tvg-logo="https://i.ytimg.com/vi/qZ1sr-gvc54/hqdefault.jpg" group-title="马拉松",中視經典戲劇 2
+https://www.youtube.com/watch?v=qZ1sr-gvc54
 #EXTINF:-1 tvg-name="八大劇樂部" tvg-logo="https://i.ytimg.com/vi/pofUZ9aMAK4/hqdefault.jpg" group-title="马拉松",八大劇樂部
 https://www.youtube.com/watch?v=pofUZ9aMAK4
-#EXTINF:-1 tvg-name="Vidol TV" tvg-logo="https://i.ytimg.com/vi/Z0Nz1cAAUIY/hqdefault.jpg" group-title="马拉松",Vidol TV
-https://www.youtube.com/watch?v=Z0Nz1cAAUIY
-#EXTINF:-1 tvg-name="終極系列 1" tvg-logo="https://i.ytimg.com/vi/HKDuzWlyGts/hqdefault.jpg" group-title="马拉松",終極系列 1
-https://www.youtube.com/watch?v=HKDuzWlyGts
-#EXTINF:-1 tvg-name="終極系列 2" tvg-logo="https://i.ytimg.com/vi/_XrgiTb4B40/hqdefault.jpg" group-title="马拉松",終極系列 2
+#EXTINF:-1 tvg-name="Vidol TV" tvg-logo="https://i.ytimg.com/vi/LbA6ncKcUX0/hqdefault.jpg" group-title="马拉松",Vidol TV
+https://www.youtube.com/watch?v=LbA6ncKcUX0
+#EXTINF:-1 tvg-name="終極系列" tvg-logo="https://i.ytimg.com/vi/_XrgiTb4B40/hqdefault.jpg" group-title="马拉松",終極系列
 https://www.youtube.com/watch?v=_XrgiTb4B40
 #EXTINF:-1 tvg-name="華視綜藝" tvg-logo="https://i.ytimg.com/vi/0ePhPlTJbGo/hqdefault.jpg" group-title="马拉松",華視綜藝
 https://www.youtube.com/watch?v=0ePhPlTJbGo
