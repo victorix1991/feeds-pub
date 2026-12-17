@@ -21,10 +21,8 @@ https://www.youtube.com/watch?v=uuxP8pEyKDw
 https://www.youtube.com/watch?v=2nhLErwKwbw
 #EXTINF:-1 tvg-name="GC影视" tvg-logo="https://i.ytimg.com/vi/xqA16bdTjmU/hqdefault.jpg" group-title="马拉松",GC影视
 https://www.youtube.com/watch?v=xqA16bdTjmU
-#EXTINF:-1 tvg-name="中視經典戲劇 1" tvg-logo="https://i.ytimg.com/vi/FN_CQ2A5rPo/hqdefault.jpg" group-title="马拉松",中視經典戲劇 1
+#EXTINF:-1 tvg-name="中視經典戲劇" tvg-logo="https://i.ytimg.com/vi/FN_CQ2A5rPo/hqdefault.jpg" group-title="马拉松",中視經典戲劇
 https://www.youtube.com/watch?v=FN_CQ2A5rPo
-#EXTINF:-1 tvg-name="中視經典戲劇 2" tvg-logo="https://i.ytimg.com/vi/qZ1sr-gvc54/hqdefault.jpg" group-title="马拉松",中視經典戲劇 2
-https://www.youtube.com/watch?v=qZ1sr-gvc54
 #EXTINF:-1 tvg-name="八大劇樂部" tvg-logo="https://i.ytimg.com/vi/pofUZ9aMAK4/hqdefault.jpg" group-title="马拉松",八大劇樂部
 https://www.youtube.com/watch?v=pofUZ9aMAK4
 #EXTINF:-1 tvg-name="Vidol TV" tvg-logo="https://i.ytimg.com/vi/Z0Nz1cAAUIY/hqdefault.jpg" group-title="马拉松",Vidol TV
@@ -89,8 +87,8 @@ https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a44
 https://www.youtube.com/watch?v=vOTiJkg1voo
 #EXTINF:-1 tvg-name="CBS News 24/7（官方直连）" group-title="国际",CBS News 24/7（官方直连）
 https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8
-#EXTINF:-1 tvg-name="NBC News NOW" tvg-logo="https://i.ytimg.com/vi/xjkCRAqEJ0Y/hqdefault.jpg" group-title="国际",NBC News NOW
-https://www.youtube.com/watch?v=xjkCRAqEJ0Y
+#EXTINF:-1 tvg-name="NBC News NOW" tvg-logo="https://i.ytimg.com/vi/rUIBfI8AZxM/hqdefault.jpg" group-title="国际",NBC News NOW
+https://www.youtube.com/watch?v=rUIBfI8AZxM
 #EXTINF:-1 tvg-name="LiveNOW from FOX" tvg-logo="https://i.ytimg.com/vi/C96oohpWBGw/hqdefault.jpg" group-title="国际",LiveNOW from FOX
 https://www.youtube.com/watch?v=C96oohpWBGw
 #EXTINF:-1 tvg-name="ABC News Live (US)" tvg-logo="https://i.ytimg.com/vi/36Ml58t81Lw/hqdefault.jpg" group-title="国际",ABC News Live (US)
