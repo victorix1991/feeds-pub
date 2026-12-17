@@ -1,5 +1,5 @@
 name: douban
-# Every 3 hours (dispatched by the status hub): build the Douban recommend bundle for the TVBox T4 page.
+# Every 3 hours on the hour (dispatched by core-dispatcher): build the Douban recommend bundle for the TVBox T4 page.
 # Commits douban/bundle.json only when validation passes and content changed; then purges jsDelivr.
 on:
   workflow_dispatch:

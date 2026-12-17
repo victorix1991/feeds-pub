@@ -1,9 +1,7 @@
 name: nea-news
 # 阶段 7.1 切换（2026-12-06，D-074）：读 nea-web 公开 /news.xml（sources.yaml），推 core-ingest；
-# 替换 VM nea-bridge 桥接（已停用）。每小时 :30 跑；不访问能源局网站。
+# 替换 VM nea-bridge 桥接（已停用）。由 core-dispatcher 每小时 :30 派发（workflow_dispatch）；不访问能源局网站。
 on:
-  schedule:
-    - cron: "30 * * * *"
   workflow_dispatch:
 permissions:
   contents: read

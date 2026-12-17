@@ -3,7 +3,7 @@ name: yt-live
 # 2026-12-13 合规 D-110 第二步（B 号 youtube 将停）：只提交文件，不再签名推送（无双发）。
 # Logs print counts only.
 on:
-  # schedule removed 2026-11-23: GitHub schedule never fired here; the status hub dispatches this (workflow_dispatch)
+  # schedule removed 2026-11-23: GitHub schedule never fired here; core-dispatcher dispatches this hourly at :40 (workflow_dispatch)
   workflow_dispatch:
 permissions:
   contents: write

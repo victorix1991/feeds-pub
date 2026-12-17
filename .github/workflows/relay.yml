@@ -1,6 +1,6 @@
 name: relay
 on:
-  # schedule removed 2026-11-23: GitHub schedule never fired here; the status hub dispatches this (workflow_dispatch)
+  # schedule removed 2026-11-23: GitHub schedule never fired here; core-dispatcher dispatches this (workflow_dispatch)
   workflow_dispatch:
 permissions:
   contents: read
