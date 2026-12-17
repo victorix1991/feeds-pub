@@ -45,7 +45,13 @@ check("A2 JSON 合法", cfg && typeof cfg === "object");
 for (const k of ["sites", "lives", "parses", "flags", "doh", "rules", "hosts", "ads", "spider"]) check(`A3 字段 ${k}`, k in cfg);
 check("A4 sites >= 15", cfg.sites.length >= 15, `sites=${cfg.sites.length}`);
 check("A5 lives 4 路", JSON.stringify(cfg.lives.map((l) => l.name)) === JSON.stringify(["live", "YouTube直播", "CM_BJ", "CM_JS"]), JSON.stringify(cfg.lives.map((l) => l.name)));
-check("A6 豆瓣 bundle 走 jsDelivr", cfg.sites[0].api === "https://cdn.jsdelivr.net/gh/victorix1991/feeds-pub@main/douban/bundle.json", cfg.sites[0].api);
+// 豆瓣自建：type=3 + 客户端 JS 爬虫（拆静态 bundle），不再直指 bundle.json
+const dbSite = cfg.sites[0];
+check("A6 豆瓣自建是 type=3 + spider.js + ext=bundle.json", dbSite.key === "豆瓣自建" && dbSite.type === 3 &&
+  dbSite.api === "https://cdn.jsdelivr.net/gh/victorix1991/feeds-pub@main/douban/spider.js" &&
+  dbSite.ext === "https://cdn.jsdelivr.net/gh/victorix1991/feeds-pub@main/douban/bundle.json", JSON.stringify({ type: dbSite.type, api: dbSite.api, ext: dbSite.ext }));
+check("A6b 豆瓣爬虫不挂 nm.jar", dbSite.jar === undefined, String(dbSite.jar));
+check("A6c 无 csp_Douban 站", !cfg.sites.some((s) => /csp_Douban/i.test(String(s.api))));
 check("A7 YouTube 走 worker /yt", cfg.sites.some((s) => s.api === "https://tvbox-web.sine2058.workers.dev/yt"));
 check("A8 无 wallpaper", !("wallpaper" in cfg));
 check("A9 spider 是 nm.jar", typeof cfg.spider === "string" && /nm\.jar$/.test(cfg.spider), cfg.spider);
@@ -144,6 +150,46 @@ const dH = fresh("h");
 fs.writeFileSync(path.join(dH, "tvbox.json"), '{"sites":[{"name":"x"}]}');
 const rH = run(dH);
 check("H1 旧配置站数不足时不误判变动", rH.code === 0, `code=${rH.code}, out=${rH.out.split("\n").slice(-2).join(" | ")}`);
+
+// ---------- I. 豆瓣 spider.js（仓内文件 + 静态 bundle）模拟 req 跑通 home/category
+const SPIDER_JS = path.join(ROOT, "douban/spider.js");
+const BUNDLE_JSON = path.join(ROOT, "douban/bundle.json");
+{
+  const src = fs.readFileSync(SPIDER_JS, "utf8");
+  const bundleText = fs.readFileSync(BUNDLE_JSON, "utf8");
+  const DEFAULT_BUNDLE = "https://cdn.jsdelivr.net/gh/victorix1991/feeds-pub@main/douban/bundle.json";
+  const mk = (extVal, expectedUrl) => {
+    const st = { reqCalls: 0 };
+    const req = (u) => { st.reqCalls++; if (u !== expectedUrl) throw new Error("req url unexpected: " + u); return { content: bundleText }; };
+    const sp = new Function("req", "ext", src + "\n; return __jsEvalReturn();")(req, extVal);
+    return { sp, st };
+  };
+  // ext 传入（bundle 完整 URL）：应优先用 ext，不走 jsDelivr
+  const { sp, st } = mk("https://example.test/local-bundle.json", "https://example.test/local-bundle.json");
+  const home = JSON.parse(sp.home());
+  check("I1 home.class 非空", Array.isArray(home.class) && home.class.length > 0, `class=${home.class.length}`);
+  check("I1b home.list 非空", Array.isArray(home.list) && home.list.length > 0, `list=${home.list.length}`);
+  check("I1c home.filters 对象", home.filters && typeof home.filters === "object");
+  const hv = JSON.parse(sp.homeVod());
+  check("I2 homeVod.list 非空", Array.isArray(hv.list) && hv.list.length > 0, `list=${hv.list.length}`);
+  const cat = JSON.parse(sp.category("hot_movie", 1));
+  check("I3 category('hot_movie',1).list 非空", Array.isArray(cat.list) && cat.list.length > 0, `list=${cat.list.length} total=${cat.total}`);
+  const miss = JSON.parse(sp.category("nope", 99));
+  check("I4 category 缺失页回落空页", miss.page === 99 && miss.pagecount === 1 && miss.limit === 30 && miss.total === 0 && Array.isArray(miss.list) && miss.list.length === 0, JSON.stringify(miss).slice(0, 120));
+  check("I5 缓存：多次调用只 req 一次", st.reqCalls === 1, `reqCalls=${st.reqCalls}`);
+  const d = JSON.parse(sp.detail("msearch:1"));
+  const p = JSON.parse(sp.play("", "msearch:1"));
+  const s = JSON.parse(sp.search("测试", false, 1));
+  check("I6 detail/play/search 返回空结构", Array.isArray(d.list) && d.list.length === 0 && p.url === "" && Array.isArray(s.list) && s.list.length === 0);
+  check("I7 isVideoFormat/manualVideoCheck", sp.isVideoFormat("http://x/a.m3u8") === true && sp.isVideoFormat("http://x/a.jpg") === false && sp.manualVideoCheck() === false);
+  check("I8 无外部模块 import/require", !/\b(require|import)\s*\(/.test(src) && !/cheerio/i.test(src));
+  check("I9 无禁用域名", !/63372321\.xyz|xlat\.kdns\.fr/i.test(src));
+  const keys = ["init", "home", "homeVod", "category", "detail", "play", "search", "isVideoFormat", "manualVideoCheck"];
+  check("I10 __jsEvalReturn 导出九方法", keys.every((k) => typeof sp[k] === "function"));
+  // 不带 ext 时回落默认 jsDelivr bundle 地址
+  const def = mk(undefined, DEFAULT_BUNDLE);
+  check("I11 无 ext 回落默认 jsDelivr bundle", JSON.parse(def.sp.home()).list.length > 0 && def.st.reqCalls === 1);
+}
 
 // ---------- 输出
 console.log(results.join("\n"));
