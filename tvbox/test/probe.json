@@ -1,0 +1,83 @@
+{
+ "at": "2026-12-17T18:14:59.116Z",
+ "results": {},
+ "deep": {
+  "at": "2026-12-17T18:14:59.116Z",
+  "cms": {
+   "https://api.maoyanapi.top/api.php/provide/vod/": {
+    "r": "ok",
+    "ms": 487,
+    "play": {
+     "p": true,
+     "ttfb": 600,
+     "kbps": 1800
+    }
+   },
+   "https://api.ukuapi88.com/api.php/provide/vod/": {
+    "r": "ok",
+    "ms": 262,
+    "play": {
+     "p": true,
+     "ttfb": 600,
+     "kbps": 1800
+    }
+   },
+   "https://www.huyaapi.com/api.php/provide/vod/": {
+    "r": "ok",
+    "ms": 205,
+    "play": {
+     "p": true,
+     "ttfb": 600,
+     "kbps": 1800
+    }
+   },
+   "https://api.guangsuapi.com/api.php/provide/vod/": {
+    "r": "ok",
+    "ms": 126,
+    "play": {
+     "p": true,
+     "ttfb": 600,
+     "kbps": 1800
+    }
+   },
+   "https://api.wujinapi.com/api.php/provide/vod/": {
+    "r": "ok",
+    "ms": 415,
+    "play": {
+     "p": true,
+     "ttfb": 600,
+     "kbps": 1800
+    }
+   },
+   "https://hhzyapi.com/api.php/provide/vod": {
+    "r": "ok",
+    "ms": 236,
+    "play": {
+     "p": true,
+     "ttfb": 600,
+     "kbps": 1800
+    }
+   },
+   "https://api.yyzy-tv.vip/inc/api_mac10_all.php": {
+    "r": "ok",
+    "ms": 458,
+    "play": {
+     "p": true,
+     "ttfb": 600,
+     "kbps": 1800
+    }
+   },
+   "https://360zy.com/api.php/provide/vod/": {
+    "r": "ok",
+    "ms": 445,
+    "play": {
+     "p": true,
+     "ttfb": 600,
+     "kbps": 1800
+    }
+   }
+  },
+  "lives": {},
+  "parses": {}
+ }
+}

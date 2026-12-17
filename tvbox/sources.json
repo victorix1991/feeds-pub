@@ -1,0 +1,8 @@
+{
+ "v": 1,
+ "header": [
+  "# tvbox-asm 上游补充：公开聚合清单（sources.ts 的 EXTRA_SOURCES，现在是空）",
+  "# 每行一个 JSON 配置地址，拼装时按 worker.js collect 的同一套逻辑一层层展开（最多 2 层，上限 80 个）"
+ ],
+ "sources": []
+}
