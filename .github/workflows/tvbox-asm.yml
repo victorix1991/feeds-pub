@@ -1,0 +1,109 @@
+name: tvbox-asm
+
+# tvbox-asm：拼装 tvbox.json + tvbox-asm/CM_BJ.m3u + tvbox-asm/CM_JS.m3u（+ tvbox/state.json）。
+# 触发：push 到 tvbox/probe.json（build.mjs 缺省读取路径 <repo>/tvbox/probe.json，见 build.mjs 第 356 行）；
+#       workflow_dispatch 兜底（核心调度器 / 手动补跑）。
+# 产物：仓根 tvbox.json、tvbox-asm/CM_BJ.m3u、tvbox-asm/CM_JS.m3u、tvbox/state.json。
+# 提交：只在产物有变化时 commit+push（无变化不提交）；build.mjs 硬校验不过退出非 0 → 本步失败、不提交、保旧版。
+# 提交后：purge jsDelivr（@main 与无版本各一条），再回读 jsDelivr 的 tvbox.json 与仓内文件比 sha256，不一致退出非 0。
+# 不使用自定义密钥（只用内置 GITHUB_TOKEN）。日志只打计数与哈希。
+on:
+  push:
+    paths:
+      - "tvbox/probe.json"
+      - "tvbox/build.mjs"
+      - "tvbox/snapshots.json"
+      - "tvbox/sources.json"
+      - ".github/workflows/tvbox-asm.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: tvbox-asm
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Build (tvbox-asm)
+        id: build
+        run: |
+          set -euo pipefail
+          # 硬校验不过 → build.mjs 退出非 0 → 本步失败、后续步骤均不执行（不提交、不 purge）
+          node tvbox/build.mjs
+
+      - name: Commit if changed
+        id: commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tvbox.json tvbox-asm/CM_BJ.m3u tvbox-asm/CM_JS.m3u tvbox/state.json
+          if git diff --cached --quiet; then
+            echo "no changes"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          n=$(node -e 'const c=require("./tvbox.json");console.log("sites="+(c.sites||[]).length+" lives="+(c.lives||[]).length)')
+          git commit -q -m "tvbox-asm: rebuild ($n)"
+          if ! git push; then
+            echo "PUSH_FAILED: branch=${GITHUB_REF_NAME} (产物已提交到本地，未推送；旧版线上未变)"
+            exit 1
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Purge jsDelivr
+        id: purge
+        if: steps.commit.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          for p in \
+            "gh/victorix1991/feeds-pub@main/tvbox.json" \
+            "gh/victorix1991/feeds-pub/tvbox.json" \
+            "gh/victorix1991/feeds-pub@main/tvbox-asm/CM_BJ.m3u" \
+            "gh/victorix1991/feeds-pub/tvbox-asm/CM_BJ.m3u" \
+            "gh/victorix1991/feeds-pub@main/tvbox-asm/CM_JS.m3u" \
+            "gh/victorix1991/feeds-pub/tvbox-asm/CM_JS.m3u"; do
+            echo "purge https://purge.jsdelivr.net/$p"
+            curl -fsS --max-time 60 "https://purge.jsdelivr.net/$p" || echo "purge failed: $p"
+          done
+
+      - name: Verify jsDelivr sha256 (tvbox.json)
+        if: steps.commit.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          REPO="victorix1991/feeds-pub"
+          local_hash=$(sha256sum tvbox.json | awk '{print $1}')
+          cdn_hash=""
+          ok=0
+          for i in 1 2 3 4 5; do
+            rm -f /tmp/cdn-tvbox.json
+            curl -fsS --max-time 60 -H "Cache-Control: no-cache" \
+              "https://cdn.jsdelivr.net/gh/${REPO}@main/tvbox.json" -o /tmp/cdn-tvbox.json || true
+            if [ -s /tmp/cdn-tvbox.json ]; then
+              cdn_hash=$(sha256sum /tmp/cdn-tvbox.json | awk '{print $1}')
+            else
+              cdn_hash="missing"
+            fi
+            echo "try $i local=$local_hash cdn=$cdn_hash"
+            if [ "$cdn_hash" = "$local_hash" ]; then ok=1; break; fi
+            sleep 10
+          done
+          if [ "$ok" != "1" ]; then
+            echo "MISMATCH: jsDelivr tvbox.json sha256 != repo tvbox.json"
+            echo "local=$local_hash"
+            echo "cdn=$cdn_hash"
+            exit 1
+          fi
+          echo "OK: jsDelivr tvbox.json sha256 matches repo ($local_hash)"
