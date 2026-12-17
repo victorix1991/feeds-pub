@@ -22,6 +22,7 @@ import path from "node:path";
 const DEFAULT_HOST = "https://cdn.jsdelivr.net/gh/victorix1991/feeds-pub@main";
 const YT_SEARCH = "https://tvbox-web.sine2058.workers.dev/yt";
 const DOUBAN_BUNDLE = `${DEFAULT_HOST}/douban/bundle.json`;
+const DOUBAN_SPIDER = `${DEFAULT_HOST}/douban/spider.js`;
 const YTLIVE = `${DEFAULT_HOST}/ytlive.m3u`;
 const CM_BJ_URL = `${DEFAULT_HOST}/tvbox-asm/CM_BJ.m3u`;
 const CM_JS_URL = `${DEFAULT_HOST}/tvbox-asm/CM_JS.m3u`;
@@ -173,8 +174,16 @@ function buildConfig(snap, probe, prevState) {
     if (isFixedKey(s)) { /* 固定位站点：首页/YouTube/备用豆瓣，不过滤 */ }
     if (BLACKLIST.some((w) => s.name.includes(w))) continue;
     if (DROP_NAME_RE.test(`${s.name} ${s.key}`) || DROP_API_RE.test(s.api) || DROP_API_BACKUP_RE.test(s.api)) continue;
+    // 豆瓣自建站：type=4 直指静态 bundle 客户端看不到 class/list → 改客户端 JS 爬虫（type=3）拆 bundle
+    if (s.key === "豆瓣自建" || /^__TVBOX_BASE__\/douban$/i.test(s.api) || /\/douban$/i.test(s.api)) {
+      s.type = 3;
+      s.api = DOUBAN_SPIDER;
+      s.ext = DOUBAN_BUNDLE;
+      if (s.searchable === undefined) s.searchable = 0;
+      if (s.quickSearch === undefined) s.quickSearch = 0;
+      if (s.filterable === undefined) s.filterable = 0;
+    }
     // 自引用改写：自家地址按设计换成公开可达地址
-    if (/^__TVBOX_BASE__\/douban$/i.test(s.api) || /\/douban$/i.test(s.api)) s.api = DOUBAN_BUNDLE;
     else if (/^__TVBOX_BASE__\/yt$/i.test(s.api) || /\/yt$/i.test(s.api)) s.api = YT_SEARCH;
     if (typeof s.ext === "string" && s.ext.startsWith("__TVBOX_BASE__")) s.ext = s.ext.replace("__TVBOX_BASE__", DEFAULT_HOST);
     if (typeof s.jar === "string" && s.jar.startsWith("__TVBOX_BASE__")) s.jar = s.jar.replace("__TVBOX_BASE__", DEFAULT_HOST);
@@ -183,6 +192,8 @@ function buildConfig(snap, probe, prevState) {
   }
   sites.forEach((x) => {
     if (x.type === 3 && typeof x.jar === "string") x.jar = SPIDER;
+    // 豆瓣爬虫是纯 JS（QuickJS 3 格式），不挂 nm.jar
+    if (x.key === "豆瓣自建" && x.type === 3 && x.api === DOUBAN_SPIDER) delete x.jar;
   });
   if (skipped.length) log("跳过站点:", skipped.join(", "));
 
