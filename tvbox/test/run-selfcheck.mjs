@@ -46,7 +46,7 @@ for (const k of ["sites", "lives", "parses", "flags", "doh", "rules", "hosts", "
 check("A4 sites >= 15", cfg.sites.length >= 15, `sites=${cfg.sites.length}`);
 check("A5 lives 4 路", JSON.stringify(cfg.lives.map((l) => l.name)) === JSON.stringify(["live", "YouTube直播", "CM_BJ", "CM_JS"]), JSON.stringify(cfg.lives.map((l) => l.name)));
 // 豆瓣自建：type=4 直读静态 home.json（单页 全部推荐），不再走 spider.js / bundle.json
-const DB_HOME = "https://cdn.jsdelivr.net/gh/victorix1991/feeds-pub@main/douban/home.json";
+const DB_HOME = "https://gcore.jsdelivr.net/gh/victorix1991/feeds-pub@main/douban/home.json";
 const dbSite = cfg.sites[0];
 check("A6 豆瓣自建是 type=4 + api=douban/home.json", dbSite.key === "豆瓣自建" && dbSite.type === 4 &&
   dbSite.api === DB_HOME, JSON.stringify({ type: dbSite.type, api: dbSite.api, ext: dbSite.ext }));
@@ -61,6 +61,7 @@ check("A6g 豆瓣 10 分类站齐全 type=4 直读 cat/<tid>.json", DB_CATS.ever
   const st = cfg.sites.find((s) => s.key === `豆瓣-${tid}`);
   return st && st.type === 4 && st.api.endsWith(`/douban/cat/${tid}.json`) && !("ext" in st) && !("jar" in st);
 }), cfg.sites.filter((s) => String(s.key).startsWith("豆瓣-")).map((s) => s.key).join(","));
+check("A6h 豆瓣分类单站 type=3 spider.py", cfg.sites.some((s) => s.key === "豆瓣分类" && s.type === 3 && s.api.endsWith("/douban/spider.py")));
 check("A7 YouTube 走 worker /yt", cfg.sites.some((s) => s.api === "https://tvbox-web.sine2058.workers.dev/yt"));
 check("A8 无 wallpaper", !("wallpaper" in cfg));
 check("A9 spider 是 nm.jar", typeof cfg.spider === "string" && /nm\.jar$/.test(cfg.spider), cfg.spider);
