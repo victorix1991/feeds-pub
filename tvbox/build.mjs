@@ -19,7 +19,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const DEFAULT_HOST = "https://cdn.jsdelivr.net/gh/victorix1991/feeds-pub@main";
+const DEFAULT_HOST = "https://gcore.jsdelivr.net/gh/victorix1991/feeds-pub@main";
 const YT_SEARCH = "https://tvbox-web.sine2058.workers.dev/yt";
 // 豆瓣自建：TVBox type=4 直读静态页。静态文件无法按 ?ac=videolist&t= 查询分流，
 // 故全部推荐 home.json 一站 + 每分类 cat/<tid>.json 一站，分类齐全。
