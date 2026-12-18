@@ -1,6 +1,7 @@
 name: douban
-# Every 3 hours on the hour (dispatched by core-dispatcher): build the Douban recommend bundle for the TVBox T4 page.
-# Commits douban/bundle.json only when validation passes and content changed; then purges jsDelivr.
+# Every 3 hours on the hour (dispatched by core-dispatcher): build the Douban recommend bundle
+# (douban/bundle.json) plus the TVBox type=4 home page (douban/home.json) for the Douban T4 page.
+# Commits both files only when validation passes and content changed; then purges jsDelivr.
 on:
   workflow_dispatch:
 permissions:
@@ -16,18 +17,23 @@ jobs:
       - uses: actions/checkout@v4
       - name: Generate
         id: gen
-        run: python3 douban_gen.py douban/bundle.json
+        run: |
+          set -euo pipefail
+          python3 douban_gen.py douban/bundle.json
+          test -s douban/bundle.json
+          test -s douban/home.json
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add douban/bundle.json
+          git add douban/bundle.json douban/home.json
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -q -m "douban: ${{ steps.gen.outputs.note }}"
           git push -q
       - name: Purge jsDelivr cache
         continue-on-error: true
         run: |
-          for p in "feeds-pub@main/douban/bundle.json" "feeds-pub/douban/bundle.json"; do
+          for p in "feeds-pub@main/douban/bundle.json" "feeds-pub/douban/bundle.json" \
+                   "feeds-pub@main/douban/home.json" "feeds-pub/douban/home.json"; do
             c=$(curl -s -m 30 -o /dev/null -w "%{http_code}" "https://purge.jsdelivr.net/gh/victorix1991/$p"); echo "purge $p $c"
           done

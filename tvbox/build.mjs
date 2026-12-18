@@ -21,8 +21,8 @@ import path from "node:path";
 
 const DEFAULT_HOST = "https://cdn.jsdelivr.net/gh/victorix1991/feeds-pub@main";
 const YT_SEARCH = "https://tvbox-web.sine2058.workers.dev/yt";
-const DOUBAN_BUNDLE = `${DEFAULT_HOST}/douban/bundle.json`;
-const DOUBAN_SPIDER = `${DEFAULT_HOST}/douban/spider.js`;
+// 豆瓣自建：TVBox type=4 直读静态 home.json（单页 全部推荐），不再用客户端 JS 爬虫 + bundle.json
+const DOUBAN_HOME = `${DEFAULT_HOST}/douban/home.json`;
 const YTLIVE = `${DEFAULT_HOST}/ytlive.m3u`;
 const CM_BJ_URL = `${DEFAULT_HOST}/tvbox-asm/CM_BJ.m3u`;
 const CM_JS_URL = `${DEFAULT_HOST}/tvbox-asm/CM_JS.m3u`;
@@ -174,11 +174,13 @@ function buildConfig(snap, probe, prevState) {
     if (isFixedKey(s)) { /* 固定位站点：首页/YouTube/备用豆瓣，不过滤 */ }
     if (BLACKLIST.some((w) => s.name.includes(w))) continue;
     if (DROP_NAME_RE.test(`${s.name} ${s.key}`) || DROP_API_RE.test(s.api) || DROP_API_BACKUP_RE.test(s.api)) continue;
-    // 豆瓣自建站：type=4 直指静态 bundle 客户端看不到 class/list → 改客户端 JS 爬虫（type=3）拆 bundle
+    // 豆瓣自建站：type=4 直读静态 home.json（class=全部推荐 / list=各分类第一页去重合并）
+    // 不走 spider.js / bundle.json，不挂 ext，不挂 jar
     if (s.key === "豆瓣自建" || /^__TVBOX_BASE__\/douban$/i.test(s.api) || /\/douban$/i.test(s.api)) {
-      s.type = 3;
-      s.api = DOUBAN_SPIDER;
-      s.ext = DOUBAN_BUNDLE;
+      s.type = 4;
+      s.api = DOUBAN_HOME;
+      delete s.ext;
+      delete s.jar;
       if (s.searchable === undefined) s.searchable = 0;
       if (s.quickSearch === undefined) s.quickSearch = 0;
       if (s.filterable === undefined) s.filterable = 0;
@@ -192,8 +194,13 @@ function buildConfig(snap, probe, prevState) {
   }
   sites.forEach((x) => {
     if (x.type === 3 && typeof x.jar === "string") x.jar = SPIDER;
-    // 豆瓣爬虫是纯 JS（QuickJS 3 格式），不挂 nm.jar
-    if (x.key === "豆瓣自建" && x.type === 3 && x.api === DOUBAN_SPIDER) delete x.jar;
+    // 豆瓣自建站是 type=4 静态 JSON：不挂 ext、不挂 jar、不引用 spider.js
+    if (x.key === "豆瓣自建") {
+      x.type = 4;
+      x.api = DOUBAN_HOME;
+      delete x.ext;
+      delete x.jar;
+    }
   });
   if (skipped.length) log("跳过站点:", skipped.join(", "));
 
@@ -348,6 +355,17 @@ function validateConfig(cfg, oldSites) {
   const names = (cfg.lives || []).map((l) => l && l.name);
   if (JSON.stringify(names) !== JSON.stringify(LIVE_NAMES)) errs.push(`lives 不是 4 路 [${LIVE_NAMES}]，实际 [${names}]`);
   if (!isHttp(cfg.spider) || !/nm\.jar$/i.test(cfg.spider)) errs.push(`spider 不是 nm.jar: ${cfg.spider}`);
+  // 豆瓣自建：必须 type=4 直读 home.json；不得挂 ext/jar，不得引用 spider.js
+  const db = (cfg.sites || []).find((s) => s && s.key === "豆瓣自建");
+  if (db) {
+    if (db.type !== 4) errs.push(`豆瓣自建 type 应为 4，实际 ${db.type}`);
+    if (db.api !== DOUBAN_HOME) errs.push(`豆瓣自建 api 应为 ${DOUBAN_HOME}，实际 ${db.api}`);
+    if ("ext" in db) errs.push("豆瓣自建不应挂 ext");
+    if ("jar" in db) errs.push("豆瓣自建不应挂 jar");
+  }
+  const dj = JSON.stringify(cfg);
+  if (/douban\/spider\.js/i.test(dj)) errs.push("产物引用了 douban/spider.js");
+  if (/douban\/bundle\.json/i.test(dj)) errs.push("产物引用了 douban/bundle.json");
   if ("wallpaper" in cfg) errs.push("wallpaper 应去掉");
   if (oldSites && oldSites.length >= T.churnOldMin) {
     const oldSet = new Set(oldSites);
