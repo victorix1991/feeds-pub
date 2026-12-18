@@ -19,7 +19,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const DEFAULT_HOST = "https://gcore.jsdelivr.net/gh/victorix1991/feeds-pub@main";
+const DEFAULT_HOST = "https://fastly.jsdelivr.net/gh/victorix1991/feeds-pub@main"; // 徐捷 2026-12-18 定 fastly 入口；purge 只清 fastly/CF，gcore 不在范围
 const YT_SEARCH = "https://tvbox-web.sine2058.workers.dev/yt";
 // 豆瓣推荐：csp_Douban 单站（nm.jar 内置，手机直连豆瓣，站内分类标签齐全）。
 // 静态分类站已撤（2026-12-18 徐捷定）。
