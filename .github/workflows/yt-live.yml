@@ -37,7 +37,12 @@ jobs:
             msg="yt-live: update list"
           fi
           git commit -m "$msg"
-          git push
+          for i in 1 2 3 4 5; do
+            if git push; then break; fi
+            git pull --rebase -q || { git rebase --abort; exit 1; }
+            sleep $((i * 2))
+            if [ "$i" = 5 ]; then echo "push failed" >&2; exit 1; fi
+          done
       - name: Purge jsDelivr
         continue-on-error: true
         run: |
