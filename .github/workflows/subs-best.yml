@@ -1,0 +1,56 @@
+name: subs-best
+# subs 优选：从 api.4ce.cn/api/bestCFIP（cf.vvhan.com 源，每 15 分钟更新）各标签取 speed 最快 1 条（loss==0，
+# speed 并列取 latency 最小；v4 标签只收 CF 网段，IPV6 校验合法 IPv6）→ subs-best/best.json。
+# 内容（5 条的 label/ip/speed/latency/updatedAt）没变不提交；变了提交并 purge jsDelivr 该文件。
+# 拉源失败 / 解析失败 / 缺标签 → build.mjs 退出非 0，不提交，保留上一版。
+on:
+  # 主触发：core-dispatcher 每 15 分钟派发（错开整点 :07/:22/:37/:52）
+  workflow_dispatch:
+  # 兜底：GitHub 自带 schedule（比派发晚 5 分钟，错峰）
+  schedule:
+    - cron: '12,27,42,57 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: subs-best
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Build best.json
+        id: build
+        env:
+          TRIGGER_SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          echo "trigger=${GITHUB_EVENT_NAME} schedule=${TRIGGER_SCHEDULE:--}"
+          node subs-best/build.mjs
+      - name: Commit best.json
+        if: steps.build.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add subs-best/best.json
+          if git diff --cached --quiet; then
+            echo "no changes"
+            exit 0
+          fi
+          n=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("subs-best/best.json","utf8")).items.length)')
+          git commit -m "subs-best: update $n entries"
+          for i in 1 2 3; do
+            if git push; then exit 0; fi
+            sleep $((i * 3))
+          done
+          echo "push failed" >&2
+          exit 1
+      - name: Purge jsDelivr
+        if: steps.build.outputs.changed == 'true'
+        continue-on-error: true
+        run: |
+          curl -fsS "https://purge.jsdelivr.net/gh/${{ github.repository }}@${{ github.ref_name }}/subs-best/best.json" || true
