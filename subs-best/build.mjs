@@ -2,12 +2,14 @@
 // subs-best/build.mjs — 从 api.4ce.cn/api/bestCFIP（cf.vvhan.com 源，每 15 分钟更新）挑出 5 条最优 CF IP，
 // 写到 subs-best/best.json，供订阅端 / jsDelivr 读取。
 //
-// 规则（每个标签各取 1 个）：
+// 规则（每个标签各取 1 个，只按标称下载速度 speed 最大取 1）：
 //   line 标签 → 输出 label：CT→电信 CU→联通 CM→移动 ALL→多线 IPV6→IPv6
-//   - loss 必须 == 0（有不丢包的就不选丢包的；loss 缺失/非数值视作不合格）
+//   - 候选只做合法性校验（不看 loss，不要求 Cloudflare 网段）：
+//     · IP 必须是合法公网 IP；IPV6 标签只收公网 IPv6，其余标签只收公网 IPv4
+//       （拒私网 / 保留 / 回环 / 链路本地 / 多播 / 未指定等非公网地址）
+//     · speed、latency 必须是有限非负数（拒 NaN / Infinity / 负数 / 非数字）
 //   - speed 数值越大越好；speed 并列时 latency 越小越好；再并列取源里先出现的
-//   - 只收 Cloudflare 网段：CT/CU/CM/ALL 只收合法 IPv4 且落在 CF 网段；IPV6 只收合法 IPv6 地址
-//     （2a06:98c1::/32 等；不限制必须是 CF 段，但必须是合法 IPv6）
+//   - loss 字段不参与筛选
 //   - 某标签一个合格候选都没有 → 整体失败（退出非 0），不写文件，保留上一版
 //
 // 输出 best.json：
@@ -46,23 +48,24 @@ export const LABELS = [
   ["IPV6", "IPv6"],
 ];
 
-// Cloudflare 公布的 IPv4 网段（https://www.cloudflare.com/ips-v4/）
-export const CF_V4_CIDRS = [
-  "173.245.48.0/20",
-  "103.21.244.0/22",
-  "103.22.200.0/22",
-  "103.31.4.0/22",
-  "141.101.64.0/18",
-  "108.162.192.0/18",
-  "190.93.240.0/20",
-  "188.114.96.0/20",
-  "197.234.240.0/22",
-  "198.41.128.0/17",
-  "162.158.0.0/15",
-  "104.16.0.0/13",
-  "104.24.0.0/14",
-  "172.64.0.0/13",
-  "131.0.72.0/22",
+// 非公网（私网 / 保留 / 回环 / 链路本地 / 多播 / 未指定 / 文档 / 基准测试 / CGNAT / 广播）IPv4 网段。
+// 只做"是不是可路由的公网地址"判断，不再要求落在 Cloudflare 网段。
+const NON_PUBLIC_V4_CIDRS = [
+  "0.0.0.0/8",         // 未指定 / 本网络
+  "10.0.0.0/8",        // 私网
+  "100.64.0.0/10",     // CGNAT（共享地址空间）
+  "127.0.0.0/8",       // 回环
+  "169.254.0.0/16",    // 链路本地
+  "172.16.0.0/12",     // 私网
+  "192.0.0.0/24",      // IETF 协议分配
+  "192.0.2.0/24",      // 文档 TEST-NET-1
+  "192.88.99.0/24",    // 6to4 中继（已废弃）
+  "192.168.0.0/16",    // 私网
+  "198.18.0.0/15",     // 基准测试
+  "198.51.100.0/24",   // 文档 TEST-NET-2
+  "203.0.113.0/24",    // 文档 TEST-NET-3
+  "224.0.0.0/4",       // 多播
+  "240.0.0.0/4",       // 保留（含 255.255.255.255 广播）
 ];
 
 function ipv4ToInt(ip) {
@@ -78,7 +81,7 @@ function ipv4ToInt(ip) {
   return n >>> 0;
 }
 
-const CF_V4_RANGES = CF_V4_CIDRS.map((cidr) => {
+const NON_PUBLIC_V4_RANGES = NON_PUBLIC_V4_CIDRS.map((cidr) => {
   const [base, bitsStr] = cidr.split("/");
   const bits = Number(bitsStr);
   const baseInt = ipv4ToInt(base);
@@ -90,10 +93,11 @@ export function isIPv4(ip) {
   return typeof ip === "string" && /^\d{1,3}(\.\d{1,3}){3}$/.test(ip) && ipv4ToInt(ip) !== null;
 }
 
-export function isCFv4(ip) {
+// 合法公网 IPv4：语法合法且不落在任何非公网网段
+export function isPublicIPv4(ip) {
   if (!isIPv4(ip)) return false;
   const n = ipv4ToInt(ip);
-  return CF_V4_RANGES.some(({ base, mask }) => (n & mask) >>> 0 === base >>> 0);
+  return !NON_PUBLIC_V4_RANGES.some(({ base, mask }) => ((n & mask) >>> 0) === (base >>> 0));
 }
 
 // 合法 IPv6：node 的 isIP 返回 6（会拒绝 IPv4-mapped 之外的杂形如 `1::2::3`、`gggg::1`、带 4 段点分的错误写法）
@@ -103,6 +107,54 @@ export function isIPv6(ip) {
   const lower = ip.toLowerCase();
   if (lower.includes("%") || lower.includes(".")) return false; // zone id / IPv4-mapped
   return true;
+}
+
+// 展开 IPv6 文本为 16 字节（输入需已通过 isIPv6 校验）
+function ipv6ToBytes(ip) {
+  const [head, tail] = ip.split("::");
+  const parse = (s) => (s ? s.split(":").map((g) => parseInt(g, 16)) : []);
+  const h = parse(head);
+  const t = tail === undefined ? [] : parse(tail);
+  const fill = 8 - h.length - t.length;
+  const groups = tail === undefined ? h : [...h, ...Array(fill).fill(0), ...t];
+  const bytes = new Uint8Array(16);
+  groups.forEach((g, i) => {
+    bytes[i * 2] = (g >> 8) & 0xff;
+    bytes[i * 2 + 1] = g & 0xff;
+  });
+  return bytes;
+}
+
+// 非公网（未指定 / 回环 / 链路本地 / 唯一本地 fc00::/7 / 多播 / 文档 / 6to4 中继等）IPv6 网段与字节前缀
+const NON_PUBLIC_V6_PREFIXES = [
+  { bytes: [0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00], len: 128 }, // ::
+  { bytes: [0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01], len: 128 }, // ::1 回环
+  { bytes: [0xff, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00], len: 8 },   // ff00::/8 多播
+  { bytes: [0xfe, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00], len: 10 },  // fe80::/10 链路本地
+  { bytes: [0xfc, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00], len: 7 },   // fc00::/7 唯一本地
+  { bytes: [0x20, 0x01, 0x0d, 0xb8, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00], len: 32 },  // 2001:db8::/32 文档
+  { bytes: [0x20, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00], len: 32 },  // 2001::/32 Teredo
+  { bytes: [0x20, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00], len: 16 },  // 2002::/16 6to4
+];
+
+function matchPrefixBytes(bytes, prefix) {
+  const full = Math.floor(prefix.len / 8);
+  const rem = prefix.len % 8;
+  for (let i = 0; i < full; i++) {
+    if (bytes[i] !== prefix.bytes[i]) return false;
+  }
+  if (rem > 0) {
+    const mask = (0xff << (8 - rem)) & 0xff;
+    if ((bytes[full] & mask) !== (prefix.bytes[full] & mask)) return false;
+  }
+  return true;
+}
+
+// 合法公网 IPv6：语法合法且不落在任何非公网网段
+export function isPublicIPv6(ip) {
+  if (!isIPv6(ip)) return false;
+  const bytes = ipv6ToBytes(ip.toLowerCase());
+  return !NON_PUBLIC_V6_PREFIXES.some((p) => matchPrefixBytes(bytes, p));
 }
 
 function isFiniteNumber(v) {
@@ -134,14 +186,13 @@ export function buildBest(source) {
     for (const it of cands) {
       const ip = typeof it.ip === "string" ? it.ip.trim() : "";
       if (line === "IPV6") {
-        if (!isIPv6(ip)) continue;
-      } else if (!isCFv4(ip)) {
-        continue; // CT/CU/CM/ALL（v4 标签）只收 CF 网段的合法 IPv4
+        if (!isPublicIPv6(ip)) continue; // IPV6 标签只收合法公网 IPv6
+      } else if (!isPublicIPv4(ip)) {
+        continue; // CT/CU/CM/ALL（v4 标签）只收合法公网 IPv4（不再要求 CF 网段）
       }
       if (!isFiniteNumber(it.speed) || !isFiniteNumber(it.latency)) continue;
       if (it.speed < 0 || it.latency < 0) continue;
-      // loss 必须 == 0：缺失 / null / 非数值 / 非 0 一律不合格（宁可缺，不选不丢包存疑的）
-      if (it.loss !== 0) continue;
+      // loss 不参与筛选：只要有 speed / latency 合格就进入排序
       valid.push(it);
     }
     if (valid.length === 0) {
