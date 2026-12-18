@@ -1,7 +1,8 @@
 name: douban
 # Every 3 hours on the hour (dispatched by core-dispatcher): build the Douban recommend bundle
-# (douban/bundle.json) plus the TVBox type=4 home page (douban/home.json) for the Douban T4 page.
-# Commits both files only when validation passes and content changed; then purges jsDelivr.
+# (douban/bundle.json) plus TVBox type=4 static pages: douban/home.json （全部推荐）
+# and douban/cat/<tid>.json per category. Commits only when validation passes and
+# content changed; then purges jsDelivr.
 on:
   workflow_dispatch:
 permissions:
@@ -22,11 +23,12 @@ jobs:
           python3 douban_gen.py douban/bundle.json
           test -s douban/bundle.json
           test -s douban/home.json
+          for f in hot_movie hot_tv showing tv_cn tv_us tv_kr tv_jp variety anime top250; do test -s "douban/cat/$f.json"; done
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add douban/bundle.json douban/home.json
+          git add douban/bundle.json douban/home.json douban/cat/
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -q -m "douban: ${{ steps.gen.outputs.note }}"
           for i in 1 2 3 4 5; do
@@ -39,6 +41,11 @@ jobs:
         continue-on-error: true
         run: |
           for p in "feeds-pub@main/douban/bundle.json" "feeds-pub/douban/bundle.json" \
-                   "feeds-pub@main/douban/home.json" "feeds-pub/douban/home.json"; do
+                   "feeds-pub@main/douban/home.json" "feeds-pub/douban/home.json" \
+                   "feeds-pub@main/douban/cat/hot_movie.json" "feeds-pub@main/douban/cat/hot_tv.json" \
+                   "feeds-pub@main/douban/cat/showing.json" "feeds-pub@main/douban/cat/tv_cn.json" \
+                   "feeds-pub@main/douban/cat/tv_us.json" "feeds-pub@main/douban/cat/tv_kr.json" \
+                   "feeds-pub@main/douban/cat/tv_jp.json" "feeds-pub@main/douban/cat/variety.json" \
+                   "feeds-pub@main/douban/cat/anime.json" "feeds-pub@main/douban/cat/top250.json"; do
             c=$(curl -s -m 30 -o /dev/null -w "%{http_code}" "https://purge.jsdelivr.net/gh/victorix1991/$p"); echo "purge $p $c"
           done

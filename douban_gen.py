@@ -3,13 +3,14 @@
 Same logic/output as the T4 server it replaces: home + first MAXPG pages of each class,
 written as one bundle (douban/bundle.json).
 
-A second file, home.json (same directory as the bundle), is written as well: it is a
-single TVBox type=4 home page (class/filters/page/pagecount/limit/total/list) whose
-list is the first page of every category merged and de-duplicated by vod_id, in
-CLASSES order (first occurrence wins). Entries keep the bundle's slim() format; the
-bundle itself (douban/bundle.json) is unchanged. Both files are serialized and
-validated in memory first and only then swapped in via .tmp + os.replace, so a
-validation failure leaves neither file overwritten.
+Static type=4 pages are written next to the bundle: home.json (全部推荐, first page
+of every category merged) plus cat/<tid>.json per category (all fetched pages of
+that category merged, de-duplicated by vod_id). A static file cannot route by the
+?ac=videolist&t=... query a type=4 client sends, so each category gets its own
+file (and its own site in tvbox.json) instead of one site with many classes.
+Entries keep the bundle's slim() format; the bundle itself is unchanged. All files
+are serialized and validated in memory first and only then swapped in via
+.tmp + os.replace, so a validation failure leaves no file overwritten.
 
 Resilience: a category whose first page fails is carried over verbatim from the
 previous bundle (checked out at the output path before we run); only if fewer than
@@ -111,7 +112,26 @@ def bundle_home_json(bundle):
             "page": 1, "pagecount": 1, "limit": len(lst), "total": len(lst), "list": lst}
 
 
-def validate_home_json(home):
+def bundle_cat_jsons(bundle):
+    """{tid: type=4 page} per category: class=[该分类], list=该分类全部页合并去重。"""
+    cats = bundle.get("c") or {}
+    out = {}
+    for tid, name, _ in CLASSES:
+        lst, seen, pg = [], set(), 1
+        while isinstance(cats.get(f"{tid}_{pg}"), dict):
+            for it in cats[f"{tid}_{pg}"].get("list") or []:
+                vid = it.get("vod_id") if isinstance(it, dict) else None
+                if not vid or vid in seen:
+                    continue
+                seen.add(vid)
+                lst.append(it)
+            pg += 1
+        out[tid] = {"class": [{"type_id": tid, "type_name": name}], "filters": {},
+                    "page": 1, "pagecount": 1, "limit": len(lst), "total": len(lst), "list": lst}
+    return out
+
+
+def validate_home_json(home, want_class=None):
     """Errors list for a home.json payload that isn't a usable type=4 home page."""
     errs = []
     if not isinstance(home, dict):
@@ -122,8 +142,9 @@ def validate_home_json(home):
             errs.append(f"missing {k}")
     if set(home) - set(want):
         errs.append(f"extra keys {sorted(set(home) - set(want))}")
-    if home.get("class") != [{"type_id": "all", "type_name": "全部推荐"}]:
-        errs.append("class != [{type_id:all,type_name:全部推荐}]")
+    want_class = want_class or [{"type_id": "all", "type_name": "全部推荐"}]
+    if home.get("class") != want_class:
+        errs.append(f"class != {want_class}")
     if home.get("filters") != {}:
         errs.append("filters != {}")
     for k in ("page", "pagecount"):
@@ -265,26 +286,35 @@ def main():
         return 1
     bundle = {"v": 1, "at": now, "home": home, "c": cats, "cat_at": cat_at, "stale": stale}
     home_json = bundle_home_json(bundle)
+    cat_jsons = bundle_cat_jsons(bundle)
     herrs = validate_home_json(home_json)
+    for tid, name, _ in CLASSES:
+        herrs += [f"cat/{tid}: {e}" for e in
+                  validate_home_json(cat_jsons[tid], [{"type_id": tid, "type_name": name}])]
     if herrs:
-        # home.json 是 type=4 站点的首页，空了就不能发布；同样一个字节也不写
-        print("VALIDATION FAIL (home.json): " + "; ".join(herrs) + " -- not writing", flush=True)
+        # 静态页是 type=4 站点的首页，空了就不能发布；同样一个字节也不写
+        print("VALIDATION FAIL (static pages): " + "; ".join(herrs) + " -- not writing", flush=True)
         return 1
-    bundle_text = json.dumps(bundle, ensure_ascii=False, separators=(",", ":"))
-    home_text = json.dumps(home_json, ensure_ascii=False, separators=(",", ":"))
-    # re-parse what we are about to write: nothing lands on disk unless both parse
+    dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
+    bundle_text, home_text = dump(bundle), dump(home_json)
+    cat_texts = {tid: dump(cat_jsons[tid]) for tid, _, _ in CLASSES}
+    # re-parse what we are about to write: nothing lands on disk unless all parse
     try:
-        json.loads(bundle_text)
-        json.loads(home_text)
+        for t in [bundle_text, home_text, *cat_texts.values()]:
+            json.loads(t)
     except Exception as e:
         print(f"VALIDATION FAIL (serialize): {e} -- not writing", flush=True)
         return 1
-    home_out = os.path.join(os.path.dirname(out) or ".", "home.json")
-    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+    base = os.path.dirname(out) or "."
+    home_out = os.path.join(base, "home.json")
+    os.makedirs(os.path.join(base, "cat"), exist_ok=True)
     write_atomic(out, bundle_text)
     write_atomic(home_out, home_text)
+    for tid, _, _ in CLASSES:
+        write_atomic(os.path.join(base, "cat", f"{tid}.json"), cat_texts[tid])
     print(f"HOME_JSON {home_out} limit={home_json['limit']} total={home_json['total']} "
           f"classes={len(home_json['class'])}", flush=True)
+    print("CAT_JSON " + " ".join(f"{tid}={cat_jsons[tid]['total']}" for tid, _, _ in CLASSES), flush=True)
     sp = os.environ.get("GITHUB_STEP_SUMMARY")
     if sp:
         try:
@@ -295,6 +325,7 @@ def main():
                 f"- 沿用上一版：{', '.join(stale) or '-'}",
                 f"- 缺席分类：{', '.join(missing) or '-'}",
                 f"- home.json：{home_json['total']} 条（各分类第一页按 vod_id 去重）",
+                "- cat/*.json：" + "、".join(f"{name} {cat_jsons[tid]['total']} 条" for tid, name, _ in CLASSES),
             ]
             if home_stale:
                 lines.append("- home 列表：沿用上一版")

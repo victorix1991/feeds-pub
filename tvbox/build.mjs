@@ -21,8 +21,19 @@ import path from "node:path";
 
 const DEFAULT_HOST = "https://cdn.jsdelivr.net/gh/victorix1991/feeds-pub@main";
 const YT_SEARCH = "https://tvbox-web.sine2058.workers.dev/yt";
-// 豆瓣自建：TVBox type=4 直读静态 home.json（单页 全部推荐），不再用客户端 JS 爬虫 + bundle.json
+// 豆瓣自建：TVBox type=4 直读静态页。静态文件无法按 ?ac=videolist&t= 查询分流，
+// 故全部推荐 home.json 一站 + 每分类 cat/<tid>.json 一站，分类齐全。
 const DOUBAN_HOME = `${DEFAULT_HOST}/douban/home.json`;
+const DOUBAN_CATS = [
+  ["hot_movie", "热门电影"], ["hot_tv", "热门剧集"], ["showing", "正在热映"],
+  ["tv_cn", "国产剧"], ["tv_us", "美剧"], ["tv_kr", "韩剧"], ["tv_jp", "日剧"],
+  ["variety", "综艺"], ["anime", "动画"], ["top250", "豆瓣Top250"],
+];
+const doubanCatSites = () => DOUBAN_CATS.map(([tid, name]) => ({
+  key: `豆瓣-${tid}`, name: `豆瓣·${name}`, type: 4,
+  api: `${DEFAULT_HOST}/douban/cat/${tid}.json`,
+  searchable: 0, quickSearch: 0, filterable: 0, changeable: 1,
+}));
 const YTLIVE = `${DEFAULT_HOST}/ytlive.m3u`;
 const CM_BJ_URL = `${DEFAULT_HOST}/tvbox-asm/CM_BJ.m3u`;
 const CM_JS_URL = `${DEFAULT_HOST}/tvbox-asm/CM_JS.m3u`;
@@ -174,7 +185,7 @@ function buildConfig(snap, probe, prevState) {
     if (isFixedKey(s)) { /* 固定位站点：首页/YouTube/备用豆瓣，不过滤 */ }
     if (BLACKLIST.some((w) => s.name.includes(w))) continue;
     if (DROP_NAME_RE.test(`${s.name} ${s.key}`) || DROP_API_RE.test(s.api) || DROP_API_BACKUP_RE.test(s.api)) continue;
-    // 豆瓣自建站：type=4 直读静态 home.json（class=全部推荐 / list=各分类第一页去重合并）
+    // 豆瓣自建站：type=4 直读静态 home.json（全部推荐），分类站另行展开
     // 不走 spider.js / bundle.json，不挂 ext，不挂 jar
     if (s.key === "豆瓣自建" || /^__TVBOX_BASE__\/douban$/i.test(s.api) || /\/douban$/i.test(s.api)) {
       s.type = 4;
@@ -236,9 +247,10 @@ function buildConfig(snap, probe, prevState) {
   // 首页/YouTube/备用豆瓣 固定位置
   const isFixed = isFixedKey;
   const home = sites.find((x) => x.key === "豆瓣自建") || null;
+  const doubanCats = home ? doubanCatSites() : [];
   const yt = sites.find((x) => x.key === "YouTube") || null;
   const backup = sites.find((x) => x.key === "豆瓣") || null;
-  const isCandidate = (x) => x !== home && x !== backup && x !== yt && Number(x.searchable ?? 1) !== 0 && !BROWSE_ONLY_RE.test(x.name);
+  const isCandidate = (x) => x !== home && !doubanCats.includes(x) && x !== backup && x !== yt && Number(x.searchable ?? 1) !== 0 && !BROWSE_ONLY_RE.test(x.name);
   const candidates = sites.filter(isCandidate);
   const pool = candidates;
 
@@ -320,7 +332,7 @@ function buildConfig(snap, probe, prevState) {
 
   const built = {
     spider: snap.spider || SPIDER,
-    sites: [home, ...members, yt, backup].filter(Boolean),
+    sites: [home, ...doubanCats, ...members, yt, backup].filter(Boolean),
     lives: [
       { name: "live", type: 0, url: "http://mg.cttv.vip/migu.php", epg: "http://san.qquu.bid:5678/index.php/?ch={name}&date={date}", logo: "https://www.cttv.vip/ys/images/{name}.png" },
       { name: "YouTube直播", type: 0, url: YTLIVE, timeout: 15 },
@@ -355,13 +367,19 @@ function validateConfig(cfg, oldSites) {
   const names = (cfg.lives || []).map((l) => l && l.name);
   if (JSON.stringify(names) !== JSON.stringify(LIVE_NAMES)) errs.push(`lives 不是 4 路 [${LIVE_NAMES}]，实际 [${names}]`);
   if (!isHttp(cfg.spider) || !/nm\.jar$/i.test(cfg.spider)) errs.push(`spider 不是 nm.jar: ${cfg.spider}`);
-  // 豆瓣自建：必须 type=4 直读 home.json；不得挂 ext/jar，不得引用 spider.js
+  // 豆瓣自建：全部推荐 + 10 分类站，type=4 直读静态页；不挂 ext/jar，不引用 spider.js
   const db = (cfg.sites || []).find((s) => s && s.key === "豆瓣自建");
   if (db) {
     if (db.type !== 4) errs.push(`豆瓣自建 type 应为 4，实际 ${db.type}`);
     if (db.api !== DOUBAN_HOME) errs.push(`豆瓣自建 api 应为 ${DOUBAN_HOME}，实际 ${db.api}`);
     if ("ext" in db) errs.push("豆瓣自建不应挂 ext");
     if ("jar" in db) errs.push("豆瓣自建不应挂 jar");
+    for (const want of doubanCatSites()) {
+      const got = (cfg.sites || []).find((s) => s && s.key === want.key);
+      if (!got) errs.push(`缺豆瓣分类站 ${want.key}`);
+      else if (got.type !== 4 || got.api !== want.api || "ext" in got || "jar" in got)
+        errs.push(`豆瓣分类站 ${want.key} 不合规: ${JSON.stringify(got)}`);
+    }
   }
   const dj = JSON.stringify(cfg);
   if (/douban\/spider\.js/i.test(dj)) errs.push("产物引用了 douban/spider.js");
