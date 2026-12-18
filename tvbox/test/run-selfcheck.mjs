@@ -56,6 +56,11 @@ check("A6c 无 csp_Douban 站", !cfg.sites.some((s) => /csp_Douban/i.test(String
 check("A6d 产物不引用 spider.js", !/douban\/spider\.js/i.test(fs.readFileSync(path.join(d1, "tvbox.json"), "utf8")));
 check("A6e 产物不引用 bundle.json", !/douban\/bundle\.json/i.test(fs.readFileSync(path.join(d1, "tvbox.json"), "utf8")));
 check("A6f 只有一条豆瓣自建站", cfg.sites.filter((s) => s.key === "豆瓣自建").length === 1);
+const DB_CATS = ["hot_movie", "hot_tv", "showing", "tv_cn", "tv_us", "tv_kr", "tv_jp", "variety", "anime", "top250"];
+check("A6g 豆瓣 10 分类站齐全 type=4 直读 cat/<tid>.json", DB_CATS.every((tid) => {
+  const st = cfg.sites.find((s) => s.key === `豆瓣-${tid}`);
+  return st && st.type === 4 && st.api.endsWith(`/douban/cat/${tid}.json`) && !("ext" in st) && !("jar" in st);
+}), cfg.sites.filter((s) => String(s.key).startsWith("豆瓣-")).map((s) => s.key).join(","));
 check("A7 YouTube 走 worker /yt", cfg.sites.some((s) => s.api === "https://tvbox-web.sine2058.workers.dev/yt"));
 check("A8 无 wallpaper", !("wallpaper" in cfg));
 check("A9 spider 是 nm.jar", typeof cfg.spider === "string" && /nm\.jar$/.test(cfg.spider), cfg.spider);
@@ -181,6 +186,17 @@ const BUNDLE_JSON = path.join(ROOT, "douban/bundle.json");
   check("I1g home.list = 各分类第一页合并去重（CLASSES 顺序）", JSON.stringify(ids) === JSON.stringify(merged), `home=${ids.length} merged=${merged.length}`);
   check("I1h bundle.json 结构不变，仍含 10 个分类首页", order.every((t) => cat(t) && Array.isArray(cat(t).list)), order.filter((t) => !cat(t)).join(",") || "all present");
   check("I1i home.json 无禁用域名", !/63372321\.xyz|xlat\.kdns\.fr/i.test(fs.readFileSync(HOME_JSON, "utf8")));
+  // 每分类静态页：class=该分类，list=该分类全部页合并去重
+  for (const tid of order) {
+    const cp = path.join(ROOT, "douban/cat", `${tid}.json`);
+    const page = JSON.parse(fs.readFileSync(cp, "utf8"));
+    const want = [];
+    for (let pg = 1; (bundle.c || {})[`${tid}_${pg}`]; pg++)
+      for (const it of bundle.c[`${tid}_${pg}`].list || []) if (!want.includes(it.vod_id)) want.push(it.vod_id);
+    check(`I2 cat/${tid}.json 分类与条目齐全`, page.class.length === 1 && page.class[0].type_id === tid &&
+      page.total === page.list.length && JSON.stringify(page.list.map((it) => it.vod_id)) === JSON.stringify(want),
+      `total=${page.total} want=${want.length}`);
+  }
 }
 
 // ---------- 输出
