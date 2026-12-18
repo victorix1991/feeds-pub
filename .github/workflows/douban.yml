@@ -29,7 +29,12 @@ jobs:
           git add douban/bundle.json douban/home.json
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -q -m "douban: ${{ steps.gen.outputs.note }}"
-          git push -q
+          for i in 1 2 3 4 5; do
+            if git push; then break; fi
+            git pull --rebase -q || { git rebase --abort; exit 1; }
+            sleep $((i * 2))
+            if [ "$i" = 5 ]; then echo "push failed" >&2; exit 1; fi
+          done
       - name: Purge jsDelivr cache
         continue-on-error: true
         run: |

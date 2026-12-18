@@ -43,12 +43,12 @@ jobs:
           fi
           n=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("subs-best/best.json","utf8")).items.length)')
           git commit -m "subs-best: update $n entries"
-          for i in 1 2 3; do
-            if git push; then exit 0; fi
-            sleep $((i * 3))
+          for i in 1 2 3 4 5; do
+            if git push; then break; fi
+            git pull --rebase -q || { git rebase --abort; exit 1; }
+            sleep $((i * 2))
+            if [ "$i" = 5 ]; then echo "push failed" >&2; exit 1; fi
           done
-          echo "push failed" >&2
-          exit 1
       - name: Purge jsDelivr
         if: steps.build.outputs.changed == 'true'
         continue-on-error: true

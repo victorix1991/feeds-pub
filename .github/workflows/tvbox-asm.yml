@@ -57,10 +57,12 @@ jobs:
           fi
           n=$(node -e 'const c=require("./tvbox.json");console.log("sites="+(c.sites||[]).length+" lives="+(c.lives||[]).length)')
           git commit -q -m "tvbox-asm: rebuild ($n)"
-          if ! git push; then
-            echo "PUSH_FAILED: branch=${GITHUB_REF_NAME} (产物已提交到本地，未推送；旧版线上未变)"
-            exit 1
-          fi
+          for i in 1 2 3 4 5; do
+            if git push; then break; fi
+            git pull --rebase -q || { git rebase --abort; exit 1; }
+            sleep $((i * 2))
+            if [ "$i" = 5 ]; then echo "push failed" >&2; exit 1; fi
+          done
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
       - name: Purge jsDelivr
