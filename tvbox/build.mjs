@@ -30,7 +30,7 @@ const DOUBAN_CATS = [
   ["variety", "综艺"], ["anime", "动画"], ["top250", "豆瓣Top250"],
 ];
 const DOUBAN_SPIDER = { key: "豆瓣分类", name: "豆瓣分类", type: 3,
-  api: `${DEFAULT_HOST}/douban/spider.py`,
+  api: "https://gcore.jsdelivr.net/gh/victorix1991/feeds-pub@7cd9782ffbf5a86a6c49a066a0af891f960ca86b/douban/spider.py", // 固定版绕 gcore @main 缓存，改 spider 后同步更新此 commit
   searchable: 0, quickSearch: 0, filterable: 0, changeable: 1 };
 const doubanCatSites = () => DOUBAN_CATS.map(([tid, name]) => ({
   key: `豆瓣-${tid}`, name: `豆瓣·${name}`, type: 4,
