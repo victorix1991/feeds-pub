@@ -1,9 +1,15 @@
 // Fetch public RSS feeds and push parsed items to core-ingest（阶段 3 第 5 步起只走新路，旧 yarr /_push/put 已停）。
 // 源定义只认 sources.yaml（一处真相）；nea-news 不走这里，它有自己的 nea-news.yml。
-// 新路失败则本源失败、本趟判失败（exit 1）。
+// 事件触发不变：本脚本由 relay.yml 的 workflow_dispatch（dispatcher 每小时/每 2 小时派发）驱动，班次只作兜底对账；无 KV 推送。
+// 2026-12-15 起（zc2-yarr-parse）：
+//   无变化跳过 / 增量解析：每源状态（etag / last-modified / XML sha256）存 Actions cache 里的状态文件（YARR_STATE_PATH）。
+//     抓取带上趟的 If-None-Match / If-Modified-Since；304 或 XML 哈希与上趟相同 → 本趟不解析、不 POST，日志标 unchanged；
+//     其余源标 changed 照常解析入库。cache 丢失 = 状态为空 → 全部源按 changed 全量跑一趟自愈，不报错。
+//   失败隔离：单源抓取失败 / XML 坏 / 解析失败 / ingest 失败只记日志跳过该源，其它源照常；全部源失败或 0 个源才 exit 1，
+//     部分失败 exit 0 但汇总标明 partial。只有 changed（POST 成功）的源才更新自己的状态。
 // Ingest token comes from repository secrets. Logs print counts only; no feed content is committed.
 import { readFileSync } from "node:fs";
-import { parseRss, postBatches } from "./ingest.mjs";
+import { ingestFeed, loadState, saveState, commitState, summarize } from "./ingest.mjs";
 
 // 只够解析本仓 sources.yaml 的扁平格式（"- source_key: x" + 缩进 "key: value"），不用再引一个 yaml 依赖。
 function parseSourcesYaml(text) {
@@ -34,41 +40,26 @@ if (!SOURCES.length) { console.log("no sources in sources.yaml"); process.exit(1
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 const TOKEN = process.env.YARR_INGEST_TOKEN;
 if (!TOKEN) { console.log("missing config"); process.exit(1); }
-async function get(u) {
-  for (let a = 1; a <= 2; a++) {
-    try {
-      const r = await fetch(u, { headers: { "user-agent": UA, accept: "application/rss+xml, application/atom+xml, application/xml, text/xml, */*" }, signal: AbortSignal.timeout(25000) });
-      if (r.ok) return await r.text();
-      if (r.status < 500) throw new Error("HTTP " + r.status);
-    } catch (e) { if (a === 2) throw e; }
-    await new Promise((s) => setTimeout(s, 3000));
-  }
-}
-let ok = 0, n = 0;
+
+// 状态文件路径：relay.yml 里 actions/cache 恢复/保存的那个文件。未设置 → 不读写状态 = 每趟全量（不报错）。
+const STATE_PATH = process.env.YARR_STATE_PATH || "";
+const { state, existed } = loadState(STATE_PATH);
+if (STATE_PATH) console.log("state:", existed ? `restored (${Object.keys(state).length} sources)` : "absent (cache miss -> full run, self-heal)");
+
+const results = [];
 for (const src of SOURCES) {
   const feed = "ext-" + src.source_key;
-  n++;
-  let xml;
-  try {
-    xml = await get(src.feed_url);
-  } catch (e) {
-    console.log(feed, "fetch fail", String(e.message || e).replace(/https?:\/\/\S+/g, "").slice(0, 60));
-    continue;
-  }
-  const count = (xml.match(/<item[\s>]|<entry[\s>]/g) || []).length;
-  if (!/<(rss|feed|rdf:RDF)[\s>]/.test(xml) || !count) { console.log(feed, "bad feed"); continue; }
-  // 新路：失败记为本源失败。
-  let newNote = "";
-  try {
-    const fetchedAt = Math.floor(Date.now() / 1000);
-    const { items, skipped } = parseRss(xml, fetchedAt);
-    const res = await postBatches(src.source_key, items, TOKEN);
-    newNote = `ingest ${res.accepted} accepted/${res.inserted} inserted/${res.duplicate} dup in ${res.batches} batch(es)` + (skipped ? `, ${skipped} skipped` : "");
-    ok++;
-  } catch (e) {
-    newNote = "ingest fail " + String(e.message || e).slice(0, 120);
-  }
-  console.log(feed, count, "items |", newNote);
+  const r = await ingestFeed({
+    feed,
+    url: src.feed_url,
+    stateEntry: state[feed],
+    opts: { ua: UA, token: TOKEN, log: (m) => console.log(m) },
+  });
+  results.push(r);
+  commitState(state, r);
 }
-console.log(`${ok}/${n} feeds ok (new road)`);
-process.exit(ok === n ? 0 : 1);
+
+const sum = summarize(SOURCES.length, results);
+console.log("/ feeds", sum.line);
+if (STATE_PATH) console.log("state save:", saveState(STATE_PATH, state) ? "ok" : "failed (ignored)");
+process.exit(sum.code);
