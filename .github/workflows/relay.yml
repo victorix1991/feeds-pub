@@ -16,7 +16,21 @@ jobs:
         with: { node-version: "20" }
       - name: Install RSS parser
         run: npm install fast-xml-parser --no-audit --no-fund
+      - name: Restore relay state (etag/last-modified/XML hash per source)
+        uses: actions/cache/restore@v4
+        with:
+          path: .relay-cache/state.json
+          key: relay-state-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            relay-state-
       - name: Relay feeds
         env:
           YARR_INGEST_TOKEN: ${{ secrets.YARR_INGEST_TOKEN }}
+          YARR_STATE_PATH: .relay-cache/state.json
         run: node relay.mjs
+      - name: Save relay state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .relay-cache/state.json
+          key: relay-state-${{ github.run_id }}-${{ github.run_attempt }}
