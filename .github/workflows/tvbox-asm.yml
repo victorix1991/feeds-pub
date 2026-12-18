@@ -83,6 +83,7 @@ jobs:
 
       - name: Verify jsDelivr sha256 (tvbox.json)
         if: steps.commit.outputs.changed == 'true'
+        continue-on-error: true  # CDN cache lag is not a build failure; build validation is the hard gate
         run: |
           set -euo pipefail
           REPO="victorix1991/feeds-pub"
