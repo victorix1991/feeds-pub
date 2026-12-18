@@ -2,114 +2,15 @@
  "spider": "https://11405.kstore.space/xiaye/nm/nm.jar",
  "sites": [
   {
-   "key": "豆瓣自建",
+   "key": "豆瓣",
    "name": "豆瓣推荐",
-   "type": 4,
-   "api": "https://gcore.jsdelivr.net/gh/victorix1991/feeds-pub@main/douban/home.json",
+   "type": 3,
+   "api": "csp_Douban",
    "searchable": 0,
+   "changeable": 1,
+   "jar": "https://11405.kstore.space/xiaye/nm/nm.jar",
    "quickSearch": 0,
-   "filterable": 0,
-   "changeable": 1
-  },
-  {
-   "key": "豆瓣-hot_movie",
-   "name": "豆瓣·热门电影",
-   "type": 4,
-   "api": "https://gcore.jsdelivr.net/gh/victorix1991/feeds-pub@main/douban/cat/hot_movie.json",
-   "searchable": 0,
-   "quickSearch": 0,
-   "filterable": 0,
-   "changeable": 1
-  },
-  {
-   "key": "豆瓣-hot_tv",
-   "name": "豆瓣·热门剧集",
-   "type": 4,
-   "api": "https://gcore.jsdelivr.net/gh/victorix1991/feeds-pub@main/douban/cat/hot_tv.json",
-   "searchable": 0,
-   "quickSearch": 0,
-   "filterable": 0,
-   "changeable": 1
-  },
-  {
-   "key": "豆瓣-showing",
-   "name": "豆瓣·正在热映",
-   "type": 4,
-   "api": "https://gcore.jsdelivr.net/gh/victorix1991/feeds-pub@main/douban/cat/showing.json",
-   "searchable": 0,
-   "quickSearch": 0,
-   "filterable": 0,
-   "changeable": 1
-  },
-  {
-   "key": "豆瓣-tv_cn",
-   "name": "豆瓣·国产剧",
-   "type": 4,
-   "api": "https://gcore.jsdelivr.net/gh/victorix1991/feeds-pub@main/douban/cat/tv_cn.json",
-   "searchable": 0,
-   "quickSearch": 0,
-   "filterable": 0,
-   "changeable": 1
-  },
-  {
-   "key": "豆瓣-tv_us",
-   "name": "豆瓣·美剧",
-   "type": 4,
-   "api": "https://gcore.jsdelivr.net/gh/victorix1991/feeds-pub@main/douban/cat/tv_us.json",
-   "searchable": 0,
-   "quickSearch": 0,
-   "filterable": 0,
-   "changeable": 1
-  },
-  {
-   "key": "豆瓣-tv_kr",
-   "name": "豆瓣·韩剧",
-   "type": 4,
-   "api": "https://gcore.jsdelivr.net/gh/victorix1991/feeds-pub@main/douban/cat/tv_kr.json",
-   "searchable": 0,
-   "quickSearch": 0,
-   "filterable": 0,
-   "changeable": 1
-  },
-  {
-   "key": "豆瓣-tv_jp",
-   "name": "豆瓣·日剧",
-   "type": 4,
-   "api": "https://gcore.jsdelivr.net/gh/victorix1991/feeds-pub@main/douban/cat/tv_jp.json",
-   "searchable": 0,
-   "quickSearch": 0,
-   "filterable": 0,
-   "changeable": 1
-  },
-  {
-   "key": "豆瓣-variety",
-   "name": "豆瓣·综艺",
-   "type": 4,
-   "api": "https://gcore.jsdelivr.net/gh/victorix1991/feeds-pub@main/douban/cat/variety.json",
-   "searchable": 0,
-   "quickSearch": 0,
-   "filterable": 0,
-   "changeable": 1
-  },
-  {
-   "key": "豆瓣-anime",
-   "name": "豆瓣·动画",
-   "type": 4,
-   "api": "https://gcore.jsdelivr.net/gh/victorix1991/feeds-pub@main/douban/cat/anime.json",
-   "searchable": 0,
-   "quickSearch": 0,
-   "filterable": 0,
-   "changeable": 1
-  },
-  {
-   "key": "豆瓣-top250",
-   "name": "豆瓣·豆瓣Top250",
-   "type": 4,
-   "api": "https://gcore.jsdelivr.net/gh/victorix1991/feeds-pub@main/douban/cat/top250.json",
-   "searchable": 0,
-   "quickSearch": 0,
-   "filterable": 0,
-   "changeable": 1
+   "filterable": 0
   },
   {
    "key": "猫眼资源",
