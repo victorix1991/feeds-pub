@@ -61,7 +61,7 @@ check("A6g 豆瓣 10 分类站齐全 type=4 直读 cat/<tid>.json", DB_CATS.ever
   const st = cfg.sites.find((s) => s.key === `豆瓣-${tid}`);
   return st && st.type === 4 && st.api.endsWith(`/douban/cat/${tid}.json`) && !("ext" in st) && !("jar" in st);
 }), cfg.sites.filter((s) => String(s.key).startsWith("豆瓣-")).map((s) => s.key).join(","));
-check("A6h 豆瓣分类单站 type=3 spider.py", cfg.sites.some((s) => s.key === "豆瓣分类" && s.type === 3 && s.api.endsWith("/douban/spider.py")));
+check("A6h 无豆瓣分类 Python 爬虫站（纯静态）", !cfg.sites.some((s) => s.key === "豆瓣分类" || /douban\/spider\.py/i.test(String(s.api))));
 check("A7 YouTube 走 worker /yt", cfg.sites.some((s) => s.api === "https://tvbox-web.sine2058.workers.dev/yt"));
 check("A8 无 wallpaper", !("wallpaper" in cfg));
 check("A9 spider 是 nm.jar", typeof cfg.spider === "string" && /nm\.jar$/.test(cfg.spider), cfg.spider);

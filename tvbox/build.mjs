@@ -29,9 +29,6 @@ const DOUBAN_CATS = [
   ["tv_cn", "国产剧"], ["tv_us", "美剧"], ["tv_kr", "韩剧"], ["tv_jp", "日剧"],
   ["variety", "综艺"], ["anime", "动画"], ["top250", "豆瓣Top250"],
 ];
-const DOUBAN_SPIDER = { key: "豆瓣分类", name: "豆瓣分类", type: 3,
-  api: "https://gcore.jsdelivr.net/gh/victorix1991/feeds-pub@7cd9782ffbf5a86a6c49a066a0af891f960ca86b/douban/spider.py", // 固定版绕 gcore @main 缓存，改 spider 后同步更新此 commit
-  searchable: 0, quickSearch: 0, filterable: 0, changeable: 1 };
 const doubanCatSites = () => DOUBAN_CATS.map(([tid, name]) => ({
   key: `豆瓣-${tid}`, name: `豆瓣·${name}`, type: 4,
   api: `${DEFAULT_HOST}/douban/cat/${tid}.json`,
@@ -335,7 +332,7 @@ function buildConfig(snap, probe, prevState) {
 
   const built = {
     spider: snap.spider || SPIDER,
-    sites: [home, ...(home ? [DOUBAN_SPIDER] : []), ...doubanCats, ...members, yt, backup].filter(Boolean),
+    sites: [home, ...doubanCats, ...members, yt, backup].filter(Boolean),
     lives: [
       { name: "live", type: 0, url: "http://mg.cttv.vip/migu.php", epg: "http://san.qquu.bid:5678/index.php/?ch={name}&date={date}", logo: "https://www.cttv.vip/ys/images/{name}.png" },
       { name: "YouTube直播", type: 0, url: YTLIVE, timeout: 15 },
@@ -385,8 +382,8 @@ function validateConfig(cfg, oldSites) {
     }
   }
   const dj = JSON.stringify(cfg);
-  const dsp = (cfg.sites || []).find((x) => x && x.key === "豆瓣分类");
-  if (db && (!dsp || dsp.type !== 3 || dsp.api !== DOUBAN_SPIDER.api)) errs.push("缺豆瓣分类单站");
+  if ((cfg.sites || []).some((x) => x && x.key === "豆瓣分类")) errs.push("不应有豆瓣分类 Python 爬虫站（纯静态）");
+  if (/douban\/spider\.py/i.test(dj)) errs.push("产物引用了 douban/spider.py");
   if (/douban\/spider\.js/i.test(dj)) errs.push("产物引用了 douban/spider.js");
   if (/douban\/bundle\.json/i.test(dj)) errs.push("产物引用了 douban/bundle.json");
   if ("wallpaper" in cfg) errs.push("wallpaper 应去掉");
