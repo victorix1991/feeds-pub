@@ -320,20 +320,20 @@
   {
    "name": "YouTube直播",
    "type": 0,
-   "url": "https://gcore.jsdelivr.net/gh/victorix1991/feeds-pub@main/ytlive.m3u",
+   "url": "https://fastly.jsdelivr.net/gh/victorix1991/feeds-pub@main/ytlive.m3u",
    "timeout": 15
   },
   {
    "name": "CM_BJ",
    "type": 0,
-   "url": "https://gcore.jsdelivr.net/gh/victorix1991/feeds-pub@main/tvbox-asm/CM_BJ.m3u",
+   "url": "https://fastly.jsdelivr.net/gh/victorix1991/feeds-pub@main/tvbox-asm/CM_BJ.m3u",
    "playerType": 2,
    "timeout": 10
   },
   {
    "name": "CM_JS",
    "type": 0,
-   "url": "https://gcore.jsdelivr.net/gh/victorix1991/feeds-pub@main/tvbox-asm/CM_JS.m3u",
+   "url": "https://fastly.jsdelivr.net/gh/victorix1991/feeds-pub@main/tvbox-asm/CM_JS.m3u",
    "playerType": 2,
    "timeout": 10
   }
