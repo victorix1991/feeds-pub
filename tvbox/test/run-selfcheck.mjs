@@ -45,23 +45,15 @@ check("A2 JSON 合法", cfg && typeof cfg === "object");
 for (const k of ["sites", "lives", "parses", "flags", "doh", "rules", "hosts", "ads", "spider"]) check(`A3 字段 ${k}`, k in cfg);
 check("A4 sites >= 15", cfg.sites.length >= 15, `sites=${cfg.sites.length}`);
 check("A5 lives 4 路", JSON.stringify(cfg.lives.map((l) => l.name)) === JSON.stringify(["live", "YouTube直播", "CM_BJ", "CM_JS"]), JSON.stringify(cfg.lives.map((l) => l.name)));
-// 豆瓣自建：type=4 直读静态 home.json（单页 全部推荐），不再走 spider.js / bundle.json
-const DB_HOME = "https://gcore.jsdelivr.net/gh/victorix1991/feeds-pub@main/douban/home.json";
+// 豆瓣推荐：csp_Douban 单站（nm.jar），静态分类站已撤
 const dbSite = cfg.sites[0];
-check("A6 豆瓣自建是 type=4 + api=douban/home.json", dbSite.key === "豆瓣自建" && dbSite.type === 4 &&
-  dbSite.api === DB_HOME, JSON.stringify({ type: dbSite.type, api: dbSite.api, ext: dbSite.ext }));
-check("A6a 豆瓣自建不挂 ext", !("ext" in dbSite), String(dbSite.ext));
-check("A6b 豆瓣自建不挂 jar", !("jar" in dbSite), String(dbSite.jar));
-check("A6c 无 csp_Douban 站", !cfg.sites.some((s) => /csp_Douban/i.test(String(s.api))));
+check("A6 豆瓣推荐是 csp_Douban 单站", dbSite.key === "豆瓣" && dbSite.name === "豆瓣推荐" && dbSite.type === 3 && dbSite.api === "csp_Douban", JSON.stringify(dbSite));
+check("A6a 豆瓣推荐 jar 是 nm.jar", /nm\.jar$/.test(String(dbSite.jar)), String(dbSite.jar));
+check("A6b 无静态豆瓣站", !cfg.sites.some((s) => s.key === "豆瓣自建" || String(s.key).startsWith("豆瓣-")));
+check("A6c 只有一条 csp_Douban 站", cfg.sites.filter((s) => /csp_Douban/i.test(String(s.api))).length === 1);
 check("A6d 产物不引用 spider.js", !/douban\/spider\.js/i.test(fs.readFileSync(path.join(d1, "tvbox.json"), "utf8")));
 check("A6e 产物不引用 bundle.json", !/douban\/bundle\.json/i.test(fs.readFileSync(path.join(d1, "tvbox.json"), "utf8")));
-check("A6f 只有一条豆瓣自建站", cfg.sites.filter((s) => s.key === "豆瓣自建").length === 1);
-const DB_CATS = ["hot_movie", "hot_tv", "showing", "tv_cn", "tv_us", "tv_kr", "tv_jp", "variety", "anime", "top250"];
-check("A6g 豆瓣 10 分类站齐全 type=4 直读 cat/<tid>.json", DB_CATS.every((tid) => {
-  const st = cfg.sites.find((s) => s.key === `豆瓣-${tid}`);
-  return st && st.type === 4 && st.api.endsWith(`/douban/cat/${tid}.json`) && !("ext" in st) && !("jar" in st);
-}), cfg.sites.filter((s) => String(s.key).startsWith("豆瓣-")).map((s) => s.key).join(","));
-check("A6h 无豆瓣分类 Python 爬虫站（纯静态）", !cfg.sites.some((s) => s.key === "豆瓣分类" || /douban\/spider\.py/i.test(String(s.api))));
+check("A6h 无豆瓣分类 Python 爬虫站", !cfg.sites.some((s) => s.key === "豆瓣分类" || /douban\/spider\.py/i.test(String(s.api))));
 check("A7 YouTube 走 worker /yt", cfg.sites.some((s) => s.api === "https://tvbox-web.sine2058.workers.dev/yt"));
 check("A8 无 wallpaper", !("wallpaper" in cfg));
 check("A9 spider 是 nm.jar", typeof cfg.spider === "string" && /nm\.jar$/.test(cfg.spider), cfg.spider);
