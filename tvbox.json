@@ -4,13 +4,12 @@
   {
    "key": "豆瓣自建",
    "name": "豆瓣推荐",
-   "type": 3,
-   "api": "https://cdn.jsdelivr.net/gh/victorix1991/feeds-pub@main/douban/spider.js",
+   "type": 4,
+   "api": "https://cdn.jsdelivr.net/gh/victorix1991/feeds-pub@main/douban/home.json",
    "searchable": 0,
    "quickSearch": 0,
    "filterable": 0,
-   "changeable": 1,
-   "ext": "https://cdn.jsdelivr.net/gh/victorix1991/feeds-pub@main/douban/bundle.json"
+   "changeable": 1
   },
   {
    "key": "U酷资源",
