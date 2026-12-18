@@ -3,6 +3,14 @@
 Same logic/output as the T4 server it replaces: home + first MAXPG pages of each class,
 written as one bundle (douban/bundle.json).
 
+A second file, home.json (same directory as the bundle), is written as well: it is a
+single TVBox type=4 home page (class/filters/page/pagecount/limit/total/list) whose
+list is the first page of every category merged and de-duplicated by vod_id, in
+CLASSES order (first occurrence wins). Entries keep the bundle's slim() format; the
+bundle itself (douban/bundle.json) is unchanged. Both files are serialized and
+validated in memory first and only then swapped in via .tmp + os.replace, so a
+validation failure leaves neither file overwritten.
+
 Resilience: a category whose first page fails is carried over verbatim from the
 previous bundle (checked out at the output path before we run); only if fewer than
 half of the categories were fetched fresh this round do we refuse to publish.
@@ -27,6 +35,7 @@ CLASSES = [
     ("top250", "豆瓣Top250", "movie_top250"),
 ]
 HOME = [("movie_real_time_hotest", 10), ("tv_real_time_hotest", 10)]
+ITEM_KEYS = ("vod_id", "vod_name", "vod_pic", "vod_remarks")
 _last = [0.0]
 stat = {"req": 0, "fail": 0, "codes": {}}
 
@@ -80,6 +89,81 @@ def fetch(coll, start, count):
         return {"total": 0, "items": []}
     return {"total": int(d.get("total") or 0),
             "items": [slim(i) for i in (d.get("subject_collection_items") or [])]}
+
+
+def bundle_home_json(bundle):
+    """TVBox type=4 home page built from a bundle: class=全部推荐, list=各分类第一页
+    merged and de-duplicated by vod_id (CLASSES order, first occurrence wins).
+    Pure function of the bundle; items are reused verbatim (slim() format)."""
+    cats = bundle.get("c") or {}
+    lst, seen = [], set()
+    for tid, name, _ in CLASSES:
+        pg = cats.get(f"{tid}_1")
+        if not isinstance(pg, dict):
+            continue
+        for it in pg.get("list") or []:
+            vid = it.get("vod_id") if isinstance(it, dict) else None
+            if not vid or vid in seen:
+                continue
+            seen.add(vid)
+            lst.append(it)
+    return {"class": [{"type_id": "all", "type_name": "全部推荐"}], "filters": {},
+            "page": 1, "pagecount": 1, "limit": len(lst), "total": len(lst), "list": lst}
+
+
+def validate_home_json(home):
+    """Errors list for a home.json payload that isn't a usable type=4 home page."""
+    errs = []
+    if not isinstance(home, dict):
+        return ["not an object"]
+    want = ["class", "filters", "page", "pagecount", "limit", "total", "list"]
+    for k in want:
+        if k not in home:
+            errs.append(f"missing {k}")
+    if set(home) - set(want):
+        errs.append(f"extra keys {sorted(set(home) - set(want))}")
+    if home.get("class") != [{"type_id": "all", "type_name": "全部推荐"}]:
+        errs.append("class != [{type_id:all,type_name:全部推荐}]")
+    if home.get("filters") != {}:
+        errs.append("filters != {}")
+    for k in ("page", "pagecount"):
+        if home.get(k) != 1:
+            errs.append(f"{k} != 1")
+    lst = home.get("list")
+    if not isinstance(lst, list) or not lst:
+        errs.append("list empty")
+        return errs
+    for k in ("limit", "total"):
+        if not isinstance(home.get(k), int) or isinstance(home.get(k), bool) or home.get(k) != len(lst):
+            errs.append(f"{k} != len(list)={len(lst)}")
+    seen = set()
+    for i, it in enumerate(lst):
+        if not isinstance(it, dict):
+            errs.append(f"list[{i}] not an object")
+            break
+        if set(it) != set(ITEM_KEYS):
+            errs.append(f"list[{i}] keys {sorted(it)}")
+            break
+        vid = it.get("vod_id")
+        if not isinstance(vid, str) or not vid:
+            errs.append(f"list[{i}] bad vod_id")
+            break
+        if vid in seen:
+            errs.append(f"list[{i}] duplicate vod_id {vid}")
+            break
+        seen.add(vid)
+        if not isinstance(it.get("vod_name"), str) or not isinstance(it.get("vod_pic"), str) \
+                or not isinstance(it.get("vod_remarks"), str):
+            errs.append(f"list[{i}] bad field types")
+            break
+    return errs
+
+
+def write_atomic(target, text):
+    tmp = target + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(text)
+    os.replace(tmp, target)
 
 
 def load_prev(path):
@@ -179,11 +263,28 @@ def main():
     if fresh * 2 < len(CLASSES) or not lst:
         print("VALIDATION FAIL: not writing", flush=True)
         return 1
-    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     bundle = {"v": 1, "at": now, "home": home, "c": cats, "cat_at": cat_at, "stale": stale}
-    with open(out + ".tmp", "w") as f:
-        json.dump(bundle, f, ensure_ascii=False, separators=(",", ":"))
-    os.replace(out + ".tmp", out)
+    home_json = bundle_home_json(bundle)
+    herrs = validate_home_json(home_json)
+    if herrs:
+        # home.json 是 type=4 站点的首页，空了就不能发布；同样一个字节也不写
+        print("VALIDATION FAIL (home.json): " + "; ".join(herrs) + " -- not writing", flush=True)
+        return 1
+    bundle_text = json.dumps(bundle, ensure_ascii=False, separators=(",", ":"))
+    home_text = json.dumps(home_json, ensure_ascii=False, separators=(",", ":"))
+    # re-parse what we are about to write: nothing lands on disk unless both parse
+    try:
+        json.loads(bundle_text)
+        json.loads(home_text)
+    except Exception as e:
+        print(f"VALIDATION FAIL (serialize): {e} -- not writing", flush=True)
+        return 1
+    home_out = os.path.join(os.path.dirname(out) or ".", "home.json")
+    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+    write_atomic(out, bundle_text)
+    write_atomic(home_out, home_text)
+    print(f"HOME_JSON {home_out} limit={home_json['limit']} total={home_json['total']} "
+          f"classes={len(home_json['class'])}", flush=True)
     sp = os.environ.get("GITHUB_STEP_SUMMARY")
     if sp:
         try:
@@ -193,6 +294,7 @@ def main():
                 f"- 新鲜分类：{fresh}/{len(CLASSES)}（{', '.join(t for t, _, _ in CLASSES if t not in stale and t not in missing) or '-'}）",
                 f"- 沿用上一版：{', '.join(stale) or '-'}",
                 f"- 缺席分类：{', '.join(missing) or '-'}",
+                f"- home.json：{home_json['total']} 条（各分类第一页按 vod_id 去重）",
             ]
             if home_stale:
                 lines.append("- home 列表：沿用上一版")
@@ -204,7 +306,8 @@ def main():
                 f.write("\n".join(lines) + "\n")
         except Exception as e:
             print(f"summary write failed: {e}", flush=True)
-    note = f"home={len(lst)} pages={len(cats)} req={stat['req']} fail={stat['fail']} stale={','.join(stale) or '-'}"
+    note = (f"home={len(lst)} pages={len(cats)} req={stat['req']} fail={stat['fail']} "
+            f"stale={','.join(stale) or '-'} home_json={home_json['total']}")
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as f:
             f.write(f"note={note}\n")
