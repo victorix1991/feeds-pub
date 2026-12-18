@@ -21,19 +21,8 @@ import path from "node:path";
 
 const DEFAULT_HOST = "https://gcore.jsdelivr.net/gh/victorix1991/feeds-pub@main";
 const YT_SEARCH = "https://tvbox-web.sine2058.workers.dev/yt";
-// 豆瓣自建：TVBox type=4 直读静态页。静态文件无法按 ?ac=videolist&t= 查询分流，
-// 故全部推荐 home.json 一站 + 每分类 cat/<tid>.json 一站，分类齐全。
-const DOUBAN_HOME = `${DEFAULT_HOST}/douban/home.json`;
-const DOUBAN_CATS = [
-  ["hot_movie", "热门电影"], ["hot_tv", "热门剧集"], ["showing", "正在热映"],
-  ["tv_cn", "国产剧"], ["tv_us", "美剧"], ["tv_kr", "韩剧"], ["tv_jp", "日剧"],
-  ["variety", "综艺"], ["anime", "动画"], ["top250", "豆瓣Top250"],
-];
-const doubanCatSites = () => DOUBAN_CATS.map(([tid, name]) => ({
-  key: `豆瓣-${tid}`, name: `豆瓣·${name}`, type: 4,
-  api: `${DEFAULT_HOST}/douban/cat/${tid}.json`,
-  searchable: 0, quickSearch: 0, filterable: 0, changeable: 1,
-}));
+// 豆瓣推荐：csp_Douban 单站（nm.jar 内置，手机直连豆瓣，站内分类标签齐全）。
+// 静态分类站已撤（2026-12-18 徐捷定）。
 const YTLIVE = `${DEFAULT_HOST}/ytlive.m3u`;
 const CM_BJ_URL = `${DEFAULT_HOST}/tvbox-asm/CM_BJ.m3u`;
 const CM_JS_URL = `${DEFAULT_HOST}/tvbox-asm/CM_JS.m3u`;
@@ -70,8 +59,6 @@ const SITE_FIELDS = ["key", "name", "type", "api", "searchable", "quickSearch", 
 // 站点名里自带的"官网/播客/只看"类站点：沿用 worker.js 的过滤规则（DROP_NAME_RE 精简版）
 const DROP_NAME_RE = /网盘|夸克|UC|阿里|百度|天翼|115|盘|4K|玩偶|木偶|花卷|多多|蜡笔|虎斑|小纸条|找资源|云搜|宜搜|AliPS|推送|Alist|AList|WebDav|WebDAV|Emby|DIY|听书|儿歌|音乐|歌曲|电台|KTV|舞曲|跳舞|教学|戏曲|体育|直播|课堂|少儿|教育|墙外|Adult|成人|福利/;
 const DROP_API_RE = /Pan|Alist|AList|WebDAV|Emby|DiyVod|Push|Wogg|Quark|Zhaozy|Upyunso|Yisou|AliPS|Gitcafe/;
-// 备用豆瓣 csp_Douban：设计明确“不用 csp_Douban 顶替”，直接跳过
-const DROP_API_BACKUP_RE = /csp_Douban/i;
 const DROP_PARSE_URL_RE = /[?&]key=|qiaoji8\.com|parwix\.com|bozrc\.com/i;
 const BROWSE_ONLY_RE = /短剧|直播|音乐|有声|听书|漫画|小说|相声|评书|看球|体育|广播|电台|FM/;
 const BLACKLIST = ["广告", "公告", "公众号", "微信", "关注", "失效", "测试", "更新", "免责", "加群", "QQ群", "Q群", "配置", "急救"];
@@ -184,17 +171,13 @@ function buildConfig(snap, probe, prevState) {
     if (!s) continue;
     if (isFixedKey(s)) { /* 固定位站点：首页/YouTube/备用豆瓣，不过滤 */ }
     if (BLACKLIST.some((w) => s.name.includes(w))) continue;
-    if (DROP_NAME_RE.test(`${s.name} ${s.key}`) || DROP_API_RE.test(s.api) || DROP_API_BACKUP_RE.test(s.api)) continue;
-    // 豆瓣自建站：type=4 直读静态 home.json（全部推荐），分类站另行展开
-    // 不走 spider.js / bundle.json，不挂 ext，不挂 jar
-    if (s.key === "豆瓣自建" || /^__TVBOX_BASE__\/douban$/i.test(s.api) || /\/douban$/i.test(s.api)) {
-      s.type = 4;
-      s.api = DOUBAN_HOME;
-      delete s.ext;
-      delete s.jar;
-      if (s.searchable === undefined) s.searchable = 0;
-      if (s.quickSearch === undefined) s.quickSearch = 0;
-      if (s.filterable === undefined) s.filterable = 0;
+    if (DROP_NAME_RE.test(`${s.name} ${s.key}`) || DROP_API_RE.test(s.api)) continue;
+    // 豆瓣：静态自建站撤掉；快照里的 csp_Douban 备用站转正为「豆瓣推荐」单站
+    if (s.key === "豆瓣自建") continue;
+    if (s.key === "豆瓣" || /^csp_Douban$/i.test(s.api)) {
+      s.key = "豆瓣"; s.name = "豆瓣推荐"; s.type = 3; s.api = "csp_Douban";
+      s.jar = SPIDER; delete s.ext;
+      s.searchable = 0; s.quickSearch = 0; s.filterable = 0; s.changeable = 1;
     }
     // 自引用改写：自家地址按设计换成公开可达地址
     else if (/^__TVBOX_BASE__\/yt$/i.test(s.api) || /\/yt$/i.test(s.api)) s.api = YT_SEARCH;
@@ -205,13 +188,6 @@ function buildConfig(snap, probe, prevState) {
   }
   sites.forEach((x) => {
     if (x.type === 3 && typeof x.jar === "string") x.jar = SPIDER;
-    // 豆瓣自建站是 type=4 静态 JSON：不挂 ext、不挂 jar、不引用 spider.js
-    if (x.key === "豆瓣自建") {
-      x.type = 4;
-      x.api = DOUBAN_HOME;
-      delete x.ext;
-      delete x.jar;
-    }
   });
   if (skipped.length) log("跳过站点:", skipped.join(", "));
 
@@ -244,13 +220,11 @@ function buildConfig(snap, probe, prevState) {
   (snap.ads || []).forEach((a) => typeof a === "string" && ads.add(a));
   (snap.hosts || []).forEach((h) => typeof h === "string" && hosts.add(h));
 
-  // 首页/YouTube/备用豆瓣 固定位置
+  // 首页豆瓣/YouTube 固定位置
   const isFixed = isFixedKey;
-  const home = sites.find((x) => x.key === "豆瓣自建") || null;
-  const doubanCats = home ? doubanCatSites() : [];
+  const home = sites.find((x) => x.key === "豆瓣") || null;
   const yt = sites.find((x) => x.key === "YouTube") || null;
-  const backup = sites.find((x) => x.key === "豆瓣") || null;
-  const isCandidate = (x) => x !== home && !doubanCats.includes(x) && x !== backup && x !== yt && Number(x.searchable ?? 1) !== 0 && !BROWSE_ONLY_RE.test(x.name);
+  const isCandidate = (x) => x !== home && x !== yt && Number(x.searchable ?? 1) !== 0 && !BROWSE_ONLY_RE.test(x.name);
   const candidates = sites.filter(isCandidate);
   const pool = candidates;
 
@@ -332,7 +306,7 @@ function buildConfig(snap, probe, prevState) {
 
   const built = {
     spider: snap.spider || SPIDER,
-    sites: [home, ...doubanCats, ...members, yt, backup].filter(Boolean),
+    sites: [home, ...members, yt].filter(Boolean),
     lives: [
       { name: "live", type: 0, url: "http://mg.cttv.vip/migu.php", epg: "http://san.qquu.bid:5678/index.php/?ch={name}&date={date}", logo: "https://www.cttv.vip/ys/images/{name}.png" },
       { name: "YouTube直播", type: 0, url: YTLIVE, timeout: 15 },
@@ -367,22 +341,18 @@ function validateConfig(cfg, oldSites) {
   const names = (cfg.lives || []).map((l) => l && l.name);
   if (JSON.stringify(names) !== JSON.stringify(LIVE_NAMES)) errs.push(`lives 不是 4 路 [${LIVE_NAMES}]，实际 [${names}]`);
   if (!isHttp(cfg.spider) || !/nm\.jar$/i.test(cfg.spider)) errs.push(`spider 不是 nm.jar: ${cfg.spider}`);
-  // 豆瓣自建：全部推荐 + 10 分类站，type=4 直读静态页；不挂 ext/jar，不引用 spider.js
-  const db = (cfg.sites || []).find((s) => s && s.key === "豆瓣自建");
-  if (db) {
-    if (db.type !== 4) errs.push(`豆瓣自建 type 应为 4，实际 ${db.type}`);
-    if (db.api !== DOUBAN_HOME) errs.push(`豆瓣自建 api 应为 ${DOUBAN_HOME}，实际 ${db.api}`);
-    if ("ext" in db) errs.push("豆瓣自建不应挂 ext");
-    if ("jar" in db) errs.push("豆瓣自建不应挂 jar");
-    for (const want of doubanCatSites()) {
-      const got = (cfg.sites || []).find((s) => s && s.key === want.key);
-      if (!got) errs.push(`缺豆瓣分类站 ${want.key}`);
-      else if (got.type !== 4 || got.api !== want.api || "ext" in got || "jar" in got)
-        errs.push(`豆瓣分类站 ${want.key} 不合规: ${JSON.stringify(got)}`);
-    }
+  // 豆瓣推荐：csp_Douban 单站，静态分类站不得残留
+  const db = (cfg.sites || []).find((s) => s && s.key === "豆瓣");
+  if (!db) errs.push("缺豆瓣推荐 csp_Douban 站");
+  else {
+    if (db.type !== 3) errs.push(`豆瓣推荐 type 应为 3，实际 ${db.type}`);
+    if (db.api !== "csp_Douban") errs.push(`豆瓣推荐 api 应为 csp_Douban，实际 ${db.api}`);
+    if (db.jar !== SPIDER) errs.push("豆瓣推荐 jar 应为 nm.jar");
   }
+  if ((cfg.sites || []).some((x) => x && (x.key === "豆瓣自建" || String(x.key).startsWith("豆瓣-"))))
+    errs.push("静态豆瓣分类站未撤干净");
   const dj = JSON.stringify(cfg);
-  if ((cfg.sites || []).some((x) => x && x.key === "豆瓣分类")) errs.push("不应有豆瓣分类 Python 爬虫站（纯静态）");
+  if ((cfg.sites || []).some((x) => x && x.key === "豆瓣分类")) errs.push("不应有豆瓣分类 Python 爬虫站");
   if (/douban\/spider\.py/i.test(dj)) errs.push("产物引用了 douban/spider.py");
   if (/douban\/spider\.js/i.test(dj)) errs.push("产物引用了 douban/spider.js");
   if (/douban\/bundle\.json/i.test(dj)) errs.push("产物引用了 douban/bundle.json");
