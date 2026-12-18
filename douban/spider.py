@@ -1,5 +1,8 @@
+# coding=utf-8
 """豆瓣分类单站：读静态 bundle.json，站内 10 个分类页签。"""
 import json
+import sys
+sys.path.append("..")
 from base.spider import Spider as BaseSpider
 
 BUNDLE_URL = "https://gcore.jsdelivr.net/gh/victorix1991/feeds-pub@main/douban/bundle.json"
@@ -10,12 +13,16 @@ CLASSES = [
 ]
 
 class Spider(BaseSpider):
+    def getName(self):
+        return "豆瓣分类"
+
     def init(self, extend=""):
         self._bundle = None
 
     def _load(self):
         if self._bundle is None:
-            self._bundle = self.net.json(BUNDLE_URL, {"timeout": 15000})
+            rsp = self.fetch(BUNDLE_URL)
+            self._bundle = json.loads(rsp.text)
         return self._bundle
 
     def homeContent(self, filter):
