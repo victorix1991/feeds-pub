@@ -112,10 +112,10 @@
    "changeable": 1
   },
   {
-   "key": "U酷资源",
-   "name": "U酷资源┃刺桐",
+   "key": "猫眼资源",
+   "name": "猫眼资源┃刺桐",
    "type": 1,
-   "api": "https://api.ukuapi88.com/api.php/provide/vod/",
+   "api": "https://api.maoyanapi.top/api.php/provide/vod/",
    "searchable": 1,
    "quickSearch": 1
   },
@@ -128,10 +128,10 @@
    "quickSearch": 1
   },
   {
-   "key": "猫眼资源",
-   "name": "猫眼资源┃刺桐",
+   "key": "U酷资源",
+   "name": "U酷资源┃刺桐",
    "type": 1,
-   "api": "https://api.maoyanapi.top/api.php/provide/vod/",
+   "api": "https://api.ukuapi88.com/api.php/provide/vod/",
    "searchable": 1,
    "quickSearch": 1
   },
@@ -152,14 +152,6 @@
    "quickSearch": 1
   },
   {
-   "key": "无尽资源",
-   "name": "无尽资源┃刺桐",
-   "type": 1,
-   "api": "https://api.wujinapi.com/api.php/provide/vod/",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
    "key": "优质资源",
    "name": "优质资源┃刺桐",
    "type": 1,
@@ -172,6 +164,14 @@
    "name": "360资源┃刺桐",
    "type": 1,
    "api": "https://360zy.com/api.php/provide/vod/",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "无尽资源",
+   "name": "无尽资源┃刺桐",
+   "type": 1,
+   "api": "https://api.wujinapi.com/api.php/provide/vod/",
    "searchable": 1,
    "quickSearch": 1
   },
