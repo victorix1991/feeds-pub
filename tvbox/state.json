@@ -1,10 +1,10 @@
 {
  "v": 6,
- "round": "2026-12-18T05:26:57.901Z",
+ "round": "2026-12-18T11:26:17.768Z",
  "order": [
   "1|api.maoyanapi.top/api.php/provide/vod|\"\"",
-  "1|hhzyapi.com/api.php/provide/vod|\"\"",
   "1|api.ukuapi88.com/api.php/provide/vod|\"\"",
+  "1|hhzyapi.com/api.php/provide/vod|\"\"",
   "1|api.guangsuapi.com/api.php/provide/vod|\"\"",
   "1|www.huyaapi.com/api.php/provide/vod|\"\"",
   "1|api.yyzy-tv.vip/inc/api_mac10_all.php|\"\"",
@@ -39,37 +39,44 @@
   "1|api.ukuapi88.com/api.php/provide/vod|\"\"": [
    262,
    4848,
-   8262
+   8262,
+   855
   ],
   "1|www.huyaapi.com/api.php/provide/vod|\"\"": [
    205,
    1051,
-   3612
+   3612,
+   879
   ],
   "1|api.guangsuapi.com/api.php/provide/vod|\"\"": [
    126,
    1219,
-   1836
+   1836,
+   5946
   ],
   "1|api.wujinapi.com/api.php/provide/vod|\"\"": [
    415,
    1093,
-   3232
+   3232,
+   1250
   ],
   "1|hhzyapi.com/api.php/provide/vod|\"\"": [
    236,
    6438,
-   4496
+   4496,
+   12747
   ],
   "1|api.yyzy-tv.vip/inc/api_mac10_all.php|\"\"": [
    458,
    1806,
-   1762
+   1762,
+   2032
   ],
   "1|360zy.com/api.php/provide/vod|\"\"": [
    445,
    686,
-   1750
+   1750,
+   747
   ]
  },
  "play": {
@@ -95,6 +102,11 @@
     "p": 1,
     "t": 3722,
     "k": 1273
+   },
+   {
+    "p": 1,
+    "t": 4515,
+    "k": 1376
    }
   ],
   "1|www.huyaapi.com/api.php/provide/vod|\"\"": [
@@ -112,6 +124,11 @@
     "p": 1,
     "t": 1765,
     "k": 1137
+   },
+   {
+    "p": 1,
+    "t": 2089,
+    "k": 724
    }
   ],
   "1|api.guangsuapi.com/api.php/provide/vod|\"\"": [
@@ -129,6 +146,11 @@
     "p": 1,
     "t": 1451,
     "k": 1280
+   },
+   {
+    "p": 1,
+    "t": 1532,
+    "k": 1157
    }
   ],
   "1|api.wujinapi.com/api.php/provide/vod|\"\"": [
@@ -146,6 +168,11 @@
     "p": 0,
     "t": null,
     "k": null
+   },
+   {
+    "p": 1,
+    "t": 2699,
+    "k": 257
    }
   ],
   "1|hhzyapi.com/api.php/provide/vod|\"\"": [
@@ -163,6 +190,11 @@
     "p": 1,
     "t": 1469,
     "k": 1427
+   },
+   {
+    "p": 1,
+    "t": 1576,
+    "k": 1050
    }
   ],
   "1|api.yyzy-tv.vip/inc/api_mac10_all.php|\"\"": [
@@ -180,6 +212,11 @@
     "p": 1,
     "t": 2271,
     "k": 1137
+   },
+   {
+    "p": 1,
+    "t": 2444,
+    "k": 921
    }
   ],
   "1|360zy.com/api.php/provide/vod|\"\"": [
@@ -197,9 +234,14 @@
     "p": 1,
     "t": 2863,
     "k": 1194
+   },
+   {
+    "p": 0,
+    "t": null,
+    "k": null
    }
   ]
  },
  "stale": false,
- "at": "2026-12-18T10:41:00.430Z"
+ "at": "2026-12-18T11:26:48.094Z"
 }
