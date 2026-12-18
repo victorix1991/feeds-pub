@@ -12,6 +12,16 @@
    "changeable": 1
   },
   {
+   "key": "豆瓣分类",
+   "name": "豆瓣分类",
+   "type": 3,
+   "api": "https://gcore.jsdelivr.net/gh/victorix1991/feeds-pub@main/douban/spider.py",
+   "searchable": 0,
+   "quickSearch": 0,
+   "filterable": 0,
+   "changeable": 1
+  },
+  {
    "key": "豆瓣-hot_movie",
    "name": "豆瓣·热门电影",
    "type": 4,
