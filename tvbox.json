@@ -29,18 +29,18 @@
    "quickSearch": 1
   },
   {
-   "key": "豪华资源",
-   "name": "豪华资源┃刺桐",
-   "type": 1,
-   "api": "https://hhzyapi.com/api.php/provide/vod",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
    "key": "光速资源",
    "name": "光速资源┃刺桐",
    "type": 1,
    "api": "https://api.guangsuapi.com/api.php/provide/vod/",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "豪华资源",
+   "name": "豪华资源┃刺桐",
+   "type": 1,
+   "api": "https://hhzyapi.com/api.php/provide/vod",
    "searchable": 1,
    "quickSearch": 1
   },
@@ -151,15 +151,6 @@
    "jar": "https://11405.kstore.space/xiaye/nm/nm.jar"
   },
   {
-   "key": "界影视",
-   "name": "界影2k",
-   "type": 3,
-   "api": "http://140.210.14.201:666/yl/lib/apiv285apiv285apiv2023%E7%95%8C%E5%BD%B1%E8%A7%86.py",
-   "searchable": 1,
-   "quickSearch": 1,
-   "jar": "https://11405.kstore.space/xiaye/nm/nm.jar"
-  },
-  {
    "key": "文才影视2k",
    "name": "文才2k",
    "type": 3,
@@ -208,6 +199,15 @@
    "searchable": 1,
    "quickSearch": 1,
    "ext": "http://140.210.14.201:666/yl/lib/%E6%9D%A5%E7%9C%8B%E7%82%B9%E6%92%AD.json",
+   "jar": "https://11405.kstore.space/xiaye/nm/nm.jar"
+  },
+  {
+   "key": "界影视",
+   "name": "界影2k",
+   "type": 3,
+   "api": "http://140.210.14.201:666/yl/lib/apiv285apiv285apiv2023%E7%95%8C%E5%BD%B1%E8%A7%86.py",
+   "searchable": 1,
+   "quickSearch": 1,
    "jar": "https://11405.kstore.space/xiaye/nm/nm.jar"
   },
   {
