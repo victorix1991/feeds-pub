@@ -202,15 +202,6 @@
    "jar": "https://11405.kstore.space/xiaye/nm/nm.jar"
   },
   {
-   "key": "界影视",
-   "name": "界影2k",
-   "type": 3,
-   "api": "http://140.210.14.201:666/yl/lib/apiv285apiv285apiv2023%E7%95%8C%E5%BD%B1%E8%A7%86.py",
-   "searchable": 1,
-   "quickSearch": 1,
-   "jar": "https://11405.kstore.space/xiaye/nm/nm.jar"
-  },
-  {
    "key": "热播影视",
    "name": "热播2k",
    "type": 3,
@@ -266,6 +257,15 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1,
+   "jar": "https://11405.kstore.space/xiaye/nm/nm.jar"
+  },
+  {
+   "key": "界影视",
+   "name": "界影2k",
+   "type": 3,
+   "api": "http://140.210.14.201:666/yl/lib/apiv285apiv285apiv2023%E7%95%8C%E5%BD%B1%E8%A7%86.py",
+   "searchable": 1,
+   "quickSearch": 1,
    "jar": "https://11405.kstore.space/xiaye/nm/nm.jar"
   },
   {
