@@ -1,24 +1,24 @@
 {
- "at": "2026-12-18T23:24:50.150Z",
+ "at": "2026-12-19T05:26:21.597Z",
  "deep": {
-  "at": "2026-12-18T23:24:50.150Z",
+  "at": "2026-12-19T05:26:21.597Z",
   "cms": {
    "https://api.yyzy-tv.vip/inc/api_mac10_all.php": {
     "r": "ok",
-    "ms": 1244,
+    "ms": 1619,
     "play": {
      "p": 1,
-     "ttfb": 2033,
-     "kbps": 1041
+     "ttfb": 4476,
+     "kbps": 471
     }
    },
    "https://360zy.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 1132,
+    "ms": 2237,
     "play": {
      "p": 1,
-     "ttfb": 1259,
-     "kbps": 8924
+     "ttfb": 7046,
+     "kbps": 6706
     }
    },
    "https://api.maoyanapi.top/api.php/provide/vod/": {
@@ -26,23 +26,17 @@
    },
    "https://api.niuniuzy.me/api.php/provide/vod/": {
     "r": "empty",
-    "ms": 653
+    "ms": 934
    },
    "https://cj.yayazy.net/api.php/provide/vod/": {
     "r": "empty",
-    "ms": 743
+    "ms": 981
    },
    "https://caiji.maotaizy.cc/api.php/provide/vod/from/mtm3u8/at/josn/": {
     "r": "unknown"
    },
    "https://hhzyapi.com/api.php/provide/vod": {
-    "r": "ok",
-    "ms": 863,
-    "play": {
-     "p": 1,
-     "ttfb": 1190,
-     "kbps": 1906
-    }
+    "r": "unknown"
    },
    "https://jszyapi.com/api.php/provide/vod": {
     "r": "unknown"
@@ -52,7 +46,7 @@
    },
    "https://api.okzyw.net/api.php/provide/vod/?ac=list": {
     "r": "empty",
-    "ms": 622
+    "ms": 907
    },
    "http://cj.ffzyapi.com/api.php/provide/vod/": {
     "r": "unknown"
@@ -71,49 +65,43 @@
    },
    "http://sdzyapi.com/api.php/provide/vod/": {
     "r": "empty",
-    "ms": 460
+    "ms": 644
    },
    "https://m3u8.apiyhzy.com/api.php/provide/vod/": {
     "r": "unknown"
    },
    "https://api.ukuapi88.com/api.php/provide/vod/": {
-    "r": "ok",
-    "ms": 729,
-    "play": {
-     "p": 1,
-     "ttfb": 2861,
-     "kbps": 1825
-    }
+    "r": "unknown"
    },
    "https://api.guangsuapi.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 924,
+    "ms": 1221,
     "play": {
      "p": 1,
-     "ttfb": 1336,
-     "kbps": 1493
+     "ttfb": 1257,
+     "kbps": 1393
     }
    },
    "https://tyyszyapi.com/api.php/provide/vod/": {
     "r": "empty",
-    "ms": 774
+    "ms": 3198
    },
    "https://www.huyaapi.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 821,
+    "ms": 1365,
     "play": {
      "p": 1,
-     "ttfb": 1374,
-     "kbps": 1537
+     "ttfb": 1335,
+     "kbps": 1055
     }
    },
    "https://api.wujinapi.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 788,
+    "ms": 1101,
     "play": {
      "p": 1,
-     "ttfb": 2289,
-     "kbps": 1433
+     "ttfb": 2588,
+     "kbps": 1618
     }
    },
    "https://subocaiji.com/api.php/provide/vod/": {
@@ -121,21 +109,15 @@
    },
    "https://caiji.moduapi.cc/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 1018,
+    "ms": 5089,
     "play": {
      "p": 1,
-     "ttfb": 2233,
-     "kbps": 1684
+     "ttfb": 2027,
+     "kbps": 1446
     }
    },
    "https://api.zuidapi.com/api.php/provide/vod/from/zuidam3u8/": {
-    "r": "ok",
-    "ms": 1182,
-    "play": {
-     "p": 1,
-     "ttfb": 2255,
-     "kbps": 835
-    }
+    "r": "unknown"
    },
    "https://iqiyizyapi.com/api.php/provide/vod/": {
     "r": "unknown"
@@ -148,7 +130,7 @@
    },
    "https://xy.183933.xyz/php/pt.php/provide/vod/": {
     "r": "ok",
-    "ms": 1140,
+    "ms": 1942,
     "play": {
      "p": 0,
      "why": "no-m3u8"
@@ -156,7 +138,7 @@
    },
    "https://xy.183933.xyz/php/acfun.php/provide/vod": {
     "r": "ok",
-    "ms": 1181,
+    "ms": 2384,
     "play": {
      "p": 0,
      "why": "no-m3u8"
@@ -164,7 +146,7 @@
    },
    "https://xy.183933.xyz/php/咪咕.php": {
     "r": "ok",
-    "ms": 1355,
+    "ms": 4991,
     "play": {
      "p": 0,
      "why": "no-m3u8"
@@ -172,7 +154,7 @@
    },
    "https://xy.183933.xyz/php/ls.php/vod": {
     "r": "ok",
-    "ms": 1532,
+    "ms": 5213,
     "play": {
      "p": 0,
      "why": "no-m3u8"
@@ -180,15 +162,15 @@
    },
    "http://tyyszy.com/api.php/provide/vod": {
     "r": "empty",
-    "ms": 471
+    "ms": 500
    },
    "http://ffzy.tv/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 825,
+    "ms": 715,
     "play": {
      "p": 1,
-     "ttfb": 1974,
-     "kbps": 1993
+     "ttfb": 1821,
+     "kbps": 1752
     }
    },
    "https://suoniapi.com/api.php/provide/vod/at/xml/": {
@@ -199,11 +181,11 @@
    },
    "https://www.hongniuzy2.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 771,
+    "ms": 1423,
     "play": {
      "p": 1,
-     "ttfb": 879,
-     "kbps": 1637
+     "ttfb": 910,
+     "kbps": 1320
     }
    }
   },
@@ -248,8 +230,9 @@
   },
   "lives": {
    "live": {
-    "r": "unknown",
-    "err": "HTTPError"
+    "channels": 178,
+    "sampled": 3,
+    "ok": 0
    }
   },
   "parses": {
@@ -271,6 +254,6 @@
    "https://jx.m3u8.tv/jiexi/?url=": "alive"
   },
   "late": false,
-  "kb": 5344
+  "kb": 4050
  }
 }
