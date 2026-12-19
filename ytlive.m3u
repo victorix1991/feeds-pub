@@ -7,14 +7,16 @@ https://www.youtube.com/watch?v=fMbq8IaIDxk
 https://www.youtube.com/watch?v=0i7n3r01L2U
 #EXTINF:-1 tvg-name="CGTN Europe" tvg-logo="https://i.ytimg.com/vi/8aw1QnkbgRU/hqdefault.jpg" group-title="央视",CGTN Europe
 https://www.youtube.com/watch?v=8aw1QnkbgRU
-#EXTINF:-1 tvg-name="CCTV电视剧 1" tvg-logo="https://i.ytimg.com/vi/t4IqvJ9eMI0/hqdefault.jpg" group-title="马拉松",CCTV电视剧 1
-https://www.youtube.com/watch?v=t4IqvJ9eMI0
-#EXTINF:-1 tvg-name="CCTV电视剧 2" tvg-logo="https://i.ytimg.com/vi/VaTLqXjEz0k/hqdefault.jpg" group-title="马拉松",CCTV电视剧 2
+#EXTINF:-1 tvg-name="CCTV电视剧 1" tvg-logo="https://i.ytimg.com/vi/VaTLqXjEz0k/hqdefault.jpg" group-title="马拉松",CCTV电视剧 1
 https://www.youtube.com/watch?v=VaTLqXjEz0k
+#EXTINF:-1 tvg-name="CCTV电视剧 2" tvg-logo="https://i.ytimg.com/vi/t4IqvJ9eMI0/hqdefault.jpg" group-title="马拉松",CCTV电视剧 2
+https://www.youtube.com/watch?v=t4IqvJ9eMI0
 #EXTINF:-1 tvg-name="CCTV电视剧 3" tvg-logo="https://i.ytimg.com/vi/clQL5keqAEQ/hqdefault.jpg" group-title="马拉松",CCTV电视剧 3
 https://www.youtube.com/watch?v=clQL5keqAEQ
-#EXTINF:-1 tvg-name="乐视视频" tvg-logo="https://i.ytimg.com/vi/EYWCfX0lNiA/hqdefault.jpg" group-title="马拉松",乐视视频
+#EXTINF:-1 tvg-name="乐视视频 1" tvg-logo="https://i.ytimg.com/vi/EYWCfX0lNiA/hqdefault.jpg" group-title="马拉松",乐视视频 1
 https://www.youtube.com/watch?v=EYWCfX0lNiA
+#EXTINF:-1 tvg-name="乐视视频 2" tvg-logo="https://i.ytimg.com/vi/MInEZiFehrU/hqdefault.jpg" group-title="马拉松",乐视视频 2
+https://www.youtube.com/watch?v=MInEZiFehrU
 #EXTINF:-1 tvg-name="百纳经典" tvg-logo="https://i.ytimg.com/vi/uuxP8pEyKDw/hqdefault.jpg" group-title="马拉松",百纳经典
 https://www.youtube.com/watch?v=uuxP8pEyKDw
 #EXTINF:-1 tvg-name="China Zone 剧乐部" tvg-logo="https://i.ytimg.com/vi/2nhLErwKwbw/hqdefault.jpg" group-title="马拉松",China Zone 剧乐部
@@ -39,8 +41,8 @@ https://www.youtube.com/watch?v=hZG9_ju6Erc
 https://www.youtube.com/watch?v=sfoFFg4mvAg
 #EXTINF:-1 tvg-name="鳳凰衛視 24小時直播間" tvg-logo="https://i.ytimg.com/vi/Ry--eMIjYLQ/hqdefault.jpg" group-title="香港普通话",鳳凰衛視 24小時直播間
 https://www.youtube.com/watch?v=Ry--eMIjYLQ
-#EXTINF:-1 tvg-name="寰宇新聞" tvg-logo="https://i.ytimg.com/vi/Y8eZYHy8BDc/hqdefault.jpg" group-title="台湾",寰宇新聞
-https://www.youtube.com/watch?v=Y8eZYHy8BDc
+#EXTINF:-1 tvg-name="寰宇新聞" tvg-logo="https://i.ytimg.com/vi/w87VGpgd90U/hqdefault.jpg" group-title="台湾",寰宇新聞
+https://www.youtube.com/watch?v=w87VGpgd90U
 #EXTINF:-1 tvg-name="中天新聞" tvg-logo="https://i.ytimg.com/vi/vr3XyVCR4T0/hqdefault.jpg" group-title="台湾",中天新聞
 https://www.youtube.com/watch?v=vr3XyVCR4T0
 #EXTINF:-1 tvg-name="TVBS新聞" tvg-logo="https://i.ytimg.com/vi/m_dhMSvUCIc/hqdefault.jpg" group-title="台湾",TVBS新聞
