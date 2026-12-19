@@ -10,7 +10,7 @@
 //   tvbox.json、tvbox-asm/CM_BJ.m3u、tvbox-asm/CM_JS.m3u、tvbox/state.json
 //
 // 校验保旧版：任一硬校验不过 → 退出非 0，不覆盖任何旧产物。
-//   1 JSON 不合法  2 sites < 15  3 lives 不是 4 路 [live, YouTube直播, CM_BJ, CM_JS]
+//   1 JSON 不合法  2 sites < 15  3 lives 不是 5 路 [zbds, live, YouTube直播, CM_BJ, CM_JS]
 //   4 站点变动过半（旧 >= 20 且交集 < 旧/2）  5 产物文本含禁用域名
 //   6 CM m3u 非 #EXTM3U/#EXTINF 或频道数 < 旧的一半 → 保留旧 CM（JSON 仍可提交）
 //   7 上游失败（粘住不可用）→ 保旧版
@@ -30,7 +30,9 @@ const SPIDER = "https://11405.kstore.space/xiaye/nm/nm.jar";
 const FORBIDDEN = [/63372321\.xyz/i, /xlat\.kdns\.fr/i];
 const CM_BJ_UPSTREAMS = ["https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/%E5%8C%97%E4%BA%AC%E7%A7%BB%E5%8A%A8.m3u"];
 const CM_JS_UPSTREAMS = ["https://raw.githubusercontent.com/victorix1991/m/main/i"];
-const LIVE_NAMES = ["live", "YouTube直播", "CM_BJ", "CM_JS"];
+// zbds 置首：江苏电信下 live 咪咕源已死、CM_BJ/CM_JS 移动内网播不了，zbds 实测可出流；旧 4 路保留作冗余兜底。
+const ZBDS_URL = "https://live.zbds.top/tv/iptv4.m3u";
+const LIVE_NAMES = ["zbds", "live", "YouTube直播", "CM_BJ", "CM_JS"];
 
 const T = {
   fetchTimeoutMs: Number(process.env.TVBOX_FETCH_TIMEOUT_MS || 8000),
@@ -308,6 +310,7 @@ function buildConfig(snap, probe, prevState) {
     spider: snap.spider || SPIDER,
     sites: [home, ...members, yt].filter(Boolean),
     lives: [
+      { name: "zbds", type: 0, url: ZBDS_URL, timeout: 10 },
       { name: "live", type: 0, url: "http://mg.cttv.vip/migu.php", epg: "http://san.qquu.bid:5678/index.php/?ch={name}&date={date}", logo: "https://www.cttv.vip/ys/images/{name}.png" },
       { name: "YouTube直播", type: 0, url: YTLIVE, timeout: 15 },
       { name: "CM_BJ", type: 0, url: CM_BJ_URL, playerType: 2, timeout: 10 },
@@ -339,7 +342,7 @@ function validateConfig(cfg, oldSites) {
   if (!Array.isArray(cfg.sites)) errs.push("sites 不是数组");
   else if (cfg.sites.length < T.minSites) errs.push(`sites ${cfg.sites.length} < ${T.minSites}`);
   const names = (cfg.lives || []).map((l) => l && l.name);
-  if (JSON.stringify(names) !== JSON.stringify(LIVE_NAMES)) errs.push(`lives 不是 4 路 [${LIVE_NAMES}]，实际 [${names}]`);
+  if (JSON.stringify(names) !== JSON.stringify(LIVE_NAMES)) errs.push(`lives 不是 ${LIVE_NAMES.length} 路 [${LIVE_NAMES}]，实际 [${names}]`);
   if (!isHttp(cfg.spider) || !/nm\.jar$/i.test(cfg.spider)) errs.push(`spider 不是 nm.jar: ${cfg.spider}`);
   // 豆瓣推荐：csp_Douban 单站，静态分类站不得残留
   const db = (cfg.sites || []).find((s) => s && s.key === "豆瓣");

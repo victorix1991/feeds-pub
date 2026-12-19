@@ -44,7 +44,8 @@ check("A1 退出 0", r1.code === 0, `code=${r1.code}`);
 check("A2 JSON 合法", cfg && typeof cfg === "object");
 for (const k of ["sites", "lives", "parses", "flags", "doh", "rules", "hosts", "ads", "spider"]) check(`A3 字段 ${k}`, k in cfg);
 check("A4 sites >= 15", cfg.sites.length >= 15, `sites=${cfg.sites.length}`);
-check("A5 lives 4 路", JSON.stringify(cfg.lives.map((l) => l.name)) === JSON.stringify(["live", "YouTube直播", "CM_BJ", "CM_JS"]), JSON.stringify(cfg.lives.map((l) => l.name)));
+check("A5 lives 5 路", JSON.stringify(cfg.lives.map((l) => l.name)) === JSON.stringify(["zbds", "live", "YouTube直播", "CM_BJ", "CM_JS"]), JSON.stringify(cfg.lives.map((l) => l.name)));
+check("A5a zbds url", cfg.lives[0].url === "https://live.zbds.top/tv/iptv4.m3u" && cfg.lives[0].type === 0, JSON.stringify(cfg.lives[0]));
 // 豆瓣推荐：csp_Douban 单站（nm.jar），静态分类站已撤
 const dbSite = cfg.sites[0];
 check("A6 豆瓣推荐是 csp_Douban 单站", dbSite.key === "豆瓣" && dbSite.name === "豆瓣推荐" && dbSite.type === 3 && dbSite.api === "csp_Douban", JSON.stringify(dbSite));
@@ -145,7 +146,7 @@ fs.writeFileSync(bad2, JSON.stringify(badSnap2));
 const rG = run(dG, { snap: bad2 });check("G1 禁用域名退出非 0", rG.code !== 0, `code=${rG.code} out=${rG.out.split("\n").slice(-3).join(" | ")}`);
 check("G2 未产出 tvbox.json", !fs.existsSync(path.join(dG, "tvbox.json")));
 
-// ---------- H. lives 不是 4 路 → 退出非 0（构造上游 spider 缺失 + 改名字不现实，这里用旧状态无需）
+// ---------- H. lives 不是 5 路 → 退出非 0（构造上游 spider 缺失 + 改名字不现实，这里用旧状态无需）
 // 以 --snapshots 缺字段方式模拟：删掉 snap.lives 不存在（lives 是内建的，改不动）
 // 改为断言语义：validateConfig 已覆盖（见 build.mjs），此处用站点数不足的旧配置基线验证不被误当基线
 const dH = fresh("h");

@@ -311,6 +311,12 @@
  ],
  "lives": [
   {
+   "name": "zbds",
+   "type": 0,
+   "url": "https://live.zbds.top/tv/iptv4.m3u",
+   "timeout": 10
+  },
+  {
    "name": "live",
    "type": 0,
    "url": "http://mg.cttv.vip/migu.php",
