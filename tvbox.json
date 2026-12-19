@@ -45,18 +45,18 @@
    "quickSearch": 1
   },
   {
-   "key": "虎牙资源",
-   "name": "虎牙资源┃刺桐",
-   "type": 1,
-   "api": "https://www.huyaapi.com/api.php/provide/vod/",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
    "key": "优质资源",
    "name": "优质资源┃刺桐",
    "type": 1,
    "api": "https://api.yyzy-tv.vip/inc/api_mac10_all.php",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "虎牙资源",
+   "name": "虎牙资源┃刺桐",
+   "type": 1,
+   "api": "https://www.huyaapi.com/api.php/provide/vod/",
    "searchable": 1,
    "quickSearch": 1
   },
@@ -257,15 +257,6 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1,
-   "jar": "https://11405.kstore.space/xiaye/nm/nm.jar"
-  },
-  {
-   "key": "界影视",
-   "name": "界影2k",
-   "type": 3,
-   "api": "http://140.210.14.201:666/yl/lib/apiv285apiv285apiv2023%E7%95%8C%E5%BD%B1%E8%A7%86.py",
-   "searchable": 1,
-   "quickSearch": 1,
    "jar": "https://11405.kstore.space/xiaye/nm/nm.jar"
   },
   {
