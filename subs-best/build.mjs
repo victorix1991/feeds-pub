@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// subs-best/build.mjs — 从 api.4ce.cn/api/bestCFIP（cf.vvhan.com 源，每 15 分钟更新）挑出 5 条最优 CF IP，
+// subs-best/build.mjs — 从 api.4ce.cn/api/bestCFIP（cf.vvhan.com 源，每 15 分钟更新）挑出 3 条最优 CF IP，
 // 写到 subs-best/best.json，供订阅端 / jsDelivr 读取。
 //
 // 规则（每个标签各取 1 个）：
-//   line 标签 → 输出 label：CT→电信 CU→联通 CM→移动 ALL→多线 IPV6→IPv6
+//   line 标签 → 输出 label：CT→电信 CU→联通 CM→移动（多线/IPv6 已于 2026-12-20 去掉）
 //   - 候选只做合法性校验（不看 loss，不要求 Cloudflare 网段）：
 //     · IP 必须是合法公网 IP；IPV6 标签只收公网 IPv6，其余标签只收公网 IPv4
 //       （拒私网 / 保留 / 回环 / 链路本地 / 多播 / 未指定等非公网地址）
@@ -41,7 +41,7 @@
 // 输出 best.json：
 //   { "fetchedAt": "<本次拉源时间 ISO8601 UTC>",
 //     "items": [ { "label": "电信", "ip": "…", "speed": 48.71, "latency": 44.55, "updatedAt": "2026-12-18T08:53:32+08:00" }, … ] }
-//   items 固定顺序：电信 / 联通 / 移动 / 多线 / IPv6。
+//   items 固定顺序：电信 / 联通 / 移动。
 //   fetchedAt 是"本次抓取时间"，不参与"内容是否变化"的判断；内容没变就不重写文件，保持原 fetchedAt。
 //
 // 用法：
@@ -84,8 +84,6 @@ export const LABELS = [
   ["CT", "电信"],
   ["CU", "联通"],
   ["CM", "移动"],
-  ["ALL", "多线"],
-  ["IPV6", "IPv6"],
 ];
 
 // 非公网（私网 / 保留 / 回环 / 链路本地 / 多播 / 未指定 / 文档 / 基准测试 / CGNAT / 广播）IPv4 网段。
@@ -315,9 +313,9 @@ function mergeSpeedOf(latency) {
   return isFiniteNumber(latency) && latency > 0 ? COLO_SPEED_CONST / latency : 0;
 }
 
-// 从源 JSON 里挑出 5 条。抛错 = 源数据不可用（让 CLI 非 0 退出、保留上一版）。
+// 从源 JSON 里挑出 3 条。抛错 = 源数据不可用（让 CLI 非 0 退出、保留上一版）。
 //   colo: parseColo/loadColo 的返回值；{ ok: true, data: Map<ip,{colo,latency}> } 则启用分档，否则纯 speed。
-//   mergeIps: best-cf-ips US 段 IPv4 数组（可为空），并入 ALL(多线) 候选池。
+//   mergeIps: 已废弃（多线去掉后无候选池承接），保留参数兼容自检，传入也忽略。
 //   notes: 可选数组，收集告警（不抛错）。
 export function buildBest(source, { colo = null, mergeIps = [], notes = [] } = {}) {
   if (!source || typeof source !== "object") throw new Error("source is not a JSON object");
@@ -473,15 +471,8 @@ export async function run({
   const nowDate = now();
   const src = await loadSource(source, rest); // 抛错 → 调用方非 0 退出，不碰 out
 
-  // best-cf-ips top200：只取 US 段；失败不拖垮 vvhan
-  let mergeIps = [];
-  try {
-    const text = await loadMergeSource(mergeSource, rest);
-    mergeIps = parseBestCfIpsUs(text);
-  } catch (err) {
-    warnings.push(`merge source skipped: ${err?.message ?? err}`);
-    mergeIps = [];
-  }
+  // 多线已去掉：不再拉 best-cf-ips 候选源（mergeSource 参数保留兼容，忽略）
+  const mergeIps = [];
 
   // colo.json：缺失 / 过期 / 解析失败 → 退回纯 speed，绝不失败
   const colo = await loadColo(coloPath, nowDate.getTime());
