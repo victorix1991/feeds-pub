@@ -1,0 +1,516 @@
+{
+ "updatedAt": "2026-12-20T11:01:07Z",
+ "source": "n1",
+ "ips": {
+  "104.16.169.129": {
+   "line": "CT",
+   "speed": 14,
+   "latency": 148.4,
+   "n": 3,
+   "colo": [
+    "SJC",
+    "SJC",
+    "SJC"
+   ],
+   "tcp_med": 182,
+   "tls_med": 452,
+   "ws_med": 479,
+   "ttfb_med": 936,
+   "jitter": 140,
+   "score": 1006.0
+  },
+  "104.16.202.179": {
+   "line": "CT",
+   "speed": 7.4,
+   "latency": 150.26,
+   "n": 3,
+   "colo": [
+    "LAX",
+    "LAX",
+    "SJC"
+   ],
+   "tcp_med": 174,
+   "tls_med": 444,
+   "ws_med": 403,
+   "ttfb_med": 898,
+   "jitter": 1211,
+   "score": 1503.5
+  },
+  "104.16.254.23": {
+   "line": "CM",
+   "speed": 0.11,
+   "latency": 83.08,
+   "n": 3,
+   "colo": [
+    "LAX",
+    "SJC",
+    "SJC"
+   ],
+   "tcp_med": 177,
+   "tls_med": 455,
+   "ws_med": 520,
+   "ttfb_med": 981,
+   "jitter": 225,
+   "score": 1093.5
+  },
+  "104.16.87.236": {
+   "line": "CT",
+   "speed": 9.24,
+   "latency": 149.13,
+   "n": 3,
+   "colo": [
+    "SJC",
+    "SJC",
+    "LAX"
+   ],
+   "tcp_med": 183,
+   "tls_med": 564,
+   "ws_med": 519,
+   "ttfb_med": 973,
+   "jitter": 1645,
+   "score": 1795.5
+  },
+  "104.17.134.10": {
+   "line": "CU",
+   "speed": 21.58,
+   "latency": 161.44,
+   "n": 3,
+   "colo": [
+    "SJC",
+    "SJC",
+    "SJC"
+   ],
+   "tcp_med": 172,
+   "tls_med": 1415,
+   "ws_med": 522,
+   "ttfb_med": 1941,
+   "jitter": 1888,
+   "score": 2885.0
+  },
+  "104.17.136.30": {
+   "line": "CU",
+   "speed": 18.27,
+   "latency": 165.89,
+   "n": 3,
+   "colo": [
+    "SJC",
+    "LAX",
+    "SJC"
+   ],
+   "tcp_med": 176,
+   "tls_med": 442,
+   "ws_med": 506,
+   "ttfb_med": 948,
+   "jitter": 396,
+   "score": 1146.0
+  },
+  "104.17.138.54": {
+   "line": "CU",
+   "speed": 19.92,
+   "latency": 163.23,
+   "n": 3,
+   "colo": [
+    "SJC",
+    "SJC",
+    "LAX"
+   ],
+   "tcp_med": 183,
+   "tls_med": 456,
+   "ws_med": 502,
+   "ttfb_med": 969,
+   "jitter": 1064,
+   "score": 1501.0
+  },
+  "104.17.148.22": {
+   "line": "CU",
+   "speed": 22.8,
+   "latency": 157.25,
+   "n": 3,
+   "colo": [
+    "LAX",
+    "LAX",
+    "SJC"
+   ],
+   "tcp_med": 197,
+   "tls_med": 617,
+   "ws_med": 823,
+   "ttfb_med": 1308,
+   "jitter": 3104,
+   "score": 2860.0
+  },
+  "104.17.153.195": {
+   "line": "CU",
+   "speed": 21.26,
+   "latency": 163.59,
+   "n": 3,
+   "colo": [
+    "LAX",
+    "LAX",
+    "LAX"
+   ],
+   "tcp_med": 190,
+   "tls_med": 485,
+   "ws_med": 458,
+   "ttfb_med": 942,
+   "jitter": 764,
+   "score": 1324.0
+  },
+  "104.17.155.70": {
+   "line": "CU",
+   "speed": 18.52,
+   "latency": 159.39,
+   "n": 3,
+   "colo": [
+    "LAX",
+    "LAX",
+    "LAX"
+   ],
+   "tcp_med": 173,
+   "tls_med": 445,
+   "ws_med": 428,
+   "ttfb_med": 881,
+   "jitter": 190,
+   "score": 976.0
+  },
+  "104.17.174.40": {
+   "line": "CM",
+   "speed": 0.13,
+   "latency": 79.17,
+   "n": 3,
+   "colo": [
+    "SJC",
+    "LAX",
+    "SJC"
+   ],
+   "tcp_med": 176,
+   "tls_med": 445,
+   "ws_med": 459,
+   "ttfb_med": 1082,
+   "jitter": 2053,
+   "score": 2108.5
+  },
+  "104.18.182.220": {
+   "line": "CT",
+   "speed": 1.99,
+   "latency": 148.01,
+   "n": 3,
+   "colo": [
+    "SJC",
+    "SJC",
+    "SJC"
+   ],
+   "tcp_med": 164,
+   "tls_med": 430,
+   "ws_med": 481,
+   "ttfb_med": 968,
+   "jitter": 425,
+   "score": 1180.5
+  },
+  "104.18.224.168": {
+   "line": "CT",
+   "speed": 5.9,
+   "latency": 147.92,
+   "n": 3,
+   "colo": [
+    "LAX",
+    "SJC",
+    "LAX"
+   ],
+   "tcp_med": 192,
+   "tls_med": 481,
+   "ws_med": 459,
+   "ttfb_med": 1179,
+   "jitter": 366,
+   "score": 1362.0
+  },
+  "104.19.7.7": {
+   "line": "CT",
+   "speed": 5.78,
+   "latency": 148.58,
+   "n": 3,
+   "colo": [
+    "LAX",
+    "LAX",
+    "LAX"
+   ],
+   "tcp_med": 164,
+   "tls_med": 485,
+   "ws_med": 405,
+   "ttfb_med": 1322,
+   "jitter": 1196,
+   "score": 1920.0
+  },
+  "104.19.99.84": {
+   "line": "CT",
+   "speed": 5.43,
+   "latency": 149.78,
+   "n": 3,
+   "colo": [
+    "SJC",
+    "SJC",
+    "LAX"
+   ],
+   "tcp_med": 176,
+   "tls_med": 458,
+   "ws_med": 499,
+   "ttfb_med": 957,
+   "jitter": 1481,
+   "score": 1697.5
+  },
+  "104.21.95.37": {
+   "line": "CM",
+   "speed": 3.9,
+   "latency": 94.08,
+   "n": 3,
+   "colo": [
+    "AMS",
+    "AMS",
+    "AMS"
+   ],
+   "tcp_med": 223,
+   "tls_med": 543,
+   "ws_med": 986,
+   "ttfb_med": 1559,
+   "jitter": 43,
+   "score": 1580.5
+  },
+  "104.25.244.55": {
+   "line": "CM",
+   "speed": 3.98,
+   "latency": 97.92,
+   "n": 3,
+   "colo": [
+    "FRA",
+    "FRA",
+    "FRA"
+   ],
+   "tcp_med": 198,
+   "tls_med": 534,
+   "ws_med": 940,
+   "ttfb_med": 1485,
+   "jitter": 815,
+   "score": 1892.5
+  },
+  "104.29.124.61": {
+   "line": "CU",
+   "speed": 7.43,
+   "latency": 163.53,
+   "n": 3,
+   "colo": [
+    "FRA",
+    "FRA",
+    "FRA"
+   ],
+   "tcp_med": 229,
+   "tls_med": 579,
+   "ws_med": 983,
+   "ttfb_med": 1571,
+   "jitter": 193,
+   "score": 1667.5
+  },
+  "104.29.125.43": {
+   "line": "CU",
+   "speed": 10.3,
+   "latency": 153.36,
+   "n": 3,
+   "colo": [
+    "FRA",
+    "FRA",
+    "FRA"
+   ],
+   "tcp_med": 172,
+   "tls_med": 434,
+   "ws_med": 965,
+   "ttfb_med": 2022,
+   "jitter": 949,
+   "score": 2496.5
+  },
+  "104.29.126.27": {
+   "line": "CU",
+   "speed": 6.36,
+   "latency": 134.89,
+   "n": 3,
+   "colo": [
+    "FRA",
+    "FRA",
+    "FRA"
+   ],
+   "tcp_med": 212,
+   "tls_med": 1355,
+   "ws_med": 958,
+   "ttfb_med": 2327,
+   "jitter": 930,
+   "score": 2792.0
+  },
+  "172.64.152.235": {
+   "line": "CT",
+   "speed": 0.31,
+   "latency": 47.85,
+   "n": 3,
+   "colo": [
+    "SIN",
+    "SIN",
+    "SIN"
+   ],
+   "tcp_med": 72,
+   "tls_med": 234,
+   "ws_med": 732,
+   "ttfb_med": 968,
+   "jitter": 16,
+   "score": 976.0
+  },
+  "172.64.155.127": {
+   "line": "CM",
+   "speed": 0.23,
+   "latency": 51.99,
+   "n": 3,
+   "colo": [
+    "SIN",
+    "SIN",
+    "SIN"
+   ],
+   "tcp_med": 70,
+   "tls_med": 242,
+   "ws_med": 738,
+   "ttfb_med": 980,
+   "jitter": 603,
+   "score": 1281.5
+  },
+  "172.64.157.142": {
+   "line": "CT",
+   "speed": 0.31,
+   "latency": 46.2,
+   "n": 3,
+   "colo": [
+    "SIN",
+    "SIN",
+    "SIN"
+   ],
+   "tcp_med": 71,
+   "tls_med": 260,
+   "ws_med": 760,
+   "ttfb_med": 1020,
+   "jitter": 37,
+   "score": 1038.5
+  },
+  "172.64.229.48": {
+   "line": "CT",
+   "speed": 30.71,
+   "latency": 52.69,
+   "n": 3,
+   "colo": [
+    "NRT",
+    "NRT",
+    "NRT"
+   ],
+   "tcp_med": 127,
+   "tls_med": 589,
+   "ws_med": 1145,
+   "ttfb_med": 1734,
+   "jitter": 4336,
+   "score": 3902.0
+  },
+  "172.64.79.64": {
+   "line": "CU",
+   "speed": 16.84,
+   "latency": 153.8,
+   "n": 3,
+   "colo": [
+    "SJC",
+    "SJC",
+    "SJC"
+   ],
+   "tcp_med": 174,
+   "tls_med": 436,
+   "ws_med": 585,
+   "ttfb_med": 1099,
+   "jitter": 250,
+   "score": 1224.0
+  },
+  "172.66.129.86": {
+   "line": "CM",
+   "speed": 4.09,
+   "latency": 93.26,
+   "n": 3,
+   "colo": [
+    "FRA",
+    "FRA",
+    "FRA"
+   ],
+   "tcp_med": 176,
+   "tls_med": 436,
+   "ws_med": 914,
+   "ttfb_med": 1350,
+   "jitter": 256,
+   "score": 1478.0
+  },
+  "172.66.130.58": {
+   "line": "CM",
+   "speed": 4.1,
+   "latency": 93.61,
+   "n": 3,
+   "colo": [
+    "FRA",
+    "FRA",
+    "FRA"
+   ],
+   "tcp_med": 196,
+   "tls_med": 490,
+   "ws_med": 942,
+   "ttfb_med": 1688,
+   "jitter": 1119,
+   "score": 2247.5
+  },
+  "172.66.192.74": {
+   "line": "CM",
+   "speed": 1.75,
+   "latency": 90.19,
+   "n": 3,
+   "colo": [
+    "FRA",
+    "FRA",
+    "FRA"
+   ],
+   "tcp_med": 206,
+   "tls_med": 502,
+   "ws_med": 942,
+   "ttfb_med": 1444,
+   "jitter": 128,
+   "score": 1508.0
+  },
+  "172.66.197.233": {
+   "line": "CM",
+   "speed": 3.38,
+   "latency": 87.84,
+   "n": 3,
+   "colo": [
+    "FRA",
+    "FRA",
+    "FRA"
+   ],
+   "tcp_med": 207,
+   "tls_med": 522,
+   "ws_med": 938,
+   "ttfb_med": 1459,
+   "jitter": 127,
+   "score": 1522.5
+  },
+  "172.66.203.54": {
+   "line": "CM",
+   "speed": 2.31,
+   "latency": 90.5,
+   "n": 3,
+   "colo": [
+    "FRA",
+    "FRA",
+    "FRA"
+   ],
+   "tcp_med": 203,
+   "tls_med": 506,
+   "ws_med": 927,
+   "ttfb_med": 1453,
+   "jitter": 1120,
+   "score": 2013.0
+  }
+ }
+}
