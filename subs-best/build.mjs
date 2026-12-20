@@ -78,10 +78,9 @@ export const TIER_NAMES = ["west", "central", "other"];
 export const SCORES_MAX_AGE_MS = 20 * 60 * 1000;
 // 明显绕路 colo（欧洲）：采样全部落这些 colo 的候选硬滤（全被滤时不滤，保可用）
 export const DETOUR_COLOS = new Set(["FRA","AMS","CDG","LHR","MAD","MXP","WAW","VIE","PRG","BRU","ZRH","CPH","ARN","HEL","DUB","LIS","ATH","OTP","BUD","SOF","ZAG","RIX","TLL","VNO","KEF","OSL"]);
-// 回差：挑战者须连续 2 轮胜出现节点 15% 或 100ms 以上才换
-export const HYSTERESIS_WINS = 2;
-export const HYSTERESIS_RATIO = 0.85;
-export const HYSTERESIS_MS = 100;
+// shopify 主力（2026-12-20 徐捷定）：优选 IP 降为参考，每小时才换一次，不做回差
+// （候选池 15 分钟整批轮换，回差拿旧分守擂会放大问题）
+export const REFERENCE_MIN_INTERVAL_MS = 55 * 60 * 1000;
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_OUT = resolve(HERE, "best.json");
@@ -360,7 +359,7 @@ function mergeSpeedOf(latency) {
 //   colo: parseColo/loadColo 的返回值；{ ok: true, data: Map<ip,{colo,latency}> } 则启用分档，否则纯 speed。
 //   mergeIps: 已废弃（多线去掉后无候选池承接），保留参数兼容自检，传入也忽略。
 //   notes: 可选数组，收集告警（不抛错）。
-export function buildBest(source, { colo = null, scores = null, prevItems = [], prevState = {}, mergeIps = [], notes = [] } = {}) {
+export function buildBest(source, { colo = null, scores = null, mergeIps = [], notes = [] } = {}) {
   if (!source || typeof source !== "object") throw new Error("source is not a JSON object");
   if (source.success !== true) throw new Error(`source success=${JSON.stringify(source.success)}`);
   const data = source.data;
@@ -372,8 +371,6 @@ export function buildBest(source, { colo = null, scores = null, prevItems = [], 
   const coloMap = colo && colo.ok && colo.data instanceof Map ? colo.data : null;
   const tiering = coloMap !== null;
   const scoresMap = scores && scores.ok && scores.data instanceof Map ? scores.data : null;
-  const prevByLabel = new Map((Array.isArray(prevItems)?prevItems:[]).map(x=>[x?.label,x]));
-  const nextState = {};
 
   const byLine = new Map(LABELS.map(([line]) => [line, []]));
   for (const raw of items) {
@@ -435,24 +432,13 @@ export function buildBest(source, { colo = null, scores = null, prevItems = [], 
     }
     const cmp = (a, b) => b.speed - a.speed || a.latency - b.latency; // 并列时 sort 稳定保留池顺序
     let best;
-    // E2：scores 新鲜且本标签有已评分候选 → 端到端分排序（colo 只滤绕路）+ 回差
+    // 参考优选：scores 新鲜 → 端到端分排序（colo 只滤绕路），每轮取当轮最优、无回差
     const scored = scoresMap ? pool.filter(x=>scoresMap.has(x.ip)).map(x=>({...x, score:scoresMap.get(x.ip).score, scoreColo:scoresMap.get(x.ip).colo})) : [];
     if (scored.length > 0) {
       let cand = scored.filter(x=>!isDetour(x.scoreColo));
       if (cand.length===0) cand = scored; // 全绕路不硬滤，保可用
       cand.sort((a,b)=>a.score-b.score || cmp(a,b));
-      const challenger = cand[0];
-      const prev = prevByLabel.get(label);
-      const prevScored = prev ? cand.find(x=>x.ip===prev.ip) : null;
-      if (prevScored && challenger.ip !== prev.ip) {
-        const margin = challenger.score < prevScored.score * HYSTERESIS_RATIO || (prevScored.score - challenger.score) > HYSTERESIS_MS;
-        if (margin) {
-          const st = (prevState && typeof prevState==="object") ? prevState[label] : null;
-          const wins = (st && st.challenger===challenger.ip && isFiniteNumber(st.wins)) ? st.wins+1 : 1;
-          if (wins >= HYSTERESIS_WINS) { best = challenger; }
-          else { best = prevScored; nextState[label] = { challenger: challenger.ip, wins }; }
-        } else best = prevScored; // 胜幅不够，保留现节点
-      } else best = challenger;
+      best = cand[0];
     } else if (tiering) {
       // 分档：档位升序优先（第一档先），档内按 speed 最大、latency 最小
       pool.sort((a, b) => coloTier(a.colo) - coloTier(b.colo) || cmp(a, b));
@@ -473,7 +459,6 @@ export function buildBest(source, { colo = null, scores = null, prevItems = [], 
   if (Array.isArray(notes)) {
     notes.push({ tiering, scoring: !!scoresMap, mergedUs: mergeCands.length, coloUpdatedAt: colo?.updatedAt ?? null, scoresUpdatedAt: scores?.updatedAt ?? null });
   }
-  picked.state = nextState;
   return picked;
 }
 
@@ -487,7 +472,7 @@ export function contentOf(bestJsonText) {
     return null;
   }
   if (!doc || typeof doc !== "object" || !Array.isArray(doc.items)) return null;
-  return JSON.stringify({ items: doc.items, state: doc.state ?? {} });
+  return JSON.stringify({ items: doc.items });
 }
 
 export function render(doc) {
@@ -535,6 +520,18 @@ export async function run({
 } = {}) {
   const warnings = [];
   const nowDate = now();
+  // 参考优选每小时才换：上一版未满间隔直接保留，不拉源不重选
+  let oldText = null;
+  try { oldText = await readFile(out, "utf8"); } catch (err) { if (err?.code !== "ENOENT") throw err; }
+  if (!check && oldText) {
+    try {
+      const d = JSON.parse(oldText);
+      const age = nowDate.getTime() - Date.parse(d?.fetchedAt);
+      if (Array.isArray(d?.items) && d.items.length > 0 && Number.isFinite(age) && age >= 0 && age < REFERENCE_MIN_INTERVAL_MS) {
+        return { changed: false, doc: d, reason: "reference hourly gate; previous kept", warnings };
+      }
+    } catch {}
+  }
   const src = await loadSource(source, rest); // 抛错 → 调用方非 0 退出，不碰 out
 
   // 多线已去掉：不再拉 best-cf-ips 候选源（mergeSource 参数保留兼容，忽略）
@@ -546,19 +543,11 @@ export async function run({
   const scores = await loadScores(scoresPath, nowDate.getTime());
   if (!scores.ok) warnings.push(`scores unavailable (colo-tier rule): ${scores.reason}`);
 
-  let oldText = null;
-  try {
-    oldText = await readFile(out, "utf8");
-  } catch (err) {
-    if (err?.code !== "ENOENT") throw err;
-  }
-  let prevItems = [], prevState = {};
-  try { const d = JSON.parse(oldText); if (Array.isArray(d?.items)) prevItems = d.items; if (d?.state && typeof d.state==="object") prevState = d.state; } catch {}
-  const items = buildBest(src, { colo, scores, prevItems, prevState, mergeIps }); // 抛错 → 同上，不动 out
-  const doc = { fetchedAt: nowDate.toISOString(), items, state: items.state ?? {} };
+  const items = buildBest(src, { colo, scores, mergeIps }); // 抛错 → 同上，不动 out
+  const doc = { fetchedAt: nowDate.toISOString(), items };
 
   const oldContent = oldText === null ? null : contentOf(oldText);
-  const newContent = JSON.stringify({ items, state: doc.state });
+  const newContent = JSON.stringify({ items });
   const changed = oldContent !== newContent;
 
   if (check) return { changed, doc, reason: "check-only", warnings };
