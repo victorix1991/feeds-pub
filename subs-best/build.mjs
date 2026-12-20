@@ -74,10 +74,19 @@ export const TIERS = [
   // 其余（含没有 colo 的）归第三档
 ];
 export const TIER_NAMES = ["west", "central", "other"];
+// E2 端到端评分（2026-12-20）：scores.json 由 N1 探针每 15 分钟产出，超 20 分钟视为过期退回 colo 分档
+export const SCORES_MAX_AGE_MS = 20 * 60 * 1000;
+// 明显绕路 colo（欧洲）：采样全部落这些 colo 的候选硬滤（全被滤时不滤，保可用）
+export const DETOUR_COLOS = new Set(["FRA","AMS","CDG","LHR","MAD","MXP","WAW","VIE","PRG","BRU","ZRH","CPH","ARN","HEL","DUB","LIS","ATH","OTP","BUD","SOF","ZAG","RIX","TLL","VNO","KEF","OSL"]);
+// 回差：挑战者须连续 2 轮胜出现节点 15% 或 100ms 以上才换
+export const HYSTERESIS_WINS = 2;
+export const HYSTERESIS_RATIO = 0.85;
+export const HYSTERESIS_MS = 100;
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_OUT = resolve(HERE, "best.json");
 export const DEFAULT_COLO = resolve(HERE, "colo.json");
+export const DEFAULT_SCORES = resolve(HERE, "scores.json");
 
 // 源 line → 输出 label，顺序即输出顺序
 export const LABELS = [
@@ -241,6 +250,40 @@ export async function loadColo(coloPath, nowMs) {
   return parseColo(text, nowMs);
 }
 
+// ---- scores.json 解析（E2 只读） ----
+// 返回 { ok:true, data: Map<ip,{score,colo:[..],line}> } 或 { ok:false, reason }，绝不抛。
+export function parseScores(text, nowMs) {
+  let doc;
+  try { doc = typeof text === "string" ? JSON.parse(text) : text; } catch { return { ok:false, reason:"scores.json parse error" }; }
+  if (!doc || typeof doc !== "object") return { ok:false, reason:"scores.json not an object" };
+  const t = Date.parse(doc.updatedAt);
+  if (!Number.isFinite(t)) return { ok:false, reason:"scores.json updatedAt missing/invalid" };
+  const age = nowMs - t;
+  if (age > SCORES_MAX_AGE_MS) return { ok:false, reason:`scores.json stale (age ${Math.round(age/60000)}min > 20min)` };
+  if (age < -5*60*1000) return { ok:false, reason:"scores.json updatedAt in future" };
+  const out = new Map();
+  const raw = doc.ips;
+  const entries = Array.isArray(raw) ? raw.map(x=>[x?.ip,x]) : (raw && typeof raw==="object" ? Object.entries(raw) : []);
+  for (const [ip,v] of entries) {
+    if (typeof ip!=="string" || !v || typeof v!=="object") continue;
+    if (!isFiniteNumber(v.score) || v.score < 0) continue;
+    const colo = Array.isArray(v.colo) ? v.colo.filter(c=>typeof c==="string").map(c=>c.trim().toUpperCase()) : (typeof v.colo==="string" ? [v.colo.trim().toUpperCase()] : []);
+    out.set(ip.trim(), { score:v.score, colo, line: typeof v.line==="string"?v.line.trim().toUpperCase():null });
+  }
+  if (out.size===0) return { ok:false, reason:"scores.json no valid entries" };
+  return { ok:true, data:out, updatedAt:doc.updatedAt };
+}
+export async function loadScores(scoresPath, nowMs) {
+  if (!scoresPath) return { ok:false, reason:"no scores path" };
+  let text;
+  try { text = await readFile(scoresPath, "utf8"); }
+  catch (err) { return { ok:false, reason: err?.code==="ENOENT" ? "scores.json not found" : `scores.json read error: ${err?.message ?? err}` }; }
+  return parseScores(text, nowMs);
+}
+export function isDetour(coloArr) {
+  return Array.isArray(coloArr) && coloArr.length>0 && coloArr.every(c=>DETOUR_COLOS.has(c));
+}
+
 // ---- colo 分档 ----
 // 返回 0 / 1 / 2（第一档最优），没有 colo 或不在 TIERS 里 → 2（其它 = 第三档）
 export function coloTier(colo) {
@@ -317,7 +360,7 @@ function mergeSpeedOf(latency) {
 //   colo: parseColo/loadColo 的返回值；{ ok: true, data: Map<ip,{colo,latency}> } 则启用分档，否则纯 speed。
 //   mergeIps: 已废弃（多线去掉后无候选池承接），保留参数兼容自检，传入也忽略。
 //   notes: 可选数组，收集告警（不抛错）。
-export function buildBest(source, { colo = null, mergeIps = [], notes = [] } = {}) {
+export function buildBest(source, { colo = null, scores = null, prevItems = [], prevState = {}, mergeIps = [], notes = [] } = {}) {
   if (!source || typeof source !== "object") throw new Error("source is not a JSON object");
   if (source.success !== true) throw new Error(`source success=${JSON.stringify(source.success)}`);
   const data = source.data;
@@ -328,6 +371,9 @@ export function buildBest(source, { colo = null, mergeIps = [], notes = [] } = {
 
   const coloMap = colo && colo.ok && colo.data instanceof Map ? colo.data : null;
   const tiering = coloMap !== null;
+  const scoresMap = scores && scores.ok && scores.data instanceof Map ? scores.data : null;
+  const prevByLabel = new Map((Array.isArray(prevItems)?prevItems:[]).map(x=>[x?.label,x]));
+  const nextState = {};
 
   const byLine = new Map(LABELS.map(([line]) => [line, []]));
   for (const raw of items) {
@@ -389,7 +435,25 @@ export function buildBest(source, { colo = null, mergeIps = [], notes = [] } = {
     }
     const cmp = (a, b) => b.speed - a.speed || a.latency - b.latency; // 并列时 sort 稳定保留池顺序
     let best;
-    if (tiering) {
+    // E2：scores 新鲜且本标签有已评分候选 → 端到端分排序（colo 只滤绕路）+ 回差
+    const scored = scoresMap ? pool.filter(x=>scoresMap.has(x.ip)).map(x=>({...x, score:scoresMap.get(x.ip).score, scoreColo:scoresMap.get(x.ip).colo})) : [];
+    if (scored.length > 0) {
+      let cand = scored.filter(x=>!isDetour(x.scoreColo));
+      if (cand.length===0) cand = scored; // 全绕路不硬滤，保可用
+      cand.sort((a,b)=>a.score-b.score || cmp(a,b));
+      const challenger = cand[0];
+      const prev = prevByLabel.get(label);
+      const prevScored = prev ? cand.find(x=>x.ip===prev.ip) : null;
+      if (prevScored && challenger.ip !== prev.ip) {
+        const margin = challenger.score < prevScored.score * HYSTERESIS_RATIO || (prevScored.score - challenger.score) > HYSTERESIS_MS;
+        if (margin) {
+          const st = (prevState && typeof prevState==="object") ? prevState[label] : null;
+          const wins = (st && st.challenger===challenger.ip && isFiniteNumber(st.wins)) ? st.wins+1 : 1;
+          if (wins >= HYSTERESIS_WINS) { best = challenger; }
+          else { best = prevScored; nextState[label] = { challenger: challenger.ip, wins }; }
+        } else best = prevScored; // 胜幅不够，保留现节点
+      } else best = challenger;
+    } else if (tiering) {
       // 分档：档位升序优先（第一档先），档内按 speed 最大、latency 最小
       pool.sort((a, b) => coloTier(a.colo) - coloTier(b.colo) || cmp(a, b));
       best = pool[0];
@@ -407,8 +471,9 @@ export function buildBest(source, { colo = null, mergeIps = [], notes = [] } = {
     });
   }
   if (Array.isArray(notes)) {
-    notes.push({ tiering, mergedUs: mergeCands.length, coloUpdatedAt: colo?.updatedAt ?? null });
+    notes.push({ tiering, scoring: !!scoresMap, mergedUs: mergeCands.length, coloUpdatedAt: colo?.updatedAt ?? null, scoresUpdatedAt: scores?.updatedAt ?? null });
   }
+  picked.state = nextState;
   return picked;
 }
 
@@ -422,7 +487,7 @@ export function contentOf(bestJsonText) {
     return null;
   }
   if (!doc || typeof doc !== "object" || !Array.isArray(doc.items)) return null;
-  return JSON.stringify(doc.items);
+  return JSON.stringify({ items: doc.items, state: doc.state ?? {} });
 }
 
 export function render(doc) {
@@ -462,6 +527,7 @@ export async function run({
   source = SOURCE_URL,
   mergeSource = MERGE_SOURCE_URL,
   colo: coloPath = DEFAULT_COLO,
+  scores: scoresPath = DEFAULT_SCORES,
   out = DEFAULT_OUT,
   check = false,
   now = () => new Date(),
@@ -477,9 +543,8 @@ export async function run({
   // colo.json：缺失 / 过期 / 解析失败 → 退回纯 speed，绝不失败
   const colo = await loadColo(coloPath, nowDate.getTime());
   if (!colo.ok) warnings.push(`colo unavailable (pure-speed rule): ${colo.reason}`);
-
-  const items = buildBest(src, { colo, mergeIps }); // 抛错 → 同上，不动 out
-  const doc = { fetchedAt: nowDate.toISOString(), items };
+  const scores = await loadScores(scoresPath, nowDate.getTime());
+  if (!scores.ok) warnings.push(`scores unavailable (colo-tier rule): ${scores.reason}`);
 
   let oldText = null;
   try {
@@ -487,8 +552,13 @@ export async function run({
   } catch (err) {
     if (err?.code !== "ENOENT") throw err;
   }
+  let prevItems = [], prevState = {};
+  try { const d = JSON.parse(oldText); if (Array.isArray(d?.items)) prevItems = d.items; if (d?.state && typeof d.state==="object") prevState = d.state; } catch {}
+  const items = buildBest(src, { colo, scores, prevItems, prevState, mergeIps }); // 抛错 → 同上，不动 out
+  const doc = { fetchedAt: nowDate.toISOString(), items, state: items.state ?? {} };
+
   const oldContent = oldText === null ? null : contentOf(oldText);
-  const newContent = JSON.stringify(items);
+  const newContent = JSON.stringify({ items, state: doc.state });
   const changed = oldContent !== newContent;
 
   if (check) return { changed, doc, reason: "check-only", warnings };
@@ -502,12 +572,13 @@ export async function run({
 }
 
 function parseArgs(argv) {
-  const opts = { source: SOURCE_URL, mergeSource: MERGE_SOURCE_URL, colo: DEFAULT_COLO, out: DEFAULT_OUT, check: false };
+  const opts = { source: SOURCE_URL, mergeSource: MERGE_SOURCE_URL, colo: DEFAULT_COLO, scores: DEFAULT_SCORES, out: DEFAULT_OUT, check: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--source") opts.source = argv[++i];
     else if (a === "--merge-source") opts.mergeSource = isAbsolute(argv[i + 1]) ? argv[++i] : resolve(argv[++i]);
     else if (a === "--colo") opts.colo = resolve(argv[++i]);
+    else if (a === "--scores") opts.scores = resolve(argv[++i]);
     else if (a === "--out") opts.out = resolve(argv[++i]);
     else if (a === "--check") opts.check = true;
     else if (a === "--help" || a === "-h") {
