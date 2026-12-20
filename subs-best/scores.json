@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-20T11:01:07Z",
+ "updatedAt": "2026-12-20T11:08:48Z",
  "source": "n1",
  "ips": {
   "104.16.169.129": {
@@ -8,16 +8,16 @@
    "latency": 148.4,
    "n": 3,
    "colo": [
+    "LAX",
     "SJC",
-    "SJC",
-    "SJC"
+    "LAX"
    ],
-   "tcp_med": 182,
-   "tls_med": 452,
-   "ws_med": 479,
-   "ttfb_med": 936,
-   "jitter": 140,
-   "score": 1006.0
+   "tcp_med": 167,
+   "tls_med": 450,
+   "ws_med": 795,
+   "ttfb_med": 1253,
+   "jitter": 1004,
+   "score": 1755.0
   },
   "104.16.202.179": {
    "line": "CT",
@@ -26,15 +26,15 @@
    "n": 3,
    "colo": [
     "LAX",
-    "LAX",
+    "SJC",
     "SJC"
    ],
-   "tcp_med": 174,
-   "tls_med": 444,
-   "ws_med": 403,
-   "ttfb_med": 898,
-   "jitter": 1211,
-   "score": 1503.5
+   "tcp_med": 175,
+   "tls_med": 976,
+   "ws_med": 514,
+   "ttfb_med": 1694,
+   "jitter": 1649,
+   "score": 2518.5
   },
   "104.16.254.23": {
    "line": "CM",
@@ -43,15 +43,15 @@
    "n": 3,
    "colo": [
     "LAX",
-    "SJC",
+    "LAX",
     "SJC"
    ],
-   "tcp_med": 177,
-   "tls_med": 455,
-   "ws_med": 520,
-   "ttfb_med": 981,
-   "jitter": 225,
-   "score": 1093.5
+   "tcp_med": 172,
+   "tls_med": 489,
+   "ws_med": 492,
+   "ttfb_med": 1119,
+   "jitter": 335,
+   "score": 1286.5
   },
   "104.16.87.236": {
    "line": "CT",
@@ -60,15 +60,15 @@
    "n": 3,
    "colo": [
     "SJC",
-    "SJC",
+    "LAX",
     "LAX"
    ],
-   "tcp_med": 183,
-   "tls_med": 564,
-   "ws_med": 519,
-   "ttfb_med": 973,
-   "jitter": 1645,
-   "score": 1795.5
+   "tcp_med": 157,
+   "tls_med": 400,
+   "ws_med": 397,
+   "ttfb_med": 797,
+   "jitter": 217,
+   "score": 905.5
   },
   "104.17.134.10": {
    "line": "CU",
@@ -76,16 +76,16 @@
    "latency": 161.44,
    "n": 3,
    "colo": [
+    "LAX",
     "SJC",
-    "SJC",
-    "SJC"
+    "LAX"
    ],
-   "tcp_med": 172,
-   "tls_med": 1415,
-   "ws_med": 522,
-   "ttfb_med": 1941,
-   "jitter": 1888,
-   "score": 2885.0
+   "tcp_med": 170,
+   "tls_med": 427,
+   "ws_med": 442,
+   "ttfb_med": 868,
+   "jitter": 1179,
+   "score": 1457.5
   },
   "104.17.136.30": {
    "line": "CU",
@@ -93,16 +93,16 @@
    "latency": 165.89,
    "n": 3,
    "colo": [
-    "SJC",
     "LAX",
+    "SJC",
     "SJC"
    ],
-   "tcp_med": 176,
-   "tls_med": 442,
-   "ws_med": 506,
-   "ttfb_med": 948,
-   "jitter": 396,
-   "score": 1146.0
+   "tcp_med": 179,
+   "tls_med": 461,
+   "ws_med": 466,
+   "ttfb_med": 962,
+   "jitter": 982,
+   "score": 1453.0
   },
   "104.17.138.54": {
    "line": "CU",
@@ -110,16 +110,16 @@
    "latency": 163.23,
    "n": 3,
    "colo": [
-    "SJC",
-    "SJC",
+    "LAX",
+    "LAX",
     "LAX"
    ],
-   "tcp_med": 183,
-   "tls_med": 456,
-   "ws_med": 502,
-   "ttfb_med": 969,
-   "jitter": 1064,
-   "score": 1501.0
+   "tcp_med": 173,
+   "tls_med": 450,
+   "ws_med": 436,
+   "ttfb_med": 885,
+   "jitter": 1134,
+   "score": 1452.0
   },
   "104.17.148.22": {
    "line": "CU",
@@ -128,15 +128,15 @@
    "n": 3,
    "colo": [
     "LAX",
-    "LAX",
+    "SJC",
     "SJC"
    ],
-   "tcp_med": 197,
-   "tls_med": 617,
-   "ws_med": 823,
-   "ttfb_med": 1308,
-   "jitter": 3104,
-   "score": 2860.0
+   "tcp_med": 149,
+   "tls_med": 398,
+   "ws_med": 405,
+   "ttfb_med": 801,
+   "jitter": 410,
+   "score": 1006.0
   },
   "104.17.153.195": {
    "line": "CU",
@@ -146,14 +146,14 @@
    "colo": [
     "LAX",
     "LAX",
-    "LAX"
+    "SJC"
    ],
-   "tcp_med": 190,
-   "tls_med": 485,
-   "ws_med": 458,
-   "ttfb_med": 942,
-   "jitter": 764,
-   "score": 1324.0
+   "tcp_med": 158,
+   "tls_med": 1480,
+   "ws_med": 443,
+   "ttfb_med": 1912,
+   "jitter": 1057,
+   "score": 2440.5
   },
   "104.17.155.70": {
    "line": "CU",
@@ -161,16 +161,16 @@
    "latency": 159.39,
    "n": 3,
    "colo": [
-    "LAX",
-    "LAX",
-    "LAX"
+    "SJC",
+    "SJC",
+    "SJC"
    ],
-   "tcp_med": 173,
-   "tls_med": 445,
-   "ws_med": 428,
-   "ttfb_med": 881,
-   "jitter": 190,
-   "score": 976.0
+   "tcp_med": 162,
+   "tls_med": 611,
+   "ws_med": 475,
+   "ttfb_med": 1086,
+   "jitter": 831,
+   "score": 1501.5
   },
   "104.17.174.40": {
    "line": "CM",
@@ -180,14 +180,14 @@
    "colo": [
     "SJC",
     "LAX",
-    "SJC"
+    "LAX"
    ],
-   "tcp_med": 176,
-   "tls_med": 445,
-   "ws_med": 459,
-   "ttfb_med": 1082,
-   "jitter": 2053,
-   "score": 2108.5
+   "tcp_med": 194,
+   "tls_med": 494,
+   "ws_med": 466,
+   "ttfb_med": 1222,
+   "jitter": 925,
+   "score": 1684.5
   },
   "104.18.182.220": {
    "line": "CT",
@@ -195,16 +195,16 @@
    "latency": 148.01,
    "n": 3,
    "colo": [
-    "SJC",
-    "SJC",
+    "LAX",
+    "LAX",
     "SJC"
    ],
-   "tcp_med": 164,
-   "tls_med": 430,
-   "ws_med": 481,
-   "ttfb_med": 968,
-   "jitter": 425,
-   "score": 1180.5
+   "tcp_med": 1173,
+   "tls_med": 1637,
+   "ws_med": 479,
+   "ttfb_med": 2116,
+   "jitter": 2641,
+   "score": 3436.5
   },
   "104.18.224.168": {
    "line": "CT",
@@ -212,16 +212,16 @@
    "latency": 147.92,
    "n": 3,
    "colo": [
-    "LAX",
+    "SJC",
     "SJC",
     "LAX"
    ],
-   "tcp_med": 192,
-   "tls_med": 481,
-   "ws_med": 459,
-   "ttfb_med": 1179,
-   "jitter": 366,
-   "score": 1362.0
+   "tcp_med": 172,
+   "tls_med": 441,
+   "ws_med": 538,
+   "ttfb_med": 979,
+   "jitter": 405,
+   "score": 1181.5
   },
   "104.19.7.7": {
    "line": "CT",
@@ -231,14 +231,14 @@
    "colo": [
     "LAX",
     "LAX",
-    "LAX"
+    "SJC"
    ],
-   "tcp_med": 164,
-   "tls_med": 485,
-   "ws_med": 405,
-   "ttfb_med": 1322,
-   "jitter": 1196,
-   "score": 1920.0
+   "tcp_med": 187,
+   "tls_med": 1069,
+   "ws_med": 408,
+   "ttfb_med": 1630,
+   "jitter": 394,
+   "score": 1827.0
   },
   "104.19.99.84": {
    "line": "CT",
@@ -246,16 +246,16 @@
    "latency": 149.78,
    "n": 3,
    "colo": [
-    "SJC",
-    "SJC",
+    "LAX",
+    "LAX",
     "LAX"
    ],
-   "tcp_med": 176,
-   "tls_med": 458,
-   "ws_med": 499,
-   "ttfb_med": 957,
-   "jitter": 1481,
-   "score": 1697.5
+   "tcp_med": 159,
+   "tls_med": 1043,
+   "ws_med": 412,
+   "ttfb_med": 1454,
+   "jitter": 1446,
+   "score": 2177.0
   },
   "104.21.95.37": {
    "line": "CM",
@@ -267,12 +267,12 @@
     "AMS",
     "AMS"
    ],
-   "tcp_med": 223,
-   "tls_med": 543,
-   "ws_med": 986,
-   "ttfb_med": 1559,
-   "jitter": 43,
-   "score": 1580.5
+   "tcp_med": 1173,
+   "tls_med": 1429,
+   "ws_med": 916,
+   "ttfb_med": 2312,
+   "jitter": 764,
+   "score": 2694.0
   },
   "104.25.244.55": {
    "line": "CM",
@@ -284,12 +284,12 @@
     "FRA",
     "FRA"
    ],
-   "tcp_med": 198,
-   "tls_med": 534,
-   "ws_med": 940,
-   "ttfb_med": 1485,
-   "jitter": 815,
-   "score": 1892.5
+   "tcp_med": 206,
+   "tls_med": 1495,
+   "ws_med": 953,
+   "ttfb_med": 2530,
+   "jitter": 1213,
+   "score": 3136.5
   },
   "104.29.124.61": {
    "line": "CU",
@@ -301,12 +301,12 @@
     "FRA",
     "FRA"
    ],
-   "tcp_med": 229,
-   "tls_med": 579,
-   "ws_med": 983,
-   "ttfb_med": 1571,
-   "jitter": 193,
-   "score": 1667.5
+   "tcp_med": 239,
+   "tls_med": 569,
+   "ws_med": 1044,
+   "ttfb_med": 2014,
+   "jitter": 1044,
+   "score": 2536.0
   },
   "104.29.125.43": {
    "line": "CU",
@@ -318,12 +318,12 @@
     "FRA",
     "FRA"
    ],
-   "tcp_med": 172,
-   "tls_med": 434,
-   "ws_med": 965,
-   "ttfb_med": 2022,
-   "jitter": 949,
-   "score": 2496.5
+   "tcp_med": 209,
+   "tls_med": 975,
+   "ws_med": 971,
+   "ttfb_med": 1945,
+   "jitter": 1607,
+   "score": 2748.5
   },
   "104.29.126.27": {
    "line": "CU",
@@ -335,12 +335,12 @@
     "FRA",
     "FRA"
    ],
-   "tcp_med": 212,
-   "tls_med": 1355,
-   "ws_med": 958,
-   "ttfb_med": 2327,
-   "jitter": 930,
-   "score": 2792.0
+   "tcp_med": 241,
+   "tls_med": 824,
+   "ws_med": 1047,
+   "ttfb_med": 1816,
+   "jitter": 1484,
+   "score": 2558.0
   },
   "172.64.152.235": {
    "line": "CT",
@@ -352,12 +352,12 @@
     "SIN",
     "SIN"
    ],
-   "tcp_med": 72,
-   "tls_med": 234,
-   "ws_med": 732,
-   "ttfb_med": 968,
-   "jitter": 16,
-   "score": 976.0
+   "tcp_med": 70,
+   "tls_med": 241,
+   "ws_med": 716,
+   "ttfb_med": 952,
+   "jitter": 17,
+   "score": 960.5
   },
   "172.64.155.127": {
    "line": "CM",
@@ -369,12 +369,12 @@
     "SIN",
     "SIN"
    ],
-   "tcp_med": 70,
-   "tls_med": 242,
-   "ws_med": 738,
-   "ttfb_med": 980,
-   "jitter": 603,
-   "score": 1281.5
+   "tcp_med": 76,
+   "tls_med": 240,
+   "ws_med": 745,
+   "ttfb_med": 977,
+   "jitter": 732,
+   "score": 1343.0
   },
   "172.64.157.142": {
    "line": "CT",
@@ -386,12 +386,12 @@
     "SIN",
     "SIN"
    ],
-   "tcp_med": 71,
-   "tls_med": 260,
-   "ws_med": 760,
-   "ttfb_med": 1020,
-   "jitter": 37,
-   "score": 1038.5
+   "tcp_med": 72,
+   "tls_med": 232,
+   "ws_med": 748,
+   "ttfb_med": 977,
+   "jitter": 30,
+   "score": 992.0
   },
   "172.64.229.48": {
    "line": "CT",
@@ -403,12 +403,12 @@
     "NRT",
     "NRT"
    ],
-   "tcp_med": 127,
-   "tls_med": 589,
-   "ws_med": 1145,
-   "ttfb_med": 1734,
-   "jitter": 4336,
-   "score": 3902.0
+   "tcp_med": 4205,
+   "tls_med": 4588,
+   "ws_med": 1093,
+   "ttfb_med": 5280,
+   "jitter": 5933,
+   "score": 8246.5
   },
   "172.64.79.64": {
    "line": "CU",
@@ -421,11 +421,11 @@
     "SJC"
    ],
    "tcp_med": 174,
-   "tls_med": 436,
-   "ws_med": 585,
-   "ttfb_med": 1099,
-   "jitter": 250,
-   "score": 1224.0
+   "tls_med": 435,
+   "ws_med": 556,
+   "ttfb_med": 1556,
+   "jitter": 1204,
+   "score": 2158.0
   },
   "172.66.129.86": {
    "line": "CM",
@@ -437,12 +437,12 @@
     "FRA",
     "FRA"
    ],
-   "tcp_med": 176,
-   "tls_med": 436,
-   "ws_med": 914,
-   "ttfb_med": 1350,
-   "jitter": 256,
-   "score": 1478.0
+   "tcp_med": 211,
+   "tls_med": 517,
+   "ws_med": 1001,
+   "ttfb_med": 1514,
+   "jitter": 399,
+   "score": 1713.5
   },
   "172.66.130.58": {
    "line": "CM",
@@ -454,12 +454,12 @@
     "FRA",
     "FRA"
    ],
-   "tcp_med": 196,
-   "tls_med": 490,
-   "ws_med": 942,
-   "ttfb_med": 1688,
-   "jitter": 1119,
-   "score": 2247.5
+   "tcp_med": 202,
+   "tls_med": 1163,
+   "ws_med": 974,
+   "ttfb_med": 2338,
+   "jitter": 1535,
+   "score": 3105.5
   },
   "172.66.192.74": {
    "line": "CM",
@@ -471,12 +471,12 @@
     "FRA",
     "FRA"
    ],
-   "tcp_med": 206,
-   "tls_med": 502,
-   "ws_med": 942,
-   "ttfb_med": 1444,
-   "jitter": 128,
-   "score": 1508.0
+   "tcp_med": 205,
+   "tls_med": 761,
+   "ws_med": 929,
+   "ttfb_med": 1701,
+   "jitter": 2164,
+   "score": 2783.0
   },
   "172.66.197.233": {
    "line": "CM",
@@ -488,12 +488,12 @@
     "FRA",
     "FRA"
    ],
-   "tcp_med": 207,
-   "tls_med": 522,
-   "ws_med": 938,
-   "ttfb_med": 1459,
-   "jitter": 127,
-   "score": 1522.5
+   "tcp_med": 1223,
+   "tls_med": 1585,
+   "ws_med": 1022,
+   "ttfb_med": 2614,
+   "jitter": 284,
+   "score": 2756.0
   },
   "172.66.203.54": {
    "line": "CM",
@@ -505,12 +505,12 @@
     "FRA",
     "FRA"
    ],
-   "tcp_med": 203,
-   "tls_med": 506,
-   "ws_med": 927,
-   "ttfb_med": 1453,
-   "jitter": 1120,
-   "score": 2013.0
+   "tcp_med": 207,
+   "tls_med": 512,
+   "ws_med": 979,
+   "ttfb_med": 2078,
+   "jitter": 2966,
+   "score": 3561.0
   }
  }
 }
