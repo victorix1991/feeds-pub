@@ -69,14 +69,6 @@
    "quickSearch": 1
   },
   {
-   "key": "无尽资源",
-   "name": "无尽资源┃刺桐",
-   "type": 1,
-   "api": "https://api.wujinapi.com/api.php/provide/vod/",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
    "key": "路漫漫",
    "name": "路漫2k",
    "type": 3,
