@@ -29,12 +29,14 @@ https://www.youtube.com/watch?v=FN_CQ2A5rPo
 https://www.youtube.com/watch?v=qZ1sr-gvc54
 #EXTINF:-1 tvg-name="八大劇樂部" tvg-logo="https://i.ytimg.com/vi/OyVa5xhqOAc/hqdefault.jpg" group-title="马拉松",八大劇樂部
 https://www.youtube.com/watch?v=OyVa5xhqOAc
-#EXTINF:-1 tvg-name="Vidol TV" tvg-logo="https://i.ytimg.com/vi/Z0Nz1cAAUIY/hqdefault.jpg" group-title="马拉松",Vidol TV
+#EXTINF:-1 tvg-name="Vidol TV 1" tvg-logo="https://i.ytimg.com/vi/Z0Nz1cAAUIY/hqdefault.jpg" group-title="马拉松",Vidol TV 1
 https://www.youtube.com/watch?v=Z0Nz1cAAUIY
-#EXTINF:-1 tvg-name="終極系列 1" tvg-logo="https://i.ytimg.com/vi/HKDuzWlyGts/hqdefault.jpg" group-title="马拉松",終極系列 1
-https://www.youtube.com/watch?v=HKDuzWlyGts
-#EXTINF:-1 tvg-name="終極系列 2" tvg-logo="https://i.ytimg.com/vi/_XrgiTb4B40/hqdefault.jpg" group-title="马拉松",終極系列 2
+#EXTINF:-1 tvg-name="Vidol TV 2" tvg-logo="https://i.ytimg.com/vi/LbA6ncKcUX0/hqdefault.jpg" group-title="马拉松",Vidol TV 2
+https://www.youtube.com/watch?v=LbA6ncKcUX0
+#EXTINF:-1 tvg-name="終極系列 1" tvg-logo="https://i.ytimg.com/vi/_XrgiTb4B40/hqdefault.jpg" group-title="马拉松",終極系列 1
 https://www.youtube.com/watch?v=_XrgiTb4B40
+#EXTINF:-1 tvg-name="終極系列 2" tvg-logo="https://i.ytimg.com/vi/HKDuzWlyGts/hqdefault.jpg" group-title="马拉松",終極系列 2
+https://www.youtube.com/watch?v=HKDuzWlyGts
 #EXTINF:-1 tvg-name="華視綜藝" tvg-logo="https://i.ytimg.com/vi/hZG9_ju6Erc/hqdefault.jpg" group-title="马拉松",華視綜藝
 https://www.youtube.com/watch?v=hZG9_ju6Erc
 #EXTINF:-1 tvg-name="中国达人秀 24/7" tvg-logo="https://i.ytimg.com/vi/sfoFFg4mvAg/hqdefault.jpg" group-title="大陆其他",中国达人秀 24/7
@@ -91,8 +93,8 @@ https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a44
 https://www.youtube.com/watch?v=vOTiJkg1voo
 #EXTINF:-1 tvg-name="CBS News 24/7（官方直连）" group-title="国际",CBS News 24/7（官方直连）
 https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8
-#EXTINF:-1 tvg-name="NBC News NOW" tvg-logo="https://i.ytimg.com/vi/AeOUDFwDesE/hqdefault.jpg" group-title="国际",NBC News NOW
-https://www.youtube.com/watch?v=AeOUDFwDesE
+#EXTINF:-1 tvg-name="NBC News NOW" tvg-logo="https://i.ytimg.com/vi/_pHI24HBdMQ/hqdefault.jpg" group-title="国际",NBC News NOW
+https://www.youtube.com/watch?v=_pHI24HBdMQ
 #EXTINF:-1 tvg-name="LiveNOW from FOX" tvg-logo="https://i.ytimg.com/vi/C96oohpWBGw/hqdefault.jpg" group-title="国际",LiveNOW from FOX
 https://www.youtube.com/watch?v=C96oohpWBGw
 #EXTINF:-1 tvg-name="ABC News Live (US)" tvg-logo="https://i.ytimg.com/vi/KQhNZQ_Uag8/hqdefault.jpg" group-title="国际",ABC News Live (US)
