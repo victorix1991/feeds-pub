@@ -37,14 +37,6 @@
    "quickSearch": 1
   },
   {
-   "key": "光速资源",
-   "name": "光速资源┃刺桐",
-   "type": 1,
-   "api": "https://api.guangsuapi.com/api.php/provide/vod/",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
    "key": "豪华资源",
    "name": "豪华资源┃刺桐",
    "type": 1,
@@ -57,6 +49,14 @@
    "name": "虎牙资源┃刺桐",
    "type": 1,
    "api": "https://www.huyaapi.com/api.php/provide/vod/",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "光速资源",
+   "name": "光速资源┃刺桐",
+   "type": 1,
+   "api": "https://api.guangsuapi.com/api.php/provide/vod/",
    "searchable": 1,
    "quickSearch": 1
   },
