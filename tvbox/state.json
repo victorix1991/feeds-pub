@@ -1,13 +1,13 @@
 {
  "v": 6,
- "round": "2026-12-20T23:21:31.000Z",
+ "round": "2026-12-21T05:21:37.000Z",
  "order": [
-  "1|360zy.com/api.php/provide/vod|\"\"",
   "1|api.ukuapi88.com/api.php/provide/vod|\"\"",
   "1|api.maoyanapi.top/api.php/provide/vod|\"\"",
   "1|api.yyzy-tv.vip/inc/api_mac10_all.php|\"\"",
   "1|api.guangsuapi.com/api.php/provide/vod|\"\"",
   "1|www.huyaapi.com/api.php/provide/vod|\"\"",
+  "1|360zy.com/api.php/provide/vod|\"\"",
   "1|hhzyapi.com/api.php/provide/vod|\"\"",
   "3|https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/drpy2.min.js|https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/路漫漫.png",
   "3|https://pan.szfx.top/down.php/56ac2028f2dd8336dccad017927cbef1.py|http://43.248.117.123:4680",
@@ -34,43 +34,43 @@
  },
  "ms": {
   "3|https://mpimg.cn/down.php/f729b5a1d215a4cbaa147d67f85a410e.py|\"\"": [
-   1104,
    1174,
    996,
    1045,
    907,
    1071,
-   1080
+   1080,
+   1028
   ],
   "1|api.maoyanapi.top/api.php/provide/vod|\"\"": [
    487
   ],
   "1|api.ukuapi88.com/api.php/provide/vod|\"\"": [
-   925,
    477,
    415,
    519,
    401,
    797,
-   442
+   442,
+   542
   ],
   "1|www.huyaapi.com/api.php/provide/vod|\"\"": [
-   541,
    1323,
    588,
    651,
    506,
    518,
-   656
+   656,
+   538
   ],
   "1|api.guangsuapi.com/api.php/provide/vod|\"\"": [
-   1836,
    5946,
    8076,
    924,
    1221,
    464,
-   565
+   565,
+   604
   ],
   "1|api.wujinapi.com/api.php/provide/vod|\"\"": [
    690,
@@ -82,31 +82,31 @@
    625
   ],
   "1|hhzyapi.com/api.php/provide/vod|\"\"": [
-   566,
    1613,
    366,
    326,
    517,
    336,
-   381
+   381,
+   357
   ],
   "1|api.yyzy-tv.vip/inc/api_mac10_all.php|\"\"": [
-   1986,
    1163,
    1143,
    823,
    2220,
    848,
-   948
+   948,
+   1043
   ],
   "1|360zy.com/api.php/provide/vod|\"\"": [
-   1132,
    1142,
    1062,
    1085,
    2909,
    1526,
-   2021
+   2021,
+   1374
   ]
  },
  "play": {
@@ -118,11 +118,6 @@
    }
   ],
   "1|api.ukuapi88.com/api.php/provide/vod|\"\"": [
-   {
-    "p": 1,
-    "t": 2688,
-    "k": 1211
-   },
    {
     "p": 1,
     "t": 1643,
@@ -152,14 +147,14 @@
     "p": 1,
     "t": 2905,
     "k": 2281
+   },
+   {
+    "p": 1,
+    "t": 1829,
+    "k": 2849
    }
   ],
   "1|www.huyaapi.com/api.php/provide/vod|\"\"": [
-   {
-    "p": 1,
-    "t": 1858,
-    "k": 638
-   },
    {
     "p": 1,
     "t": 1814,
@@ -189,14 +184,14 @@
     "p": 1,
     "t": 1453,
     "k": 1541
+   },
+   {
+    "p": 1,
+    "t": 1591,
+    "k": 1160
    }
   ],
   "1|api.guangsuapi.com/api.php/provide/vod|\"\"": [
-   {
-    "p": 1,
-    "t": 1451,
-    "k": 1280
-   },
    {
     "p": 1,
     "t": 1532,
@@ -226,6 +221,11 @@
     "p": 1,
     "t": 1515,
     "k": 727
+   },
+   {
+    "p": 1,
+    "t": 2158,
+    "k": 889
    }
   ],
   "1|api.wujinapi.com/api.php/provide/vod|\"\"": [
@@ -268,11 +268,6 @@
   "1|hhzyapi.com/api.php/provide/vod|\"\"": [
    {
     "p": 1,
-    "t": 3704,
-    "k": 704
-   },
-   {
-    "p": 1,
     "t": 2276,
     "k": 769
    },
@@ -300,14 +295,14 @@
     "p": 1,
     "t": 1444,
     "k": 1463
+   },
+   {
+    "p": 1,
+    "t": 2210,
+    "k": 866
    }
   ],
   "1|api.yyzy-tv.vip/inc/api_mac10_all.php|\"\"": [
-   {
-    "p": 1,
-    "t": 1906,
-    "k": 1911
-   },
    {
     "p": 1,
     "t": 1602,
@@ -337,14 +332,14 @@
     "p": 1,
     "t": 1780,
     "k": 1827
+   },
+   {
+    "p": 1,
+    "t": 1922,
+    "k": 1943
    }
   ],
   "1|360zy.com/api.php/provide/vod|\"\"": [
-   {
-    "p": 1,
-    "t": 6258,
-    "k": 799
-   },
    {
     "p": 1,
     "t": 3964,
@@ -374,9 +369,14 @@
     "p": 1,
     "t": 2130,
     "k": 750
+   },
+   {
+    "p": 0,
+    "t": null,
+    "k": null
    }
   ]
  },
  "stale": false,
- "at": "2026-12-20T23:21:46.981Z"
+ "at": "2026-12-21T05:21:54.035Z"
 }
