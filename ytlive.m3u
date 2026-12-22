@@ -9,10 +9,10 @@ https://www.youtube.com/watch?v=0i7n3r01L2U
 https://www.youtube.com/watch?v=8aw1QnkbgRU
 #EXTINF:-1 tvg-name="CCTV电视剧 1" tvg-logo="https://i.ytimg.com/vi/xKUou8u6Fgs/hqdefault.jpg" group-title="马拉松",CCTV电视剧 1
 https://www.youtube.com/watch?v=xKUou8u6Fgs
-#EXTINF:-1 tvg-name="CCTV电视剧 2" tvg-logo="https://i.ytimg.com/vi/8NU1mQNyfyA/hqdefault.jpg" group-title="马拉松",CCTV电视剧 2
-https://www.youtube.com/watch?v=8NU1mQNyfyA
-#EXTINF:-1 tvg-name="CCTV电视剧 3" tvg-logo="https://i.ytimg.com/vi/6zD5FGr3KTM/hqdefault.jpg" group-title="马拉松",CCTV电视剧 3
+#EXTINF:-1 tvg-name="CCTV电视剧 2" tvg-logo="https://i.ytimg.com/vi/6zD5FGr3KTM/hqdefault.jpg" group-title="马拉松",CCTV电视剧 2
 https://www.youtube.com/watch?v=6zD5FGr3KTM
+#EXTINF:-1 tvg-name="CCTV电视剧 3" tvg-logo="https://i.ytimg.com/vi/8NU1mQNyfyA/hqdefault.jpg" group-title="马拉松",CCTV电视剧 3
+https://www.youtube.com/watch?v=8NU1mQNyfyA
 #EXTINF:-1 tvg-name="乐视视频 1" tvg-logo="https://i.ytimg.com/vi/EYWCfX0lNiA/hqdefault.jpg" group-title="马拉松",乐视视频 1
 https://www.youtube.com/watch?v=EYWCfX0lNiA
 #EXTINF:-1 tvg-name="乐视视频 2" tvg-logo="https://i.ytimg.com/vi/MInEZiFehrU/hqdefault.jpg" group-title="马拉松",乐视视频 2
@@ -95,8 +95,8 @@ https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/m
 https://www.youtube.com/watch?v=_pHI24HBdMQ
 #EXTINF:-1 tvg-name="LiveNOW from FOX" tvg-logo="https://i.ytimg.com/vi/C96oohpWBGw/hqdefault.jpg" group-title="国际",LiveNOW from FOX
 https://www.youtube.com/watch?v=C96oohpWBGw
-#EXTINF:-1 tvg-name="ABC News Live (US)" tvg-logo="https://i.ytimg.com/vi/KQhNZQ_Uag8/hqdefault.jpg" group-title="国际",ABC News Live (US)
-https://www.youtube.com/watch?v=KQhNZQ_Uag8
+#EXTINF:-1 tvg-name="ABC News Live (US)" tvg-logo="https://i.ytimg.com/vi/sBFsMeRgmgg/hqdefault.jpg" group-title="国际",ABC News Live (US)
+https://www.youtube.com/watch?v=sBFsMeRgmgg
 #EXTINF:-1 tvg-name="TRT World（官方直连）" group-title="国际",TRT World（官方直连）
 https://tv-trtworld.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-name="TRT World" tvg-logo="https://i.ytimg.com/vi/inJSphFFhaw/hqdefault.jpg" group-title="国际",TRT World
