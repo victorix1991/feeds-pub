@@ -129,6 +129,26 @@ async function fetchCm(kind, upstreams, oldPath) {
   return { keep: false, fresh, old: oldInfo };
 }
 
+// 徐捷 2026-12-22 定：排序 = 速度/首帧门槛 + 清晰度综合分（1080p 封顶）
+const num1 = (v) => (typeof v === "number" && Number.isFinite(v) ? Math.round(v * 10) / 10 : null);
+const numOrNull = (v) => { const n = Number(v); return v === null || v === undefined || v === "" || !Number.isFinite(n) ? null : n; };
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+// clarity(0-100) = heightScore + bwScore；h 先封顶 min(h,1080)；缺失取中性分（null→30 / null→16）
+function clarityOf(h, bw) {
+  const hh = h === null || h === undefined ? null : Math.min(h, 1080);
+  const hs = hh === null ? 30 : hh >= 1000 ? 60 : hh >= 700 ? 48 : hh >= 540 ? 38 : hh >= 400 ? 28 : hh > 0 ? 18 : 30;
+  const bs = bw === null || bw === undefined ? 16 : bw >= 4000 ? 40 : bw >= 2500 ? 34 : bw >= 1500 ? 27 : bw >= 1000 ? 20 : bw >= 700 ? 14 : bw > 0 ? 8 : 16;
+  return hs + bs;
+}
+// speed = ratioScore + ttfbScore；ratio = pk / max(bw||1500, 500)；gate = ratio>=0.6 && pt<=6000
+function speedOf(pk, bw, pt) {
+  const ratio = pk / Math.max(bw || 1500, 500);
+  const ratioScore = clamp(ratio / 2, 0, 1) * 70;
+  const ttfbScore = pt <= 1000 ? 30 : pt <= 2000 ? 24 : pt <= 3500 ? 17 : pt <= 6000 ? 10 : 4;
+  return { speed: ratioScore + ttfbScore, ratio, gate: ratio >= 0.6 && pt <= 6000 ? 1 : 0 };
+}
+const meanOrNull = (arr) => (arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : null);
+
 // ---------------------------------------------------------------- build config
 function buildConfig(snap, probe, prevState) {
   const sites = [];
@@ -255,17 +275,24 @@ function buildConfig(snap, probe, prevState) {
     if (newRound && tier === 0 && Number.isFinite(ms)) h = [...h, ms].slice(-T.staleRounds);
     if (h.length) msHist[fp] = h;
     const avg = h.length ? h.reduce((a, b) => a + b, 0) / h.length : ms;
-    let ph = ((prev.play && prev.play[fp]) || []).slice(-T.staleRounds);
-    if (newRound && d && d.r === "ok" && d.play && d.play.why !== "no-m3u8") ph = [...ph, { p: d.play.p ? 1 : 0, t: d.play.ttfb || null, k: d.play.kbps || null }].slice(-T.staleRounds);
+    // 旧条目无 h/bw 按 null 读
+    let ph = ((prev.play && prev.play[fp]) || []).map((r) => ({ ...r, h: r.h ?? null, bw: r.bw ?? null })).slice(-T.staleRounds);
+    if (newRound && d && d.r === "ok" && d.play && d.play.why !== "no-m3u8") ph = [...ph, { p: d.play.p ? 1 : 0, t: d.play.ttfb || null, k: d.play.kbps || null, h: numOrNull(d.play.h), bw: numOrNull(d.play.bw) }].slice(-T.staleRounds);
     if (ph.length) playHist[fp] = ph;
     const okp = ph.filter((r) => r.p);
     const rate = ph.length ? okp.length / ph.length : null;
     const pt = okp.length ? okp.reduce((a, r) => a + (r.t || 8000), 0) / okp.length : Infinity;
     const pk = okp.length ? okp.reduce((a, r) => a + (r.k || 0), 0) / okp.length : 0;
+    // 清晰度均值只统计 h 或 bw 非 null 的成功条目（p=1）；h、bw 各自只算非 null 的条目
+    const clH = meanOrNull(okp.filter((r) => r.h !== null).map((r) => r.h));
+    const clBW = meanOrNull(okp.filter((r) => r.bw !== null).map((r) => r.bw));
+    const clarity = clarityOf(clH, clBW);
+    const sp = speedOf(pk, clBW, pt);
+    const score = num1(0.35 * sp.speed + 0.45 * clarity + 20 * (rate || 0));
     let g = tier === 2 ? 4 : /4k/i.test(x.name) ? 0 : /2k|蓝光/i.test(x.name) ? 1 : tier === 0 ? 2 : 3;
     g += 1;
     if (rate !== null) g = rate >= 0.34 ? 0 : 6;
-    meta.set(x, { fp, tier, avg, rate, pt, pk, g, i, out: f >= T.failRounds });
+    meta.set(x, { fp, tier, avg, rate, pt, pk, g, i, out: f >= T.failRounds, gate: sp.gate, score, clarity, speed: sp.speed, clH, clBW });
   });
 
   const prevOrder = Array.isArray(prev.order) ? prev.order : [];
@@ -275,6 +302,11 @@ function buildConfig(snap, probe, prevState) {
     ? (a, b) => {
         const A = meta.get(a), B = meta.get(b);
         const ra = A.rate === null ? -1 : A.rate, rb = B.rate === null ? -1 : B.rate;
+        if (A.g === 0 && B.g === 0) {
+          // g=0：gate 降、score 降、pk 降、pt 升、avg 升、prevIdx、原序
+          const ptc = A.pt === B.pt ? 0 : A.pt < B.pt ? -1 : 1;
+          return B.gate - A.gate || B.score - A.score || B.pk - A.pk || ptc || A.avg - B.avg || pIdx(a) - pIdx(b) || A.i - B.i;
+        }
         return A.g - B.g
           || (A.g === 0 || A.g === 6 ? rb - ra || B.pk - A.pk || (A.pt === B.pt ? 0 : A.pt < B.pt ? -1 : 1) || A.avg - B.avg : A.g === 3 ? A.avg - B.avg : 0)
           || pIdx(a) - pIdx(b) || A.i - B.i;
@@ -320,11 +352,18 @@ function buildConfig(snap, probe, prevState) {
   };
   // wallpaper 去掉（设计明确）
 
+  // state.rank：只记 g=0 组的清晰度与综合分（数值 1 位小数；h/bw 为均值整数或 null）
+  const rank = {};
+  for (const x of pool) {
+    const m = meta.get(x);
+    if (m.g !== 0) continue;
+    rank[m.fp] = { score: num1(m.score), clarity: num1(m.clarity), speed: num1(m.speed), gate: m.gate, h: m.clH, bw: m.clBW, pk: num1(m.pk), pt: num1(m.pt), rate: num1(m.rate) };
+  }
   const newState = {
     v: T.rankV,
     round: newRound ? deepAt : prev.round,
     order: members.filter((x) => !isFixed(x)).map((x) => fpOf(x)),
-    fail, ms: msHist, play: playHist,
+    fail, ms: msHist, play: playHist, rank,
     stale,
     staleWhy: stale ? (deepAt ? `deep.at 超过 ${T.probeMaxAgeMs / 3600000}h` : "deep 缺省") : undefined,
     at: new Date().toISOString(),
