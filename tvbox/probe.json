@@ -1,15 +1,15 @@
 {
- "at": "2026-12-22T11:21:37.000Z",
+ "at": "2026-12-22T17:22:00.000Z",
  "deep": {
-  "at": "2026-12-22T11:21:37.000Z",
+  "at": "2026-12-22T17:22:00.000Z",
   "cms": {
    "https://api.ukuapi88.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 753,
+    "ms": 461,
     "play": {
      "p": 1,
-     "ttfb": 1864,
-     "kbps": 1790
+     "ttfb": 1497,
+     "kbps": 1178
     }
    },
    "https://api.maoyanapi.top/api.php/provide/vod/": {
@@ -17,41 +17,47 @@
    },
    "https://api.yyzy-tv.vip/inc/api_mac10_all.php": {
     "r": "ok",
-    "ms": 1235,
+    "ms": 3650,
     "play": {
      "p": 1,
-     "ttfb": 1761,
-     "kbps": 1929
+     "ttfb": 2487,
+     "kbps": 1276
     }
    },
    "https://www.huyaapi.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 620,
+    "ms": 1155,
     "play": {
      "p": 1,
-     "ttfb": 2989,
-     "kbps": 665
+     "ttfb": 1462,
+     "kbps": 1348
     }
    },
    "https://hhzyapi.com/api.php/provide/vod": {
     "r": "ok",
-    "ms": 361,
+    "ms": 827,
     "play": {
      "p": 1,
-     "ttfb": 1692,
-     "kbps": 852
+     "ttfb": 1992,
+     "kbps": 1063
     }
    },
    "https://api.guangsuapi.com/api.php/provide/vod/": {
-    "r": "unknown"
+    "r": "ok",
+    "ms": 1602,
+    "play": {
+     "p": 1,
+     "ttfb": 1473,
+     "kbps": 1294
+    }
    },
    "https://360zy.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 1497,
+    "ms": 1342,
     "play": {
      "p": 1,
-     "ttfb": 1921,
-     "kbps": 17111
+     "ttfb": 6170,
+     "kbps": 829
     }
    },
    "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/drpy2.min.js": {
@@ -65,7 +71,7 @@
    },
    "https://mpimg.cn/down.php/f729b5a1d215a4cbaa147d67f85a410e.py": {
     "r": "ok",
-    "ms": 1109,
+    "ms": 1126,
     "play": {
      "p": 0,
      "why": "no-m3u8"
@@ -84,12 +90,8 @@
     "r": "unknown"
    },
    "https://tvbox-web.sine2058.workers.dev/yt": {
-    "r": "ok",
-    "ms": 1648,
-    "play": {
-     "p": 0,
-     "why": "no-m3u8"
-    }
+    "r": "empty",
+    "ms": 5251
    }
   },
   "cmsNames": {
@@ -112,17 +114,17 @@
   },
   "lives": {
    "zbds": {
-    "channels": 317,
+    "channels": 290,
     "sampled": 3,
     "ok": 3
    },
    "live": {
     "channels": 178,
     "sampled": 3,
-    "ok": 0
+    "ok": 1
    },
    "YouTube直播": {
-    "channels": 58,
+    "channels": 57,
     "sampled": 3,
     "ok": 3
    },
@@ -156,7 +158,7 @@
    "http://lanlan.ckflv.cn/?url=": "alive"
   },
   "late": false,
-  "kb": 2773,
+  "kb": 3260,
   "from": "n1"
  }
 }
