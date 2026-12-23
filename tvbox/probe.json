@@ -1,15 +1,15 @@
 {
- "at": "2026-12-23T17:21:49.000Z",
+ "at": "2026-12-23T23:21:59.000Z",
  "deep": {
-  "at": "2026-12-23T17:21:49.000Z",
+  "at": "2026-12-23T23:21:59.000Z",
   "cms": {
    "https://api.ukuapi88.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 448,
+    "ms": 426,
     "play": {
      "p": 1,
-     "ttfb": 1552,
-     "kbps": 2103,
+     "ttfb": 1490,
+     "kbps": 2822,
      "h": 1280,
      "res": "1280x2274",
      "bw": 2000,
@@ -19,11 +19,11 @@
    },
    "https://api.yyzy-tv.vip/inc/api_mac10_all.php": {
     "r": "ok",
-    "ms": 3201,
+    "ms": 999,
     "play": {
      "p": 1,
-     "ttfb": 1885,
-     "kbps": 1843,
+     "ttfb": 1527,
+     "kbps": 1908,
      "h": 608,
      "res": "1080x608",
      "bw": 800,
@@ -33,11 +33,11 @@
    },
    "https://360zy.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 1392,
+    "ms": 1282,
     "play": {
      "p": 1,
-     "ttfb": 1258,
-     "kbps": 13044,
+     "ttfb": 1086,
+     "kbps": 12495,
      "h": 720,
      "res": "720x1280",
      "bw": 629,
@@ -50,25 +50,11 @@
    },
    "https://www.huyaapi.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 723,
+    "ms": 879,
     "play": {
      "p": 1,
-     "ttfb": 1383,
-     "kbps": 1547,
-     "h": null,
-     "res": null,
-     "bw": 2866,
-     "variants": 0,
-     "vmaxh": null
-    }
-   },
-   "https://api.guangsuapi.com/api.php/provide/vod/": {
-    "r": "ok",
-    "ms": 601,
-    "play": {
-     "p": 1,
-     "ttfb": 1534,
-     "kbps": 1461,
+     "ttfb": 1399,
+     "kbps": 1542,
      "h": null,
      "res": null,
      "bw": 2866,
@@ -78,17 +64,20 @@
    },
    "https://hhzyapi.com/api.php/provide/vod": {
     "r": "ok",
-    "ms": 388,
+    "ms": 341,
     "play": {
      "p": 1,
-     "ttfb": 1340,
-     "kbps": 1285,
+     "ttfb": 3201,
+     "kbps": 721,
      "h": null,
      "res": null,
      "bw": 2866,
      "variants": 0,
      "vmaxh": null
     }
+   },
+   "https://api.guangsuapi.com/api.php/provide/vod/": {
+    "r": "unknown"
    },
    "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/drpy2.min.js": {
     "r": "unknown"
@@ -101,7 +90,7 @@
    },
    "https://mpimg.cn/down.php/f729b5a1d215a4cbaa147d67f85a410e.py": {
     "r": "ok",
-    "ms": 1023,
+    "ms": 1078,
     "play": {
      "p": 0,
      "why": "no-m3u8"
@@ -121,7 +110,7 @@
    },
    "https://tvbox-web.sine2058.workers.dev/yt": {
     "r": "empty",
-    "ms": 5898
+    "ms": 7287
    }
   },
   "cmsNames": {
@@ -130,8 +119,8 @@
    "https://360zy.com/api.php/provide/vod/": "360资源┃刺桐",
    "https://api.maoyanapi.top/api.php/provide/vod/": "猫眼资源┃刺桐",
    "https://www.huyaapi.com/api.php/provide/vod/": "虎牙资源┃刺桐",
-   "https://api.guangsuapi.com/api.php/provide/vod/": "光速资源┃刺桐",
    "https://hhzyapi.com/api.php/provide/vod": "豪华资源┃刺桐",
+   "https://api.guangsuapi.com/api.php/provide/vod/": "光速资源┃刺桐",
    "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/drpy2.min.js": "路漫2k",
    "https://pan.szfx.top/down.php/56ac2028f2dd8336dccad017927cbef1.py": "聚搜2k",
    "https://fastlink.cokey.xyz/f/0LYlCj/%E6%96%87%E6%89%8D%E5%BD%B1%E8%A7%86.py": "快看2k",
@@ -144,14 +133,14 @@
   },
   "lives": {
    "zbds": {
-    "channels": 320,
+    "channels": 302,
     "sampled": 3,
     "ok": 3
    },
    "live": {
     "channels": 178,
     "sampled": 3,
-    "ok": 0
+    "ok": 1
    },
    "YouTube直播": {
     "channels": 57,
@@ -188,7 +177,7 @@
    "http://lanlan.ckflv.cn/?url=": "alive"
   },
   "late": false,
-  "kb": 3231,
+  "kb": 2727,
   "from": "n1"
  }
 }
