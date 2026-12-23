@@ -1,15 +1,15 @@
 {
- "at": "2026-12-23T11:22:03.000Z",
+ "at": "2026-12-23T17:21:49.000Z",
  "deep": {
-  "at": "2026-12-23T11:22:03.000Z",
+  "at": "2026-12-23T17:21:49.000Z",
   "cms": {
    "https://api.ukuapi88.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 456,
+    "ms": 448,
     "play": {
      "p": 1,
-     "ttfb": 1924,
-     "kbps": 1315,
+     "ttfb": 1552,
+     "kbps": 2103,
      "h": 1280,
      "res": "1280x2274",
      "bw": 2000,
@@ -19,11 +19,11 @@
    },
    "https://api.yyzy-tv.vip/inc/api_mac10_all.php": {
     "r": "ok",
-    "ms": 6769,
+    "ms": 3201,
     "play": {
      "p": 1,
-     "ttfb": 1989,
-     "kbps": 1893,
+     "ttfb": 1885,
+     "kbps": 1843,
      "h": 608,
      "res": "1080x608",
      "bw": 800,
@@ -33,10 +33,11 @@
    },
    "https://360zy.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 2386,
+    "ms": 1392,
     "play": {
-     "p": 0,
-     "why": "TimeoutError",
+     "p": 1,
+     "ttfb": 1258,
+     "kbps": 13044,
      "h": 720,
      "res": "720x1280",
      "bw": 629,
@@ -49,11 +50,11 @@
    },
    "https://www.huyaapi.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 590,
+    "ms": 723,
     "play": {
      "p": 1,
-     "ttfb": 2980,
-     "kbps": 595,
+     "ttfb": 1383,
+     "kbps": 1547,
      "h": null,
      "res": null,
      "bw": 2866,
@@ -63,11 +64,11 @@
    },
    "https://api.guangsuapi.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 658,
+    "ms": 601,
     "play": {
      "p": 1,
-     "ttfb": 1393,
-     "kbps": 818,
+     "ttfb": 1534,
+     "kbps": 1461,
      "h": null,
      "res": null,
      "bw": 2866,
@@ -77,11 +78,11 @@
    },
    "https://hhzyapi.com/api.php/provide/vod": {
     "r": "ok",
-    "ms": 533,
+    "ms": 388,
     "play": {
      "p": 1,
-     "ttfb": 1770,
-     "kbps": 656,
+     "ttfb": 1340,
+     "kbps": 1285,
      "h": null,
      "res": null,
      "bw": 2866,
@@ -100,7 +101,7 @@
    },
    "https://mpimg.cn/down.php/f729b5a1d215a4cbaa147d67f85a410e.py": {
     "r": "ok",
-    "ms": 1127,
+    "ms": 1023,
     "play": {
      "p": 0,
      "why": "no-m3u8"
@@ -120,7 +121,7 @@
    },
    "https://tvbox-web.sine2058.workers.dev/yt": {
     "r": "empty",
-    "ms": 6106
+    "ms": 5898
    }
   },
   "cmsNames": {
@@ -143,9 +144,9 @@
   },
   "lives": {
    "zbds": {
-    "channels": 319,
+    "channels": 320,
     "sampled": 3,
-    "ok": 2
+    "ok": 3
    },
    "live": {
     "channels": 178,
@@ -187,7 +188,7 @@
    "http://lanlan.ckflv.cn/?url=": "alive"
   },
   "late": false,
-  "kb": 2859,
+  "kb": 3231,
   "from": "n1"
  }
 }
