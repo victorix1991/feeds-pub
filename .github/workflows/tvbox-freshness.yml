@@ -1,0 +1,44 @@
+name: tvbox-freshness
+
+# tvbox-freshness：巡检 tvbox 新鲜度 + fastly/raw 一致性（只读，不提交、不 purge）。
+# 背景：tvbox-asm 只由 tvbox/probe.json push 触发；N1 探针停推时其 workflow 不再跑，tvbox.json 静默陈旧；
+#       且 tvbox-asm 的 fastly sha 校验步 continue-on-error:true，不一致不红。
+# 本 workflow 独立每 2 小时（UTC 偶数小时 :50，避开探针 01:20/07:20/13:20/19:20 的整点）跑一班 + workflow_dispatch：
+#   (1) tvbox/probe.json 顶层 at 年龄 > 8h / 缺失 / 解析失败 → ::error:: 并以非 0 退出
+#   (2) fastly tvbox.json vs raw tvbox.json sha256 不一致 → 等 60s 重试一次，仍不一致 → ::error:: 并以非 0 退出；
+#       任一边拉取非 200 同样红并写明哪边
+# 逻辑在 tvbox/check-freshness.mjs（可本地自检：bash tvbox/test-freshness-selftest.sh）。
+# 不使用任何密钥（只用内置 GITHUB_TOKEN 做 checkout）。
+on:
+  schedule:
+    - cron: "50 */2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tvbox-freshness
+  cancel-in-progress: true
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check probe freshness + fastly/raw sha256
+        run: |
+          set -euo pipefail
+          node tvbox/check-freshness.mjs \
+            --probe tvbox/probe.json \
+            --raw tvbox.json \
+            --fastly "https://fastly.jsdelivr.net/gh/victorix1991/feeds-pub@main/tvbox.json" \
+            --max-age-h 8 \
+            --retry-delay 60
