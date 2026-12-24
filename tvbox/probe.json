@@ -1,15 +1,15 @@
 {
- "at": "2026-12-23T23:21:59.000Z",
+ "at": "2026-12-24T05:21:44.000Z",
  "deep": {
-  "at": "2026-12-23T23:21:59.000Z",
+  "at": "2026-12-24T05:21:44.000Z",
   "cms": {
    "https://api.ukuapi88.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 426,
+    "ms": 404,
     "play": {
      "p": 1,
-     "ttfb": 1490,
-     "kbps": 2822,
+     "ttfb": 3824,
+     "kbps": 1449,
      "h": 1280,
      "res": "1280x2274",
      "bw": 2000,
@@ -19,11 +19,11 @@
    },
    "https://api.yyzy-tv.vip/inc/api_mac10_all.php": {
     "r": "ok",
-    "ms": 999,
+    "ms": 817,
     "play": {
      "p": 1,
-     "ttfb": 1527,
-     "kbps": 1908,
+     "ttfb": 3148,
+     "kbps": 1388,
      "h": 608,
      "res": "1080x608",
      "bw": 800,
@@ -33,11 +33,11 @@
    },
    "https://360zy.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 1282,
+    "ms": 1353,
     "play": {
      "p": 1,
-     "ttfb": 1086,
-     "kbps": 12495,
+     "ttfb": 1770,
+     "kbps": 15540,
      "h": 720,
      "res": "720x1280",
      "bw": 629,
@@ -50,11 +50,11 @@
    },
    "https://www.huyaapi.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 879,
+    "ms": 604,
     "play": {
      "p": 1,
-     "ttfb": 1399,
-     "kbps": 1542,
+     "ttfb": 1605,
+     "kbps": 1052,
      "h": null,
      "res": null,
      "bw": 2866,
@@ -64,11 +64,11 @@
    },
    "https://hhzyapi.com/api.php/provide/vod": {
     "r": "ok",
-    "ms": 341,
+    "ms": 365,
     "play": {
      "p": 1,
-     "ttfb": 3201,
-     "kbps": 721,
+     "ttfb": 1466,
+     "kbps": 839,
      "h": null,
      "res": null,
      "bw": 2866,
@@ -90,7 +90,7 @@
    },
    "https://mpimg.cn/down.php/f729b5a1d215a4cbaa147d67f85a410e.py": {
     "r": "ok",
-    "ms": 1078,
+    "ms": 1142,
     "play": {
      "p": 0,
      "why": "no-m3u8"
@@ -109,8 +109,12 @@
     "r": "unknown"
    },
    "https://tvbox-web.sine2058.workers.dev/yt": {
-    "r": "empty",
-    "ms": 7287
+    "r": "ok",
+    "ms": 1225,
+    "play": {
+     "p": 0,
+     "why": "no-m3u8"
+    }
    }
   },
   "cmsNames": {
@@ -133,14 +137,14 @@
   },
   "lives": {
    "zbds": {
-    "channels": 302,
+    "channels": 324,
     "sampled": 3,
-    "ok": 3
+    "ok": 2
    },
    "live": {
     "channels": 178,
     "sampled": 3,
-    "ok": 1
+    "ok": 0
    },
    "YouTube直播": {
     "channels": 57,
@@ -159,7 +163,7 @@
    }
   },
   "parses": {
-   "https://h5.freejson.xyz/player/?url=": "unknown",
+   "https://h5.freejson.xyz/player/?url=": "alive",
    "http://1.94.221.189:88/algorithm.php?url=": "unknown",
    "https://jx.xymp4.cc/?url=": "alive",
    "https://jx.xmflv.com/?url=": "alive",
@@ -177,7 +181,7 @@
    "http://lanlan.ckflv.cn/?url=": "alive"
   },
   "late": false,
-  "kb": 2727,
+  "kb": 2747,
   "from": "n1"
  }
 }
