@@ -7,6 +7,10 @@
 #   3) fastly 始终旧 + 其余端点新（复现 2026-12-24 10:25Z 部分边缘）→ ::warning:: 汇总含端点对照、rc=1、summary 表含 fastly 旧/cdn|gcore|testingcf 新
 #   4) changed 不含 tvbox.json → 跳过回读 rc=0（fastly 回读计数=0）
 #   5) 首轮 purge finished 未 throttled、fastly 始终旧 → 恰二次 purge 一次（tvbox.json purge 计数=2）；到时限 rc=1，诊断只读其余端点一次
+#   6) 不设 PV_DIAG_BASES / PV_PURGE_BASE / PV_FASTLY_BASE / PV_REPO 时（走默认真地址，只 --print-urls 不联网），
+#      脚本构造出的 URL 都能被 URL 解析：purge/fastly 为 https://purge|fastly.jsdelivr.net，
+#      三个诊断 URL protocol=https:、host 分别为 cdn/gcore/testingcf.jsdelivr.net；
+#      另验裸主机名覆盖（PV_DIAG_BASES=cdn.jsdelivr.net 等）自动补 https://，已带 http:// 的原样用。
 # 任一例不符 → exit 非 0。总时长 <30s（实际约 4-5s）。
 # 用法：bash tvbox/test-purge-verify-selftest.sh   （在仓根或任意目录均可）
 set -u
@@ -236,9 +240,64 @@ pass() { echo "PASS  $1: $2"; }
   stop_server
 }
 
+# ---- 用例 6：默认基址（不设 PV_*_BASE）构造出的 URL 必须可解析且带 https://（防禁用 URL 回归）----
+# 复现 2026-12-24 18:38 CST 实跑问题：DEFAULT_DIAG_BASES 是裸主机名 → new URL() 报 Failed to parse URL。
+# 用 --print-urls 让脚本自己不联网只打 URL，再由 node 用真实 URL 解析器断言。
+{
+  log="$TMP/c6.log"
+  ok=1
+  ok6b=1
+  # 环境显式清空 PV_*_BASE / PV_REPO，确保走默认值
+  env -u PV_DIAG_BASES -u PV_PURGE_BASE -u PV_FASTLY_BASE -u PV_REPO \
+    node "$VERIFY" --print-urls > "$log" 2>&1
+  rc6=$?
+  [ "$rc6" -eq 0 ] || { ok=0; fail "c6" "--print-urls rc=$rc6(期望 0)" "$log"; }
+  # 默认三诊断 URL：可被 URL 解析、protocol=https:、host 分别 cdn/gcore/testingcf.jsdelivr.net
+  node -e '
+    const fs=require("fs");
+    const lines=fs.readFileSync(process.argv[1],"utf8").trim().split(/\n/);
+    const urls=lines.filter(l=>l.startsWith("url ")).map(l=>{const [_,kind,...rest]=l.split(" "); return {kind,url:rest.join(" ")};});
+    const purge=urls.find(u=>u.kind==="purge"); const fastly=urls.find(u=>u.kind==="fastly");
+    const diag=urls.filter(u=>u.kind==="diag");
+    const errs=[];
+    const parse=(u)=>{try{return new URL(u)}catch(e){errs.push("unparseable "+u+": "+e.message);return null}};
+    if(!purge) errs.push("missing purge url"); else { const p=parse(purge.url); if(p && (p.protocol!=="https:"||p.host!=="purge.jsdelivr.net")) errs.push("purge url bad: "+purge.url); }
+    if(!fastly) errs.push("missing fastly url"); else { const p=parse(fastly.url); if(p && (p.protocol!=="https:"||p.host!=="fastly.jsdelivr.net")) errs.push("fastly url bad: "+fastly.url); }
+    const wantHosts=["cdn.jsdelivr.net","gcore.jsdelivr.net","testingcf.jsdelivr.net"];
+    if(diag.length!==3) errs.push("diag url count="+diag.length+"(expect 3)");
+    wantHosts.forEach((h,i)=>{ const d=diag[i]; if(!d) return; const p=parse(d.url); if(p && (p.protocol!=="https:"||p.host!==h)) errs.push("diag["+i+"] bad: "+d.url+" (want host "+h+")"); });
+    if(errs.length){ console.error(errs.join("\n")); process.exit(1); }
+    console.log("default urls ok: purge="+purge.url+" fastly="+fastly.url+" diag="+diag.map(d=>d.url).join(" , "));
+  ' "$log" >> "$TMP/c6.assert" 2>&1 || { ok=0; fail "c6" "默认基址 URL 断言失败（见下）" "$TMP/c6.assert"; }
+  [ -f "$TMP/c6.assert" ] && sed 's/^/      | /' "$TMP/c6.assert"
+  # 裸主机名覆盖 → 自动补 https://；已带 http:// 的原样保留（假服务不受影响）
+  log2="$TMP/c6b.log"
+  PV_DIAG_BASES="cdn.jsdelivr.net,http://127.0.0.1:9/cdn" PV_PURGE_BASE="purge.jsdelivr.net" PV_FASTLY_BASE="http://127.0.0.1:9/fastly" \
+    node "$VERIFY" --print-urls > "$log2" 2>&1
+  rc6b=$?
+  [ "$rc6b" -eq 0 ] || { ok6b=0; fail "c6b" "裸主机名覆盖 --print-urls rc=$rc6b(期望 0)" "$log2"; }
+  node -e '
+    const fs=require("fs");
+    const lines=fs.readFileSync(process.argv[1],"utf8").trim().split(/\n/);
+    const urls=lines.filter(l=>l.startsWith("url ")).map(l=>{const [_,kind,...rest]=l.split(" "); return {kind,url:rest.join(" ")};});
+    const errs=[];
+    const parse=(u)=>{try{return new URL(u)}catch(e){errs.push("unparseable "+u+": "+e.message);return null}};
+    const p=urls.find(u=>u.kind==="purge"); if(!p||parse(p.url)?.host!=="purge.jsdelivr.net"||parse(p.url)?.protocol!=="https:") errs.push("purge bare host not normalized: "+(p&&p.url));
+    const f=urls.find(u=>u.kind==="fastly"); if(!f||parse(f.url)?.origin!=="http://127.0.0.1:9") errs.push("fastly http:// not preserved: "+(f&&f.url));
+    const d=urls.filter(u=>u.kind==="diag"); if(d.length!==2) errs.push("diag count="+d.length+"(expect 2)");
+    if(d[0]&&(parse(d[0].url)?.protocol!=="https:"||parse(d[0].url)?.host!=="cdn.jsdelivr.net")) errs.push("bare diag host not normalized: "+d[0].url);
+    if(d[1]&&parse(d[1].url)?.origin!=="http://127.0.0.1:9") errs.push("http diag not preserved: "+d[1].url);
+    if(errs.length){ console.error(errs.join("\n")); process.exit(1); }
+    console.log("override urls ok: purge="+p.url+" fastly="+f.url+" diag="+d.map(x=>x.url).join(" , "));
+  ' "$log2" >> "$TMP/c6.assert" 2>&1 || { ok6b=0; fail "c6b" "裸主机名覆盖 URL 断言失败" "$TMP/c6.assert"; }
+  if [ "$ok" -eq 1 ] && [ "$ok6b" -eq 1 ]; then
+    pass "c6-default-bases-have-scheme" "默认三诊断 URL 可解析、https:// cdn/gcore/testingcf.jsdelivr.net；裸主机名覆盖自动补 https://，http:// 原样保留"
+  fi
+}
+
 if [ "$FAILS" -ne 0 ]; then
   echo "SELFTEST FAILED: $FAILS check(s)"
   exit 1
 fi
-echo "SELFTEST OK: 5/5 cases passed"
+echo "SELFTEST OK: 6/6 cases passed"
 exit 0
