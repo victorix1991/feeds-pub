@@ -4,17 +4,25 @@
 //   node tvbox/check-freshness.mjs --probe tvbox/probe.json --raw tvbox.json \
 //     --fastly https://fastly.jsdelivr.net/gh/victorix1991/feeds-pub@main/tvbox.json
 // 本地自检（不联网）：--raw/--fastly 可传本地文件路径，--now 可固定当前时间，--retry-delay 可缩短重试等待。
-// 退出码：0 = 全部绿；1 = 任一红（stale / at 缺失或非法 / 拉取非 200 / 重试后 sha 仍不一致）。
+//
+// 不一致回差：fastly 分支缓存 s-maxage=43200（12h），purge 清不掉时缓存期内 fastly/raw 不一致是预期状态。
+// 重试后仍不一致时算 raw_age_h=(now-raw_commit_epoch)/3600（epoch 来自 git log -1 --format=%ct -- tvbox.json）：
+//   raw_age_h <= --mismatch-red-after-h（默认 12.5h = 12h 缓存期 + 30min 回差）→ ::warning:: 黄（yellows 记一条），不单独判红；
+//   raw_age_h >  阈值 → ::error:: 红；--raw-commit-epoch 缺失/非法且不一致 → 红（无法判回差，不许默认黄）。
+// 退出码：0 = 无红（GREEN 或 YELLOW）；1 = 任一红（stale / at 缺失或非法 / 拉取非 200 / 不一致且超回差或无法判回差）。
+// 字段：--raw-commit-epoch <秒>（git commit epoch）、--mismatch-red-after-h <小时，默认 12.5>。
 import fs from "node:fs";
 import crypto from "node:crypto";
 
 const DEFAULT_MAX_AGE_H = 8;        // 探针 4 班/天（间隔 6h），8h = 漏一班多
 const DEFAULT_RETRY_DELAY_S = 60;   // CDN 传播等一次
+const DEFAULT_MISMATCH_RED_AFTER_H = 12.5; // 12h fastly 缓存期 + 30min 回差
 const FETCH_TIMEOUT_MS = 30000;
 
 function parseArgs(argv) {
   const a = { probe: "tvbox/probe.json", raw: null, fastly: null, now: null,
-              maxAgeH: DEFAULT_MAX_AGE_H, retryDelayS: DEFAULT_RETRY_DELAY_S };
+              maxAgeH: DEFAULT_MAX_AGE_H, retryDelayS: DEFAULT_RETRY_DELAY_S,
+              rawCommitEpoch: null, mismatchRedAfterH: DEFAULT_MISMATCH_RED_AFTER_H };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
     const v = argv[i + 1];
@@ -24,6 +32,8 @@ function parseArgs(argv) {
     else if (k === "--now") { a.now = v; i++; }
     else if (k === "--max-age-h") { a.maxAgeH = Number(v); i++; }
     else if (k === "--retry-delay") { a.retryDelayS = Number(v); i++; }
+    else if (k === "--raw-commit-epoch") { a.rawCommitEpoch = v === undefined ? "" : String(v); i++; }
+    else if (k === "--mismatch-red-after-h") { a.mismatchRedAfterH = Number(v); i++; }
     else { console.error(`unknown arg: ${k}`); process.exit(2); }
   }
   return a;
@@ -68,7 +78,13 @@ const ann = (level, msg) => console.log(`::${level}::${msg}`);
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const nowMs = args.now ? Date.parse(args.now) : Date.now();
+  if (!Number.isFinite(args.mismatchRedAfterH) || args.mismatchRedAfterH <= 0) {
+    // 非法阈值不猜：停下报参数错（配置问题，非黄非红）
+    console.error(`invalid --mismatch-red-after-h: ${args.mismatchRedAfterH}`);
+    process.exit(2);
+  }
   const reds = [];
+  const yellows = [];
 
   // ---- 1) probe.json 新鲜度 ----
   let probeAt = null;
@@ -117,6 +133,7 @@ async function main() {
   }
   let rawSha = "";
   let fastlySha = "";
+  let rawAgeH = null; // 仅在不一致且 epoch 合法时计算
   if (args.raw && args.fastly) {
     const raw = await load(args.raw);
     if (!raw.ok) {
@@ -145,18 +162,41 @@ async function main() {
       }
     }
     if (raw.ok && f.ok && rawSha !== fastlySha) {
-      reds.push(`fastly/raw sha256 不一致（重试后）: raw=${rawSha.slice(0, 12)} fastly=${fastlySha.slice(0, 12)}`);
-      ann("error", `fastly/raw sha256 不一致（重试后）: raw=${rawSha.slice(0, 12)} fastly=${fastlySha.slice(0, 12)}`);
+      // 不一致回差判定：raw tvbox.json 最后提交年龄 <= 阈值 → 黄（缓存期内预期），> 阈值 → 红；
+      // epoch 缺失/非法 → 红（无法判回差，不许默认黄）。
+      const rawPrefix = rawSha.slice(0, 12);
+      const fastlyPrefix = fastlySha.slice(0, 12);
+      const epochStr = args.rawCommitEpoch === null ? "" : String(args.rawCommitEpoch).trim();
+      const epochNum = epochStr === "" ? NaN : Number(epochStr);
+      const epochOk = Number.isFinite(epochNum) && epochNum > 0;
+      if (!epochOk) {
+        reds.push(`fastly/raw sha256 不一致（重试后）且 --raw-commit-epoch 缺失/非法（${JSON.stringify(args.rawCommitEpoch)}），无法判回差: raw=${rawPrefix} fastly=${fastlyPrefix}`);
+        ann("error", `fastly/raw sha256 不一致（重试后）且 --raw-commit-epoch 缺失/非法（${JSON.stringify(args.rawCommitEpoch)}），无法判回差: raw=${rawPrefix} fastly=${fastlyPrefix}`);
+      } else {
+        rawAgeH = (nowMs / 1000 - epochNum) / 3600;
+        if (rawAgeH <= args.mismatchRedAfterH) {
+          const msg = `fastly/raw sha256 不一致（重试后）: raw=${rawPrefix} fastly=${fastlyPrefix} raw_age_hours=${rawAgeH.toFixed(2)} <= ${args.mismatchRedAfterH}h，12h 缓存期内先黄（s-maxage=43200，purge 清不掉时属预期）`;
+          yellows.push(msg);
+          ann("warning", msg);
+        } else {
+          const msg = `fastly/raw sha256 不一致（重试后且超缓存期）: raw=${rawPrefix} fastly=${fastlyPrefix} raw_age_hours=${rawAgeH.toFixed(2)} > ${args.mismatchRedAfterH}h`;
+          reds.push(msg);
+          ann("error", msg);
+        }
+      }
     }
   }
 
   // ---- summary ----
+  const result = reds.length ? "RED" : (yellows.length ? "YELLOW" : "GREEN");
+  const rawAgeStr = rawAgeH === null ? "NA" : rawAgeH.toFixed(2);
   const summary = [
     `probe_at=${probeAt ?? "MISSING"}`,
     `age_hours=${ageH === null ? "NA" : ageH.toFixed(2)}`,
     `raw_sha=${rawSha ? rawSha.slice(0, 12) : "NA"}`,
     `fastly_sha=${fastlySha ? fastlySha.slice(0, 12) : "NA"}`,
-    `result=${reds.length ? "RED" : "GREEN"}`,
+    `raw_age_hours=${rawAgeStr}`,
+    `result=${result}`,
   ];
   const out = summary.join(" ");
   console.log(out);
@@ -165,12 +205,18 @@ async function main() {
       "### tvbox-freshness\n\n| key | value |\n|---|---|\n" +
       `| probe_at | ${probeAt ?? "MISSING"} |\n| age_hours | ${ageH === null ? "NA" : ageH.toFixed(2)} |\n` +
       `| raw_sha (前 12) | ${rawSha ? rawSha.slice(0, 12) : "NA"} |\n| fastly_sha (前 12) | ${fastlySha ? fastlySha.slice(0, 12) : "NA"} |\n` +
-      `| result | ${reds.length ? "RED" : "GREEN"} |\n\n` +
-      (reds.length ? reds.map((r) => `- ${r}`).join("\n") + "\n" : ""));
+      `| raw_age_hours | ${rawAgeStr} |\n` +
+      `| result | ${result} |\n\n` +
+      (reds.length ? reds.map((r) => `- [RED] ${r}`).join("\n") + "\n" : "") +
+      (yellows.length ? yellows.map((y) => `- [YELLOW] ${y}`).join("\n") + "\n" : ""));
   }
   if (reds.length) {
-    console.error(`FAIL: ${reds.length} issue(s)`);
+    console.error(`FAIL: ${reds.length} red issue(s)` + (yellows.length ? `, ${yellows.length} yellow` : ""));
     process.exit(1);
+  }
+  if (yellows.length) {
+    console.log(`WARN: ${yellows.length} yellow issue(s), no red → exit 0（12h 缓存期内先黄）`);
+    process.exit(0);
   }
   console.log("OK: probe fresh + fastly/raw sha256 match");
 }

@@ -5,9 +5,12 @@ name: tvbox-freshness
 #       且 tvbox-asm 的 fastly sha 校验步 continue-on-error:true，不一致不红。
 # 本 workflow 独立每 2 小时（UTC 偶数小时 :50，避开探针 01:20/07:20/13:20/19:20 的整点）跑一班 + workflow_dispatch：
 #   (1) tvbox/probe.json 顶层 at 年龄 > 26h（测速改一天一次晚高峰班） / 缺失 / 解析失败 → ::error:: 并以非 0 退出
-#   (2) fastly tvbox.json vs raw tvbox.json sha256 不一致 → 等 60s 重试一次，仍不一致 → ::error:: 并以非 0 退出；
+#   (2) fastly tvbox.json vs raw tvbox.json sha256 不一致 → 等 60s 重试一次；仍不一致时按仓内 tvbox.json 最后提交年龄判回差：
+#       fastly 分支缓存 s-maxage=43200（12h），purge 清不掉时缓存期内不一致是预期状态，
+#       年龄 <= 12.5h（12h 缓存期 + 30min 回差，--mismatch-red-after-h）→ ::warning:: 黄、exit 0；
+#       年龄 > 12.5h → ::error:: 红、exit 1；--raw-commit-epoch 缺失/非法且不一致 → 红（无法判回差，不许默认黄）；
 #       任一边拉取非 200 同样红并写明哪边
-# 逻辑在 tvbox/check-freshness.mjs（可本地自检：bash tvbox/test-freshness-selftest.sh）。
+# 逻辑在 tvbox/check-freshness.mjs（可本地自检、不联网：bash tvbox/test-freshness-selftest.sh）。
 # 不使用任何密钥（只用内置 GITHUB_TOKEN 做 checkout）。
 on:
   schedule:
@@ -26,7 +29,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          # 仓小；需 tvbox.json 的完整提交历史以取最后提交时间（--raw-commit-epoch）
+          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -36,9 +40,14 @@ jobs:
       - name: Check probe freshness + fastly/raw sha256
         run: |
           set -euo pipefail
+          # raw tvbox.json 最后提交 epoch（秒）；不一致时用于算回差：<=12.5h 黄 / >12.5h 红
+          raw_epoch=$(git log -1 --format=%ct -- tvbox.json)
+          echo "raw tvbox.json last commit epoch: ${raw_epoch}"
           node tvbox/check-freshness.mjs \
             --probe tvbox/probe.json \
             --raw tvbox.json \
             --fastly "https://fastly.jsdelivr.net/gh/victorix1991/feeds-pub@main/tvbox.json" \
             --max-age-h 26 \
-            --retry-delay 60
+            --retry-delay 60 \
+            --raw-commit-epoch "$raw_epoch" \
+            --mismatch-red-after-h 12.5
