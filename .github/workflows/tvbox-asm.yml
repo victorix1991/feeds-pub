@@ -6,7 +6,10 @@ name: tvbox-asm
 #       只作数据落仓；build/sources/workflow 变更 push 仍触发；workflow_dispatch 兜底。
 # 产物：仓根 tvbox.json、tvbox-asm/CM_BJ.m3u、tvbox-asm/CM_JS.m3u、tvbox/state.json。
 # 提交：只在产物有变化时 commit+push（无变化不提交）；build.mjs 硬校验不过退出非 0 → 本步失败、不提交、保旧版。
-# 提交后：只 purge 本轮真变了的产物（@main 一条，防 purge 限流），再回读 fastly 的 tvbox.json 与仓内文件比 sha256。
+# 提交后：一步「Purge + Verify」（node tvbox/purge-verify.mjs）——只 purge 本轮真变了的产物（@main 一条，防 purge 限流），
+#       逐文件解析 purge 响应（status/throttled）打 ::warning::；回读以 fastly 为准比仓内 tvbox.json sha256，
+#       到时限仍不一致再读 cdn/gcore/testingcf 仅作诊断对照，::warning:: 汇总哪几端旧 + 写 GITHUB_STEP_SUMMARY，
+#       exit 1 但本步 continue-on-error（构建不红，告警归 freshness 回差）。
 # 不使用自定义密钥（只用内置 GITHUB_TOKEN）。日志只打计数与哈希。
 on:
   schedule:
@@ -69,56 +72,15 @@ jobs:
           done
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
-      - name: Purge jsDelivr
-        id: purge
+      - name: Purge + Verify jsDelivr (tvbox-asm)
+        id: purge-verify
         if: steps.commit.outputs.changed == 'true'
+        continue-on-error: true  # 构建硬门槛是 build.mjs 校验；purge/回读失败只 ::warning:: 明示（含多端点对照）+ summary，告警归 freshness 回差
         env:
           CHANGED_FILES: ${{ steps.commit.outputs.files }}
         run: |
           set -euo pipefail
-          # 只 purge 本轮真变了的产物、只 @main 一条：purge 有限流
-          # （2026-12-18 实测 throttled=true、约 50 分钟重置），无差别多条 purge 会把限额烧掉。
-          # purge 只清 fastly/CF，gcore 不在范围（入口已切 fastly）。
-          for f in $CHANGED_FILES; do
-            case "$f" in
-              tvbox.json|tvbox-asm/CM_BJ.m3u|tvbox-asm/CM_JS.m3u) ;;
-              *) continue ;;
-            esac
-            p="gh/victorix1991/feeds-pub@main/$f"
-            echo "purge https://purge.jsdelivr.net/$p"
-            resp=$(curl -fsS --max-time 60 "https://purge.jsdelivr.net/$p" || echo '{}')
-            echo "$resp"
-            if echo "$resp" | grep -q '"throttled": true'; then
-              echo "::warning::purge throttled for $f; fastly cache will expire on its own"
-            fi
-          done
-
-      - name: Verify jsDelivr sha256 (tvbox.json)
-        if: steps.commit.outputs.changed == 'true'
-        continue-on-error: true  # CDN cache lag is not a build failure; build validation is the hard gate
-        run: |
-          set -euo pipefail
-          REPO="victorix1991/feeds-pub"
-          local_hash=$(sha256sum tvbox.json | awk '{print $1}')
-          cdn_hash=""
-          ok=0
-          for i in 1 2 3 4 5; do
-            rm -f /tmp/cdn-tvbox.json
-            curl -fsS --max-time 60 -H "Cache-Control: no-cache" \
-              "https://fastly.jsdelivr.net/gh/${REPO}@main/tvbox.json" -o /tmp/cdn-tvbox.json || true
-            if [ -s /tmp/cdn-tvbox.json ]; then
-              cdn_hash=$(sha256sum /tmp/cdn-tvbox.json | awk '{print $1}')
-            else
-              cdn_hash="missing"
-            fi
-            echo "try $i local=$local_hash cdn=$cdn_hash"
-            if [ "$cdn_hash" = "$local_hash" ]; then ok=1; break; fi
-            sleep 10
-          done
-          if [ "$ok" != "1" ]; then
-            echo "MISMATCH: jsDelivr tvbox.json sha256 != repo tvbox.json"
-            echo "local=$local_hash"
-            echo "cdn=$cdn_hash"
-            exit 1
-          fi
-          echo "OK: jsDelivr tvbox.json sha256 matches repo ($local_hash)"
+          # purge 有限流（2026-12-18 实测 throttled=true、约 50 分钟重置）：只 purge 本轮真变了的产物、只 @main 一条；
+          # 首轮 tvbox.json finished 且未 throttled、约 70s 仍不一致才二次 purge 一次；首轮 throttled 不重试。
+          # 回读判定只认 fastly 长期地址；cdn/gcore/testingcf 到时限仍不一致时各读一次，仅作诊断对照。
+          node tvbox/purge-verify.mjs --changed "$CHANGED_FILES" --local tvbox.json
