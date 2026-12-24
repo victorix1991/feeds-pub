@@ -21,18 +21,18 @@
    "quickSearch": 1
   },
   {
-   "key": "优质资源",
-   "name": "优质资源┃刺桐",
-   "type": 1,
-   "api": "https://api.yyzy-tv.vip/inc/api_mac10_all.php",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
    "key": "360资源",
    "name": "360资源┃刺桐",
    "type": 1,
    "api": "https://360zy.com/api.php/provide/vod/",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "优质资源",
+   "name": "优质资源┃刺桐",
+   "type": 1,
+   "api": "https://api.yyzy-tv.vip/inc/api_mac10_all.php",
    "searchable": 1,
    "quickSearch": 1
   },
@@ -45,18 +45,18 @@
    "quickSearch": 1
   },
   {
-   "key": "光速资源",
-   "name": "光速资源┃刺桐",
-   "type": 1,
-   "api": "https://api.guangsuapi.com/api.php/provide/vod/",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
    "key": "虎牙资源",
    "name": "虎牙资源┃刺桐",
    "type": 1,
    "api": "https://www.huyaapi.com/api.php/provide/vod/",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "光速资源",
+   "name": "光速资源┃刺桐",
+   "type": 1,
+   "api": "https://api.guangsuapi.com/api.php/provide/vod/",
    "searchable": 1,
    "quickSearch": 1
   },
