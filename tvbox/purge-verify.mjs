@@ -22,18 +22,21 @@
 // 可覆盖（自检用，默认真地址）:
 //   PV_PURGE_BASE      默认 https://purge.jsdelivr.net
 //   PV_FASTLY_BASE     默认 https://fastly.jsdelivr.net
-//   PV_DIAG_BASES      默认 cdn.jsdelivr.net,gcore.jsdelivr.net,testingcf.jsdelivr.net
+//   PV_DIAG_BASES      默认 https://cdn.jsdelivr.net,https://gcore.jsdelivr.net,https://testingcf.jsdelivr.net
+//                      （基址裸主机名无 scheme 时自动补 https://；已带 http:// 或 https:// 的原样用）
 //   PV_REPO            默认 victorix1991/feeds-pub（路径 gh/<repo>@main/<file>）
 //   PV_WAIT_PLAN       默认 "0,20,40,70,110,150"（秒；相对首次回读时刻的等待点）
 //   PV_TIME_SCALE      时间倍率（自检用，默认 1）：等待与“~70s”判定阈值同时按倍率缩放（如 0.005 → 70s 阈→ 0.35s）
 //   PV_TIMEOUT_MS     单次 HTTP 超时，默认 30000
+// 调试开关（不联网、只打印解析后的 URL 后 exit 0，自检用）:
+//   --print-urls      按当前环境变量打印生成的 purge/fastly/diag URL（每行一条）
 // 退出码：0 = 一致 或 已跳过回读；1 = 到时限 fastly 仍不一致；2 = 参数错。
 import fs from "node:fs";
 import crypto from "node:crypto";
 
 const DEFAULT_PURGE_BASE = "https://purge.jsdelivr.net";
 const DEFAULT_FASTLY_BASE = "https://fastly.jsdelivr.net";
-const DEFAULT_DIAG_BASES = ["cdn.jsdelivr.net", "gcore.jsdelivr.net", "testingcf.jsdelivr.net"];
+const DEFAULT_DIAG_BASES = ["https://cdn.jsdelivr.net", "https://gcore.jsdelivr.net", "https://testingcf.jsdelivr.net"];
 const DEFAULT_REPO = "victorix1991/feeds-pub";
 const DEFAULT_WAIT_PLAN = [0, 20, 40, 70, 110, 150]; // 约 150s，间隔递增
 const DEFAULT_TIMEOUT_MS = 30000;
@@ -42,12 +45,13 @@ const PURGE_FILES = new Set(["tvbox.json", "tvbox-asm/CM_BJ.m3u", "tvbox-asm/CM_
 const LOCAL_TVBOX = "tvbox.json";
 
 function parseArgs(argv) {
-  const a = { changed: "", local: "tvbox.json" };
+  const a = { changed: "", local: "tvbox.json", printUrls: false };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
     const v = argv[i + 1];
     if (k === "--changed") { a.changed = v === undefined ? "" : String(v); i++; }
     else if (k === "--local") { a.local = v === undefined ? "" : String(v); i++; }
+    else if (k === "--print-urls") { a.printUrls = true; }
     else { console.error(`unknown arg: ${k}`); process.exit(2); }
   }
   return a;
@@ -71,6 +75,20 @@ const short = (h) => (h ? String(h).slice(0, 12) : "-");
 const sleepMs = (ms) => new Promise((r) => setTimeout(r, ms));
 const ann = (level, msg) => console.log(`::${level}::${msg}`);
 const stripSlash = (s) => String(s).replace(/\/+$/, "");
+// 基址归一化：已带 http:// 或 https:// 的原样用（去尾部斜杠）；裸主机名（无 scheme）自动补 https://。
+const normalizeBase = (s) => {
+  const t = String(s).trim();
+  return /^https?:\/\//i.test(t) ? stripSlash(t) : `https://${stripSlash(t)}`;
+};
+// 按配置拼出各端点 URL（purge/fastly 各一条、diag 每条基址一条）；主流程与 --print-urls 共用同一拼法。
+function buildUrls(purgeBase, fastlyBase, diagBases, repo) {
+  const fileUrl = (base, file) => `${normalizeBase(base)}/gh/${repo}@main/${file}`;
+  return {
+    purge: (file) => fileUrl(purgeBase, file),
+    readback: (file) => fileUrl(fastlyBase, file),
+    diag: diagBases.map((b) => ({ base: normalizeBase(b), url: fileUrl(b, LOCAL_TVBOX) })),
+  };
+}
 
 async function httpGet(url, timeoutMs) {
   const ctl = new AbortController();
@@ -93,8 +111,7 @@ async function httpGet(url, timeoutMs) {
 
 // 一次 purge GET：解析 JSON，log 并返回结构化结果（永不抛）。
 async function purgeOne(base, repo, file, timeoutMs, label) {
-  const p = `gh/${repo}@main/${file}`;
-  const url = `${stripSlash(base)}/${p}`;
+  const url = `${normalizeBase(base)}/gh/${repo}@main/${file}`;
   const r = await httpGet(url, timeoutMs);
   const out = { file, url, httpStatus: r.status, ok: false, status: null, throttled: null, id: null, timestamp: null, err: null, raw: null };
   let json = null;
@@ -136,7 +153,7 @@ async function purgeOne(base, repo, file, timeoutMs, label) {
 
 // 一次回读：GET base 下的 tvbox.json，与本地 sha256 比。永不抛。
 async function readTvbox(base, repo, localHash, timeoutMs) {
-  const url = `${stripSlash(base)}/gh/${repo}@main/${LOCAL_TVBOX}`;
+  const url = `${normalizeBase(base)}/gh/${repo}@main/${LOCAL_TVBOX}`;
   const r = await httpGet(url, timeoutMs);
   const res = { base, url, httpStatus: r.status, ok: false, sha: null, match: false, age: r.headers.age ?? null, xCache: r.headers["x-cache"] ?? null, xServedBy: r.headers["x-served-by"] ?? null, err: null };
   if (!r.ok) { res.err = r.err || "fetch failed"; return res; }
@@ -163,14 +180,23 @@ function appendSummary(lines) {
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  const purgeBase = env("PV_PURGE_BASE", DEFAULT_PURGE_BASE);
-  const fastlyBase = env("PV_FASTLY_BASE", DEFAULT_FASTLY_BASE);
-  const diagBases = env("PV_DIAG_BASES", DEFAULT_DIAG_BASES.join(",")).split(",").map((s) => s.trim()).filter(Boolean);
+  const purgeBase = normalizeBase(env("PV_PURGE_BASE", DEFAULT_PURGE_BASE));
+  const fastlyBase = normalizeBase(env("PV_FASTLY_BASE", DEFAULT_FASTLY_BASE));
+  const diagBases = env("PV_DIAG_BASES", DEFAULT_DIAG_BASES.join(",")).split(",").map((s) => s.trim()).filter(Boolean).map(normalizeBase);
   const repo = env("PV_REPO", DEFAULT_REPO);
   const plan = parsePlan(env("PV_WAIT_PLAN", DEFAULT_WAIT_PLAN.join(",")));
   const timeoutMs = Number(env("PV_TIMEOUT_MS", String(DEFAULT_TIMEOUT_MS))) || DEFAULT_TIMEOUT_MS;
   const timeScale = Number(env("PV_TIME_SCALE", "1"));
   const retryAtS = RETRY_PURGE_AT_S * (Number.isFinite(timeScale) && timeScale > 0 ? timeScale : 1);
+
+  if (args.printUrls) {
+    // 只打印按当前环境变量构造出的 URL（不联网），自检用来断言默认/覆盖基址都拼出合法 URL。
+    const urls = buildUrls(purgeBase, fastlyBase, diagBases, repo);
+    console.log(`url purge ${urls.purge(LOCAL_TVBOX)}`);
+    console.log(`url fastly ${urls.readback(LOCAL_TVBOX)}`);
+    for (const d of urls.diag) console.log(`url diag ${d.url}`);
+    process.exit(0);
+  }
 
   const changed = String(args.changed || "").split(/\s+/).filter(Boolean);
   const targets = changed.filter((f) => PURGE_FILES.has(f));
