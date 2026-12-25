@@ -7,10 +7,10 @@ https://www.youtube.com/watch?v=fMbq8IaIDxk
 https://www.youtube.com/watch?v=0i7n3r01L2U
 #EXTINF:-1 tvg-name="CGTN Europe" tvg-logo="https://i.ytimg.com/vi/2ySVxDtsRHA/hqdefault.jpg" group-title="央视",CGTN Europe
 https://www.youtube.com/watch?v=2ySVxDtsRHA
-#EXTINF:-1 tvg-name="CCTV电视剧 1" tvg-logo="https://i.ytimg.com/vi/6zD5FGr3KTM/hqdefault.jpg" group-title="马拉松",CCTV电视剧 1
-https://www.youtube.com/watch?v=6zD5FGr3KTM
-#EXTINF:-1 tvg-name="CCTV电视剧 2" tvg-logo="https://i.ytimg.com/vi/xKUou8u6Fgs/hqdefault.jpg" group-title="马拉松",CCTV电视剧 2
+#EXTINF:-1 tvg-name="CCTV电视剧 1" tvg-logo="https://i.ytimg.com/vi/xKUou8u6Fgs/hqdefault.jpg" group-title="马拉松",CCTV电视剧 1
 https://www.youtube.com/watch?v=xKUou8u6Fgs
+#EXTINF:-1 tvg-name="CCTV电视剧 2" tvg-logo="https://i.ytimg.com/vi/6zD5FGr3KTM/hqdefault.jpg" group-title="马拉松",CCTV电视剧 2
+https://www.youtube.com/watch?v=6zD5FGr3KTM
 #EXTINF:-1 tvg-name="CCTV电视剧 3" tvg-logo="https://i.ytimg.com/vi/8NU1mQNyfyA/hqdefault.jpg" group-title="马拉松",CCTV电视剧 3
 https://www.youtube.com/watch?v=8NU1mQNyfyA
 #EXTINF:-1 tvg-name="乐视视频 1" tvg-logo="https://i.ytimg.com/vi/EYWCfX0lNiA/hqdefault.jpg" group-title="马拉松",乐视视频 1
@@ -45,8 +45,8 @@ https://www.youtube.com/watch?v=6IquAgfvYmc
 https://www.youtube.com/watch?v=vr3XyVCR4T0
 #EXTINF:-1 tvg-name="TVBS新聞" tvg-logo="https://i.ytimg.com/vi/m_dhMSvUCIc/hqdefault.jpg" group-title="台湾",TVBS新聞
 https://www.youtube.com/watch?v=m_dhMSvUCIc
-#EXTINF:-1 tvg-name="東森新聞" tvg-logo="https://i.ytimg.com/vi/E0zhe2gkXBs/hqdefault.jpg" group-title="台湾",東森新聞
-https://www.youtube.com/watch?v=E0zhe2gkXBs
+#EXTINF:-1 tvg-name="東森新聞" tvg-logo="https://i.ytimg.com/vi/V1p33hqPrUk/hqdefault.jpg" group-title="台湾",東森新聞
+https://www.youtube.com/watch?v=V1p33hqPrUk
 #EXTINF:-1 tvg-name="民視新聞" tvg-logo="https://i.ytimg.com/vi/ylYJSBUgaMA/hqdefault.jpg" group-title="台湾",民視新聞
 https://www.youtube.com/watch?v=ylYJSBUgaMA
 #EXTINF:-1 tvg-name="中視新聞" tvg-logo="https://i.ytimg.com/vi/TCnaIE_SAtM/hqdefault.jpg" group-title="台湾",中視新聞
