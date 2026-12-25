@@ -7,10 +7,10 @@ https://www.youtube.com/watch?v=fMbq8IaIDxk
 https://www.youtube.com/watch?v=0i7n3r01L2U
 #EXTINF:-1 tvg-name="CGTN Europe" tvg-logo="https://i.ytimg.com/vi/2ySVxDtsRHA/hqdefault.jpg" group-title="央视",CGTN Europe
 https://www.youtube.com/watch?v=2ySVxDtsRHA
-#EXTINF:-1 tvg-name="CCTV电视剧 1" tvg-logo="https://i.ytimg.com/vi/6zD5FGr3KTM/hqdefault.jpg" group-title="马拉松",CCTV电视剧 1
-https://www.youtube.com/watch?v=6zD5FGr3KTM
-#EXTINF:-1 tvg-name="CCTV电视剧 2" tvg-logo="https://i.ytimg.com/vi/xKUou8u6Fgs/hqdefault.jpg" group-title="马拉松",CCTV电视剧 2
+#EXTINF:-1 tvg-name="CCTV电视剧 1" tvg-logo="https://i.ytimg.com/vi/xKUou8u6Fgs/hqdefault.jpg" group-title="马拉松",CCTV电视剧 1
 https://www.youtube.com/watch?v=xKUou8u6Fgs
+#EXTINF:-1 tvg-name="CCTV电视剧 2" tvg-logo="https://i.ytimg.com/vi/6zD5FGr3KTM/hqdefault.jpg" group-title="马拉松",CCTV电视剧 2
+https://www.youtube.com/watch?v=6zD5FGr3KTM
 #EXTINF:-1 tvg-name="CCTV电视剧 3" tvg-logo="https://i.ytimg.com/vi/8NU1mQNyfyA/hqdefault.jpg" group-title="马拉松",CCTV电视剧 3
 https://www.youtube.com/watch?v=8NU1mQNyfyA
 #EXTINF:-1 tvg-name="乐视视频 1" tvg-logo="https://i.ytimg.com/vi/EYWCfX0lNiA/hqdefault.jpg" group-title="马拉松",乐视视频 1
@@ -21,17 +21,15 @@ https://www.youtube.com/watch?v=MInEZiFehrU
 https://www.youtube.com/watch?v=uuxP8pEyKDw
 #EXTINF:-1 tvg-name="GC影视" tvg-logo="https://i.ytimg.com/vi/xqA16bdTjmU/hqdefault.jpg" group-title="马拉松",GC影视
 https://www.youtube.com/watch?v=xqA16bdTjmU
-#EXTINF:-1 tvg-name="中視經典戲劇 1" tvg-logo="https://i.ytimg.com/vi/FN_CQ2A5rPo/hqdefault.jpg" group-title="马拉松",中視經典戲劇 1
-https://www.youtube.com/watch?v=FN_CQ2A5rPo
-#EXTINF:-1 tvg-name="中視經典戲劇 2" tvg-logo="https://i.ytimg.com/vi/qZ1sr-gvc54/hqdefault.jpg" group-title="马拉松",中視經典戲劇 2
+#EXTINF:-1 tvg-name="中視經典戲劇 1" tvg-logo="https://i.ytimg.com/vi/qZ1sr-gvc54/hqdefault.jpg" group-title="马拉松",中視經典戲劇 1
 https://www.youtube.com/watch?v=qZ1sr-gvc54
+#EXTINF:-1 tvg-name="中視經典戲劇 2" tvg-logo="https://i.ytimg.com/vi/FN_CQ2A5rPo/hqdefault.jpg" group-title="马拉松",中視經典戲劇 2
+https://www.youtube.com/watch?v=FN_CQ2A5rPo
 #EXTINF:-1 tvg-name="八大劇樂部" tvg-logo="https://i.ytimg.com/vi/OyVa5xhqOAc/hqdefault.jpg" group-title="马拉松",八大劇樂部
 https://www.youtube.com/watch?v=OyVa5xhqOAc
 #EXTINF:-1 tvg-name="Vidol TV" tvg-logo="https://i.ytimg.com/vi/Z0Nz1cAAUIY/hqdefault.jpg" group-title="马拉松",Vidol TV
 https://www.youtube.com/watch?v=Z0Nz1cAAUIY
-#EXTINF:-1 tvg-name="終極系列 1" tvg-logo="https://i.ytimg.com/vi/HKDuzWlyGts/hqdefault.jpg" group-title="马拉松",終極系列 1
-https://www.youtube.com/watch?v=HKDuzWlyGts
-#EXTINF:-1 tvg-name="終極系列 2" tvg-logo="https://i.ytimg.com/vi/_XrgiTb4B40/hqdefault.jpg" group-title="马拉松",終極系列 2
+#EXTINF:-1 tvg-name="終極系列" tvg-logo="https://i.ytimg.com/vi/_XrgiTb4B40/hqdefault.jpg" group-title="马拉松",終極系列
 https://www.youtube.com/watch?v=_XrgiTb4B40
 #EXTINF:-1 tvg-name="華視綜藝" tvg-logo="https://i.ytimg.com/vi/hZG9_ju6Erc/hqdefault.jpg" group-title="马拉松",華視綜藝
 https://www.youtube.com/watch?v=hZG9_ju6Erc
