@@ -1,11 +1,11 @@
 {
- "at": "2026-12-25T17:22:08.000Z",
+ "at": "2026-12-25T23:22:03.000Z",
  "deep": {
-  "at": "2026-12-25T17:22:08.000Z",
+  "at": "2026-12-25T23:22:03.000Z",
   "cms": {
    "https://api.ukuapi88.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 1375,
+    "ms": 773,
     "play": {
      "p": 0,
      "why": "http403"
@@ -13,21 +13,21 @@
    },
    "https://360zy.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 2359,
+    "ms": 13808,
     "play": {
      "p": 1,
-     "ttfb": 4651,
-     "kbps": 799,
+     "ttfb": 1527,
+     "kbps": 4282,
      "h": 720,
      "res": "720x1280",
-     "bw": 629,
+     "bw": 787,
      "variants": 1,
      "vmaxh": 720
     }
    },
    "https://api.yyzy-tv.vip/inc/api_mac10_all.php": {
     "r": "ok",
-    "ms": 1619,
+    "ms": 1262,
     "play": {
      "p": 0,
      "why": "http403"
@@ -38,7 +38,7 @@
    },
    "https://www.huyaapi.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 1382,
+    "ms": 915,
     "play": {
      "p": 0,
      "why": "RemoteDisconnected"
@@ -49,7 +49,7 @@
    },
    "https://hhzyapi.com/api.php/provide/vod": {
     "r": "ok",
-    "ms": 1474,
+    "ms": 1060,
     "play": {
      "p": 0,
      "why": "RemoteDisconnected"
@@ -66,7 +66,7 @@
    },
    "https://mpimg.cn/down.php/f729b5a1d215a4cbaa147d67f85a410e.py": {
     "r": "ok",
-    "ms": 2060,
+    "ms": 1287,
     "play": {
      "p": 0,
      "why": "no-m3u8"
@@ -86,7 +86,7 @@
    },
    "https://tvbox-web.sine2058.workers.dev/yt": {
     "r": "ok",
-    "ms": 1727,
+    "ms": 1785,
     "play": {
      "p": 0,
      "why": "no-m3u8"
@@ -113,7 +113,7 @@
   },
   "lives": {
    "zbds": {
-    "channels": 316,
+    "channels": 309,
     "sampled": 3,
     "ok": 3
    },
@@ -139,7 +139,7 @@
    }
   },
   "parses": {
-   "https://h5.freejson.xyz/player/?url=": "alive",
+   "https://h5.freejson.xyz/player/?url=": "unknown",
    "http://1.94.221.189:88/algorithm.php?url=": "unknown",
    "https://jx.xymp4.cc/?url=": "alive",
    "https://jx.xmflv.com/?url=": "alive",
@@ -157,7 +157,7 @@
    "http://lanlan.ckflv.cn/?url=": "alive"
   },
   "late": false,
-  "kb": 1147,
+  "kb": 1122,
   "from": "n1"
  }
 }
