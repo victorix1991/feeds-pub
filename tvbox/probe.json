@@ -1,15 +1,15 @@
 {
- "at": "2026-12-26T17:21:43.000Z",
+ "at": "2026-12-26T23:22:02.000Z",
  "deep": {
-  "at": "2026-12-26T17:21:43.000Z",
+  "at": "2026-12-26T23:22:02.000Z",
   "cms": {
    "https://360zy.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 3789,
+    "ms": 2956,
     "play": {
      "p": 1,
-     "ttfb": 1086,
-     "kbps": 10625,
+     "ttfb": 3679,
+     "kbps": 1066,
      "h": 720,
      "res": "720x1280",
      "bw": 629,
@@ -19,7 +19,7 @@
    },
    "https://api.ukuapi88.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 1584,
+    "ms": 811,
     "play": {
      "p": 0,
      "why": "http403"
@@ -27,7 +27,7 @@
    },
    "https://api.yyzy-tv.vip/inc/api_mac10_all.php": {
     "r": "ok",
-    "ms": 1573,
+    "ms": 799,
     "play": {
      "p": 0,
      "why": "http403"
@@ -37,11 +37,16 @@
     "r": "unknown"
    },
    "https://api.guangsuapi.com/api.php/provide/vod/": {
-    "r": "unknown"
+    "r": "ok",
+    "ms": 946,
+    "play": {
+     "p": 0,
+     "why": "RemoteDisconnected"
+    }
    },
    "https://www.huyaapi.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 1373,
+    "ms": 970,
     "play": {
      "p": 0,
      "why": "RemoteDisconnected"
@@ -49,7 +54,7 @@
    },
    "https://hhzyapi.com/api.php/provide/vod": {
     "r": "ok",
-    "ms": 1377,
+    "ms": 957,
     "play": {
      "p": 0,
      "why": "RemoteDisconnected"
@@ -66,7 +71,7 @@
    },
    "https://mpimg.cn/down.php/f729b5a1d215a4cbaa147d67f85a410e.py": {
     "r": "ok",
-    "ms": 2376,
+    "ms": 1249,
     "play": {
      "p": 0,
      "why": "no-m3u8"
@@ -85,12 +90,8 @@
     "r": "unknown"
    },
    "https://tvbox-web.sine2058.workers.dev/yt": {
-    "r": "ok",
-    "ms": 2159,
-    "play": {
-     "p": 0,
-     "why": "no-m3u8"
-    }
+    "r": "empty",
+    "ms": 8416
    }
   },
   "cmsNames": {
@@ -113,7 +114,7 @@
   },
   "lives": {
    "zbds": {
-    "channels": 303,
+    "channels": 304,
     "sampled": 3,
     "ok": 3
    },
@@ -157,7 +158,7 @@
    "http://lanlan.ckflv.cn/?url=": "alive"
   },
   "late": false,
-  "kb": 1142,
+  "kb": 1172,
   "from": "n1"
  }
 }
