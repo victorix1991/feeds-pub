@@ -5,8 +5,6 @@ name: douban
 # content changed; then purges jsDelivr.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "17 */3 * * *"  # fallback; core-dispatcher dispatches on the hour
 permissions:
   contents: write
 concurrency:
