@@ -3,7 +3,7 @@ name: tvbox-freshness
 # tvbox-freshness：巡检 tvbox 新鲜度 + fastly/raw 一致性（只读，不提交、不 purge）。
 # 背景：tvbox-asm 只由 tvbox/probe.json push 触发；N1 探针停推时其 workflow 不再跑，tvbox.json 静默陈旧；
 #       且 tvbox-asm 的 fastly sha 校验步 continue-on-error:true，不一致不红。
-# 本 workflow 独立每 2 小时（UTC 偶数小时 :50，避开探针 01:20/07:20/13:20/19:20 的整点）跑一班 + workflow_dispatch：
+# 2026-12-26 队列化第9项迁 CF：core-dispatcher internal 任务 tvbox-freshness 每 6 小时（UTC 01:50/07:50/13:50/19:50）巡检并上报 monitor；本 workflow 只留 workflow_dispatch 手动兜底，不再 schedule：
 #   (1) tvbox/probe.json 顶层 at 年龄 > 26h（测速改一天一次晚高峰班） / 缺失 / 解析失败 → ::error:: 并以非 0 退出
 #   (2) fastly tvbox.json vs raw tvbox.json sha256 不一致 → 等 60s 重试一次；仍不一致时按仓内 tvbox.json 最后提交年龄判回差：
 #       fastly 分支缓存 s-maxage=43200（12h），purge 清不掉时缓存期内不一致是预期状态，
@@ -13,8 +13,6 @@ name: tvbox-freshness
 # 逻辑在 tvbox/check-freshness.mjs（可本地自检、不联网：bash tvbox/test-freshness-selftest.sh）。
 # 不使用任何密钥（只用内置 GITHUB_TOKEN 做 checkout）。
 on:
-  schedule:
-    - cron: "50 */2 * * *"
   workflow_dispatch:
 permissions:
   contents: read
