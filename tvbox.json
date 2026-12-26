@@ -29,18 +29,18 @@
    "quickSearch": 1
   },
   {
-   "key": "优质资源",
-   "name": "优质资源┃刺桐",
-   "type": 1,
-   "api": "https://api.yyzy-tv.vip/inc/api_mac10_all.php",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
    "key": "猫眼资源",
    "name": "猫眼资源┃刺桐",
    "type": 1,
    "api": "https://api.maoyanapi.top/api.php/provide/vod/",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "优质资源",
+   "name": "优质资源┃刺桐",
+   "type": 1,
+   "api": "https://api.yyzy-tv.vip/inc/api_mac10_all.php",
    "searchable": 1,
    "quickSearch": 1
   },
