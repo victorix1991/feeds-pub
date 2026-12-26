@@ -1,14 +1,15 @@
 {
- "at": "2026-12-26T11:22:03.000Z",
+ "at": "2026-12-26T17:21:43.000Z",
  "deep": {
-  "at": "2026-12-26T11:22:03.000Z",
+  "at": "2026-12-26T17:21:43.000Z",
   "cms": {
    "https://360zy.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 3184,
+    "ms": 3789,
     "play": {
-     "p": 0,
-     "why": "TimeoutError",
+     "p": 1,
+     "ttfb": 1086,
+     "kbps": 10625,
      "h": 720,
      "res": "720x1280",
      "bw": 629,
@@ -18,7 +19,7 @@
    },
    "https://api.ukuapi88.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 1131,
+    "ms": 1584,
     "play": {
      "p": 0,
      "why": "http403"
@@ -26,7 +27,7 @@
    },
    "https://api.yyzy-tv.vip/inc/api_mac10_all.php": {
     "r": "ok",
-    "ms": 1633,
+    "ms": 1573,
     "play": {
      "p": 0,
      "why": "http403"
@@ -40,7 +41,7 @@
    },
    "https://www.huyaapi.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 1445,
+    "ms": 1373,
     "play": {
      "p": 0,
      "why": "RemoteDisconnected"
@@ -48,7 +49,7 @@
    },
    "https://hhzyapi.com/api.php/provide/vod": {
     "r": "ok",
-    "ms": 1654,
+    "ms": 1377,
     "play": {
      "p": 0,
      "why": "RemoteDisconnected"
@@ -65,7 +66,7 @@
    },
    "https://mpimg.cn/down.php/f729b5a1d215a4cbaa147d67f85a410e.py": {
     "r": "ok",
-    "ms": 1458,
+    "ms": 2376,
     "play": {
      "p": 0,
      "why": "no-m3u8"
@@ -84,8 +85,12 @@
     "r": "unknown"
    },
    "https://tvbox-web.sine2058.workers.dev/yt": {
-    "r": "empty",
-    "ms": 7243
+    "r": "ok",
+    "ms": 2159,
+    "play": {
+     "p": 0,
+     "why": "no-m3u8"
+    }
    }
   },
   "cmsNames": {
@@ -108,9 +113,9 @@
   },
   "lives": {
    "zbds": {
-    "channels": 293,
+    "channels": 303,
     "sampled": 3,
-    "ok": 2
+    "ok": 3
    },
    "live": {
     "channels": 178,
@@ -152,7 +157,7 @@
    "http://lanlan.ckflv.cn/?url=": "alive"
   },
   "late": false,
-  "kb": 733,
+  "kb": 1142,
   "from": "n1"
  }
 }
