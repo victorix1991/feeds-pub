@@ -9,7 +9,7 @@ concurrency:
   group: nea-news
 jobs:
   nea-news:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
