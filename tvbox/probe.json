@@ -1,15 +1,14 @@
 {
- "at": "2026-12-28T05:22:12.000Z",
+ "at": "2026-12-28T11:22:10.000Z",
  "deep": {
-  "at": "2026-12-28T05:22:12.000Z",
+  "at": "2026-12-28T11:22:10.000Z",
   "cms": {
    "https://360zy.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 9810,
+    "ms": 10659,
     "play": {
-     "p": 1,
-     "ttfb": 7172,
-     "kbps": 739,
+     "p": 0,
+     "why": "TimeoutError",
      "h": 720,
      "res": "720x1280",
      "bw": 629,
@@ -22,7 +21,7 @@
    },
    "https://api.ukuapi88.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 1167,
+    "ms": 1061,
     "play": {
      "p": 0,
      "why": "http403"
@@ -30,18 +29,23 @@
    },
    "https://api.yyzy-tv.vip/inc/api_mac10_all.php": {
     "r": "ok",
-    "ms": 1784,
+    "ms": 2280,
     "play": {
      "p": 0,
      "why": "http403"
     }
    },
    "https://api.guangsuapi.com/api.php/provide/vod/": {
-    "r": "unknown"
+    "r": "ok",
+    "ms": 1933,
+    "play": {
+     "p": 0,
+     "why": "RemoteDisconnected"
+    }
    },
    "https://www.huyaapi.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 1317,
+    "ms": 1247,
     "play": {
      "p": 0,
      "why": "RemoteDisconnected"
@@ -49,7 +53,7 @@
    },
    "https://hhzyapi.com/api.php/provide/vod": {
     "r": "ok",
-    "ms": 1184,
+    "ms": 1620,
     "play": {
      "p": 0,
      "why": "RemoteDisconnected"
@@ -66,7 +70,7 @@
    },
    "https://mpimg.cn/down.php/f729b5a1d215a4cbaa147d67f85a410e.py": {
     "r": "ok",
-    "ms": 1195,
+    "ms": 1326,
     "play": {
      "p": 0,
      "why": "no-m3u8"
@@ -86,7 +90,7 @@
    },
    "https://tvbox-web.sine2058.workers.dev/yt": {
     "r": "empty",
-    "ms": 8542
+    "ms": 6665
    }
   },
   "cmsNames": {
@@ -109,14 +113,14 @@
   },
   "lives": {
    "zbds": {
-    "channels": 308,
+    "channels": 303,
     "sampled": 3,
     "ok": 3
    },
    "live": {
     "channels": 178,
     "sampled": 3,
-    "ok": 0
+    "ok": 1
    },
    "YouTube直播": {
     "channels": 55,
@@ -135,7 +139,7 @@
    }
   },
   "parses": {
-   "https://h5.freejson.xyz/player/?url=": "alive",
+   "https://h5.freejson.xyz/player/?url=": "unknown",
    "http://1.94.221.189:88/algorithm.php?url=": "unknown",
    "https://jx.xymp4.cc/?url=": "alive",
    "https://jx.xmflv.com/?url=": "alive",
@@ -153,7 +157,7 @@
    "http://lanlan.ckflv.cn/?url=": "alive"
   },
   "late": false,
-  "kb": 1118,
+  "kb": 784,
   "from": "n1"
  }
 }
