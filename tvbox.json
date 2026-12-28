@@ -29,42 +29,10 @@
    "quickSearch": 1
   },
   {
-   "key": "U酷资源",
-   "name": "U酷资源┃刺桐",
-   "type": 1,
-   "api": "https://api.ukuapi88.com/api.php/provide/vod/",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "优质资源",
-   "name": "优质资源┃刺桐",
-   "type": 1,
-   "api": "https://api.yyzy-tv.vip/inc/api_mac10_all.php",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
    "key": "光速资源",
    "name": "光速资源┃刺桐",
    "type": 1,
    "api": "https://api.guangsuapi.com/api.php/provide/vod/",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "虎牙资源",
-   "name": "虎牙资源┃刺桐",
-   "type": 1,
-   "api": "https://www.huyaapi.com/api.php/provide/vod/",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "豪华资源",
-   "name": "豪华资源┃刺桐",
-   "type": 1,
-   "api": "https://hhzyapi.com/api.php/provide/vod",
    "searchable": 1,
    "quickSearch": 1
   },
