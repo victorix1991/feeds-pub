@@ -1,6 +1,6 @@
 {
  "v": 6,
- "round": "2026-12-28T17:22:13.000Z",
+ "round": "2026-12-29T05:21:46.000Z",
  "order": [
   "1|360zy.com/api.php/provide/vod|\"\"",
   "1|api.maoyanapi.top/api.php/provide/vod|\"\"",
@@ -30,43 +30,43 @@
  },
  "ms": {
   "3|https://mpimg.cn/down.php/f729b5a1d215a4cbaa147d67f85a410e.py|\"\"": [
-   1142,
    983,
    1756,
    2060,
    2376,
    1249,
-   1144
+   1144,
+   1824
   ],
   "1|api.maoyanapi.top/api.php/provide/vod|\"\"": [
    487
   ],
   "1|api.ukuapi88.com/api.php/provide/vod|\"\"": [
-   404,
    456,
    1049,
    1375,
    1584,
    991,
-   1039
+   1039,
+   1455
   ],
   "1|www.huyaapi.com/api.php/provide/vod|\"\"": [
-   604,
    637,
    1143,
    1382,
    1373,
    1316,
-   1294
+   1294,
+   1445
   ],
   "1|api.guangsuapi.com/api.php/provide/vod|\"\"": [
-   1602,
    658,
    1153,
    658,
    601,
    1443,
-   1691
+   1691,
+   1214
   ],
   "1|api.wujinapi.com/api.php/provide/vod|\"\"": [
    690,
@@ -78,31 +78,31 @@
    625
   ],
   "1|hhzyapi.com/api.php/provide/vod|\"\"": [
-   365,
    1204,
    1129,
    1474,
    1377,
    944,
-   900
+   900,
+   985
   ],
   "1|api.yyzy-tv.vip/inc/api_mac10_all.php|\"\"": [
-   817,
    971,
    1203,
    1619,
    1573,
    1137,
-   1877
+   1877,
+   4552
   ],
   "1|360zy.com/api.php/provide/vod|\"\"": [
-   1353,
    1225,
    2058,
    2359,
    3789,
    9148,
-   5182
+   5182,
+   6976
   ]
  },
  "play": {
@@ -116,13 +116,6 @@
    }
   ],
   "1|api.ukuapi88.com/api.php/provide/vod|\"\"": [
-   {
-    "p": 1,
-    "t": 3824,
-    "k": 1449,
-    "h": 1280,
-    "bw": 2000
-   },
    {
     "p": 1,
     "t": 1935,
@@ -164,16 +157,16 @@
     "k": null,
     "h": null,
     "bw": null
+   },
+   {
+    "p": 0,
+    "t": null,
+    "k": null,
+    "h": null,
+    "bw": null
    }
   ],
   "1|www.huyaapi.com/api.php/provide/vod|\"\"": [
-   {
-    "p": 1,
-    "t": 1605,
-    "k": 1052,
-    "h": null,
-    "bw": 2866
-   },
    {
     "p": 1,
     "t": 2612,
@@ -215,16 +208,16 @@
     "k": null,
     "h": null,
     "bw": null
+   },
+   {
+    "p": 1,
+    "t": 2709,
+    "k": 771,
+    "h": null,
+    "bw": 2866
    }
   ],
   "1|api.guangsuapi.com/api.php/provide/vod|\"\"": [
-   {
-    "p": 1,
-    "t": 1473,
-    "k": 1294,
-    "h": null,
-    "bw": null
-   },
    {
     "p": 1,
     "t": 1443,
@@ -259,6 +252,13 @@
     "k": 658,
     "h": null,
     "bw": 2866
+   },
+   {
+    "p": 0,
+    "t": null,
+    "k": null,
+    "h": null,
+    "bw": null
    },
    {
     "p": 0,
@@ -322,13 +322,6 @@
   "1|hhzyapi.com/api.php/provide/vod|\"\"": [
    {
     "p": 1,
-    "t": 1466,
-    "k": 839,
-    "h": null,
-    "bw": 2866
-   },
-   {
-    "p": 1,
     "t": 3745,
     "k": 551,
     "h": null,
@@ -368,16 +361,16 @@
     "k": null,
     "h": null,
     "bw": null
+   },
+   {
+    "p": 0,
+    "t": null,
+    "k": null,
+    "h": null,
+    "bw": null
    }
   ],
   "1|api.yyzy-tv.vip/inc/api_mac10_all.php|\"\"": [
-   {
-    "p": 1,
-    "t": 3148,
-    "k": 1388,
-    "h": 608,
-    "bw": 800
-   },
    {
     "p": 1,
     "t": 2845,
@@ -419,16 +412,16 @@
     "k": null,
     "h": null,
     "bw": null
+   },
+   {
+    "p": 0,
+    "t": null,
+    "k": null,
+    "h": null,
+    "bw": null
    }
   ],
   "1|360zy.com/api.php/provide/vod|\"\"": [
-   {
-    "p": 1,
-    "t": 1770,
-    "k": 15540,
-    "h": 720,
-    "bw": 629
-   },
    {
     "p": 1,
     "t": 6394,
@@ -470,6 +463,13 @@
     "k": 806,
     "h": 720,
     "bw": 629
+   },
+   {
+    "p": 1,
+    "t": 3989,
+    "k": 814,
+    "h": 720,
+    "bw": 629
    }
   ]
  },
@@ -486,15 +486,15 @@
    "rate": 1
   },
   "1|api.guangsuapi.com/api.php/provide/vod|\"\"": {
-   "score": 57.5,
+   "score": 54.5,
    "clarity": 57,
-   "speed": 42.1,
+   "speed": 41.5,
    "gate": 0,
    "h": null,
    "bw": 2127,
-   "pk": 1101.7,
-   "pt": 1815.3,
-   "rate": 0.9
+   "pk": 1063.2,
+   "pt": 1883.8,
+   "rate": 0.7
   },
   "1|360zy.com/api.php/provide/vod|\"\"": {
    "score": 70.3,
@@ -503,11 +503,11 @@
    "gate": 1,
    "h": 720,
    "bw": 629,
-   "pk": 4916.2,
-   "pt": 4782.8,
+   "pk": 2461.8,
+   "pt": 5152.7,
    "rate": 0.9
   }
  },
  "stale": false,
- "at": "2026-12-28T22:20:40.544Z"
+ "at": "2026-12-29T19:53:34.502Z"
 }
