@@ -27,10 +27,8 @@ https://www.youtube.com/watch?v=qZ1sr-gvc54
 https://www.youtube.com/watch?v=OyVa5xhqOAc
 #EXTINF:-1 tvg-name="Vidol TV" tvg-logo="https://i.ytimg.com/vi/Z0Nz1cAAUIY/hqdefault.jpg" group-title="马拉松",Vidol TV
 https://www.youtube.com/watch?v=Z0Nz1cAAUIY
-#EXTINF:-1 tvg-name="終極系列 1" tvg-logo="https://i.ytimg.com/vi/HKDuzWlyGts/hqdefault.jpg" group-title="马拉松",終極系列 1
+#EXTINF:-1 tvg-name="終極系列" tvg-logo="https://i.ytimg.com/vi/HKDuzWlyGts/hqdefault.jpg" group-title="马拉松",終極系列
 https://www.youtube.com/watch?v=HKDuzWlyGts
-#EXTINF:-1 tvg-name="終極系列 2" tvg-logo="https://i.ytimg.com/vi/_XrgiTb4B40/hqdefault.jpg" group-title="马拉松",終極系列 2
-https://www.youtube.com/watch?v=_XrgiTb4B40
 #EXTINF:-1 tvg-name="華視綜藝" tvg-logo="https://i.ytimg.com/vi/0ePhPlTJbGo/hqdefault.jpg" group-title="马拉松",華視綜藝
 https://www.youtube.com/watch?v=0ePhPlTJbGo
 #EXTINF:-1 tvg-name="中国达人秀 24/7" tvg-logo="https://i.ytimg.com/vi/sfoFFg4mvAg/hqdefault.jpg" group-title="大陆其他",中国达人秀 24/7
@@ -43,8 +41,8 @@ https://www.youtube.com/watch?v=Y8eZYHy8BDc
 https://www.youtube.com/watch?v=vr3XyVCR4T0
 #EXTINF:-1 tvg-name="TVBS新聞" tvg-logo="https://i.ytimg.com/vi/m_dhMSvUCIc/hqdefault.jpg" group-title="台湾",TVBS新聞
 https://www.youtube.com/watch?v=m_dhMSvUCIc
-#EXTINF:-1 tvg-name="東森新聞" tvg-logo="https://i.ytimg.com/vi/V1p33hqPrUk/hqdefault.jpg" group-title="台湾",東森新聞
-https://www.youtube.com/watch?v=V1p33hqPrUk
+#EXTINF:-1 tvg-name="東森新聞" tvg-logo="https://i.ytimg.com/vi/E0zhe2gkXBs/hqdefault.jpg" group-title="台湾",東森新聞
+https://www.youtube.com/watch?v=E0zhe2gkXBs
 #EXTINF:-1 tvg-name="民視新聞" tvg-logo="https://i.ytimg.com/vi/ylYJSBUgaMA/hqdefault.jpg" group-title="台湾",民視新聞
 https://www.youtube.com/watch?v=ylYJSBUgaMA
 #EXTINF:-1 tvg-name="中視新聞" tvg-logo="https://i.ytimg.com/vi/TCnaIE_SAtM/hqdefault.jpg" group-title="台湾",中視新聞
@@ -87,8 +85,8 @@ https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a44
 https://www.youtube.com/watch?v=vOTiJkg1voo
 #EXTINF:-1 tvg-name="CBS News 24/7（官方直连）" group-title="国际",CBS News 24/7（官方直连）
 https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8
-#EXTINF:-1 tvg-name="NBC News NOW" tvg-logo="https://i.ytimg.com/vi/HSplYUJSUqg/hqdefault.jpg" group-title="国际",NBC News NOW
-https://www.youtube.com/watch?v=HSplYUJSUqg
+#EXTINF:-1 tvg-name="NBC News NOW" tvg-logo="https://i.ytimg.com/vi/VfsWlxA6zs0/hqdefault.jpg" group-title="国际",NBC News NOW
+https://www.youtube.com/watch?v=VfsWlxA6zs0
 #EXTINF:-1 tvg-name="LiveNOW from FOX" tvg-logo="https://i.ytimg.com/vi/C96oohpWBGw/hqdefault.jpg" group-title="国际",LiveNOW from FOX
 https://www.youtube.com/watch?v=C96oohpWBGw
 #EXTINF:-1 tvg-name="ABC News Live (US)" tvg-logo="https://i.ytimg.com/vi/KQhNZQ_Uag8/hqdefault.jpg" group-title="国际",ABC News Live (US)
