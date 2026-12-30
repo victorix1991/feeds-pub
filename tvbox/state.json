@@ -508,6 +508,7 @@
    "rate": 0.9
   }
  },
- "stale": false,
- "at": "2026-12-29T19:53:34.502Z"
+ "stale": true,
+ "staleWhy": "deep.at 超过 36h",
+ "at": "2026-12-30T19:26:38.492Z"
 }
