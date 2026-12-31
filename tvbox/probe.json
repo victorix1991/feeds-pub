@@ -1,15 +1,15 @@
 {
- "at": "2026-12-31T15:41:33.000Z",
+ "at": "2026-12-31T17:21:48.000Z",
  "deep": {
-  "at": "2026-12-31T15:41:33.000Z",
+  "at": "2026-12-31T17:21:48.000Z",
   "cms": {
    "https://360zy.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 3250,
+    "ms": 8904,
     "play": {
      "p": 1,
-     "ttfb": 1449,
-     "kbps": 4178,
+     "ttfb": 7548,
+     "kbps": 485,
      "h": 720,
      "res": "720x1280",
      "bw": 629,
@@ -34,7 +34,7 @@
    },
    "https://mpimg.cn/down.php/f729b5a1d215a4cbaa147d67f85a410e.py": {
     "r": "ok",
-    "ms": 2058,
+    "ms": 1574,
     "play": {
      "p": 0,
      "why": "no-m3u8"
@@ -53,8 +53,12 @@
     "r": "unknown"
    },
    "https://tvbox-web.sine2058.workers.dev/yt": {
-    "r": "empty",
-    "ms": 6965
+    "r": "ok",
+    "ms": 2538,
+    "play": {
+     "p": 0,
+     "why": "no-m3u8"
+    }
    }
   },
   "cmsNames": {
@@ -73,7 +77,7 @@
   },
   "lives": {
    "zbds": {
-    "channels": 286,
+    "channels": 270,
     "sampled": 3,
     "ok": 3
    },
@@ -99,7 +103,7 @@
    }
   },
   "parses": {
-   "https://h5.freejson.xyz/player/?url=": "unknown",
+   "https://h5.freejson.xyz/player/?url=": "alive",
    "http://1.94.221.189:88/algorithm.php?url=": "unknown",
    "https://jx.xymp4.cc/?url=": "alive",
    "https://jx.xmflv.com/?url=": "alive",
@@ -117,7 +121,7 @@
    "http://lanlan.ckflv.cn/?url=": "alive"
   },
   "late": false,
-  "kb": 950,
+  "kb": 953,
   "from": "n1"
  }
 }
