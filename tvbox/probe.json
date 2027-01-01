@@ -1,15 +1,15 @@
 {
- "at": "2027-01-01T17:21:53.000Z",
+ "at": "2027-01-01T23:21:32.000Z",
  "deep": {
-  "at": "2027-01-01T17:21:53.000Z",
+  "at": "2027-01-01T23:21:32.000Z",
   "cms": {
    "https://360zy.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 2919,
+    "ms": 3349,
     "play": {
      "p": 1,
-     "ttfb": 7403,
-     "kbps": 833,
+     "ttfb": 3777,
+     "kbps": 973,
      "h": 720,
      "res": "720x1280",
      "bw": 629,
@@ -19,11 +19,11 @@
    },
    "https://api.maoyanapi.top/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 1809,
+    "ms": 1210,
     "play": {
      "p": 1,
-     "ttfb": 2592,
-     "kbps": 336,
+     "ttfb": 2102,
+     "kbps": 722,
      "h": 720,
      "res": "1280x720",
      "bw": 1269,
@@ -32,7 +32,12 @@
     }
    },
    "https://api.guangsuapi.com/api.php/provide/vod/": {
-    "r": "unknown"
+    "r": "ok",
+    "ms": 771,
+    "play": {
+     "p": 0,
+     "why": "RemoteDisconnected"
+    }
    },
    "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/drpy2.min.js": {
     "r": "unknown"
@@ -45,7 +50,7 @@
    },
    "https://mpimg.cn/down.php/f729b5a1d215a4cbaa147d67f85a410e.py": {
     "r": "ok",
-    "ms": 2201,
+    "ms": 1121,
     "play": {
      "p": 0,
      "why": "no-m3u8"
@@ -65,7 +70,7 @@
    },
    "https://tvbox-web.sine2058.workers.dev/yt": {
     "r": "ok",
-    "ms": 1873,
+    "ms": 2124,
     "play": {
      "p": 0,
      "why": "no-m3u8"
@@ -88,7 +93,7 @@
   },
   "lives": {
    "zbds": {
-    "channels": 304,
+    "channels": 309,
     "sampled": 3,
     "ok": 3
    },
@@ -132,7 +137,7 @@
    "http://lanlan.ckflv.cn/?url=": "alive"
   },
   "late": false,
-  "kb": 1085,
+  "kb": 1128,
   "from": "n1"
  }
 }
