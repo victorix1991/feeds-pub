@@ -1,6 +1,6 @@
 {
  "v": 6,
- "round": "2026-12-31T17:21:48.000Z",
+ "round": "2027-01-01T17:21:53.000Z",
  "order": [
   "1|360zy.com/api.php/provide/vod|\"\"",
   "1|api.maoyanapi.top/api.php/provide/vod|\"\"",
@@ -30,16 +30,17 @@
  },
  "ms": {
   "3|https://mpimg.cn/down.php/f729b5a1d215a4cbaa147d67f85a410e.py|\"\"": [
-   1756,
    2060,
    2376,
    1249,
    1144,
    1824,
-   1574
+   1574,
+   2201
   ],
   "1|api.maoyanapi.top/api.php/provide/vod|\"\"": [
-   487
+   487,
+   1809
   ],
   "1|api.ukuapi88.com/api.php/provide/vod|\"\"": [
    456,
@@ -96,13 +97,13 @@
    4552
   ],
   "1|360zy.com/api.php/provide/vod|\"\"": [
-   2058,
    2359,
    3789,
    9148,
    5182,
    6976,
-   8904
+   8904,
+   2919
   ]
  },
  "play": {
@@ -113,6 +114,13 @@
     "k": 1800,
     "h": null,
     "bw": null
+   },
+   {
+    "p": 1,
+    "t": 2592,
+    "k": 336,
+    "h": 720,
+    "bw": 1269
    }
   ],
   "1|api.ukuapi88.com/api.php/provide/vod|\"\"": [
@@ -424,13 +432,6 @@
   "1|360zy.com/api.php/provide/vod|\"\"": [
    {
     "p": 1,
-    "t": 5140,
-    "k": 904,
-    "h": 720,
-    "bw": 629
-   },
-   {
-    "p": 1,
     "t": 4651,
     "k": 799,
     "h": 720,
@@ -470,19 +471,26 @@
     "k": 485,
     "h": 720,
     "bw": 629
+   },
+   {
+    "p": 1,
+    "t": 7403,
+    "k": 833,
+    "h": 720,
+    "bw": 629
    }
   ]
  },
  "rank": {
   "1|api.maoyanapi.top/api.php/provide/vod|\"\"": {
-   "score": 65.9,
-   "clarity": 46,
-   "speed": 72,
+   "score": 69.3,
+   "clarity": 68,
+   "speed": 53.5,
    "gate": 1,
-   "h": null,
-   "bw": null,
-   "pk": 1800,
-   "pt": 600,
+   "h": 720,
+   "bw": 1269,
+   "pk": 1068,
+   "pt": 1596,
    "rate": 1
   },
   "1|api.guangsuapi.com/api.php/provide/vod|\"\"": {
@@ -503,11 +511,11 @@
    "gate": 1,
    "h": 720,
    "bw": 629,
-   "pk": 2405.5,
-   "pt": 5345,
+   "pk": 2393.7,
+   "pt": 5722.2,
    "rate": 0.9
   }
  },
  "stale": false,
- "at": "2026-12-31T19:47:10.391Z"
+ "at": "2027-01-01T19:45:33.980Z"
 }
