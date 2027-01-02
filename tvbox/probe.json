@@ -1,15 +1,15 @@
 {
- "at": "2027-01-01T23:21:32.000Z",
+ "at": "2027-01-02T05:22:11.000Z",
  "deep": {
-  "at": "2027-01-01T23:21:32.000Z",
+  "at": "2027-01-02T05:22:11.000Z",
   "cms": {
    "https://360zy.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 3349,
+    "ms": 4623,
     "play": {
      "p": 1,
-     "ttfb": 3777,
-     "kbps": 973,
+     "ttfb": 2538,
+     "kbps": 13893,
      "h": 720,
      "res": "720x1280",
      "bw": 629,
@@ -19,11 +19,11 @@
    },
    "https://api.maoyanapi.top/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 1210,
+    "ms": 6690,
     "play": {
      "p": 1,
-     "ttfb": 2102,
-     "kbps": 722,
+     "ttfb": 6253,
+     "kbps": 220,
      "h": 720,
      "res": "1280x720",
      "bw": 1269,
@@ -33,7 +33,7 @@
    },
    "https://api.guangsuapi.com/api.php/provide/vod/": {
     "r": "ok",
-    "ms": 771,
+    "ms": 5550,
     "play": {
      "p": 0,
      "why": "RemoteDisconnected"
@@ -50,7 +50,7 @@
    },
    "https://mpimg.cn/down.php/f729b5a1d215a4cbaa147d67f85a410e.py": {
     "r": "ok",
-    "ms": 1121,
+    "ms": 3131,
     "play": {
      "p": 0,
      "why": "no-m3u8"
@@ -69,12 +69,8 @@
     "r": "unknown"
    },
    "https://tvbox-web.sine2058.workers.dev/yt": {
-    "r": "ok",
-    "ms": 2124,
-    "play": {
-     "p": 0,
-     "why": "no-m3u8"
-    }
+    "r": "empty",
+    "ms": 7726
    }
   },
   "cmsNames": {
@@ -93,7 +89,7 @@
   },
   "lives": {
    "zbds": {
-    "channels": 309,
+    "channels": 305,
     "sampled": 3,
     "ok": 3
    },
@@ -103,7 +99,7 @@
     "ok": 0
    },
    "YouTube直播": {
-    "channels": 57,
+    "channels": 56,
     "sampled": 3,
     "ok": 3
    },
@@ -137,7 +133,7 @@
    "http://lanlan.ckflv.cn/?url=": "alive"
   },
   "late": false,
-  "kb": 1128,
+  "kb": 1121,
   "from": "n1"
  }
 }
