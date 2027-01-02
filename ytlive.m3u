@@ -7,10 +7,10 @@ https://www.youtube.com/watch?v=fMbq8IaIDxk
 https://www.youtube.com/watch?v=0i7n3r01L2U
 #EXTINF:-1 tvg-name="CGTN Europe" tvg-logo="https://i.ytimg.com/vi/5k2cEH7y_1Q/hqdefault.jpg" group-title="央视",CGTN Europe
 https://www.youtube.com/watch?v=5k2cEH7y_1Q
-#EXTINF:-1 tvg-name="CCTV电视剧 1" tvg-logo="https://i.ytimg.com/vi/nYdSNtlPp80/hqdefault.jpg" group-title="马拉松",CCTV电视剧 1
-https://www.youtube.com/watch?v=nYdSNtlPp80
-#EXTINF:-1 tvg-name="CCTV电视剧 2" tvg-logo="https://i.ytimg.com/vi/Ki1bHodPF3k/hqdefault.jpg" group-title="马拉松",CCTV电视剧 2
+#EXTINF:-1 tvg-name="CCTV电视剧 1" tvg-logo="https://i.ytimg.com/vi/Ki1bHodPF3k/hqdefault.jpg" group-title="马拉松",CCTV电视剧 1
 https://www.youtube.com/watch?v=Ki1bHodPF3k
+#EXTINF:-1 tvg-name="CCTV电视剧 2" tvg-logo="https://i.ytimg.com/vi/nYdSNtlPp80/hqdefault.jpg" group-title="马拉松",CCTV电视剧 2
+https://www.youtube.com/watch?v=nYdSNtlPp80
 #EXTINF:-1 tvg-name="CCTV电视剧 3" tvg-logo="https://i.ytimg.com/vi/ltRm3zNP0EQ/hqdefault.jpg" group-title="马拉松",CCTV电视剧 3
 https://www.youtube.com/watch?v=ltRm3zNP0EQ
 #EXTINF:-1 tvg-name="乐视视频 1" tvg-logo="https://i.ytimg.com/vi/EYWCfX0lNiA/hqdefault.jpg" group-title="马拉松",乐视视频 1
@@ -25,14 +25,16 @@ https://www.youtube.com/watch?v=qZ1sr-gvc54
 https://www.youtube.com/watch?v=W9PTm1lyhNY
 #EXTINF:-1 tvg-name="八大劇樂部" tvg-logo="https://i.ytimg.com/vi/OyVa5xhqOAc/hqdefault.jpg" group-title="马拉松",八大劇樂部
 https://www.youtube.com/watch?v=OyVa5xhqOAc
-#EXTINF:-1 tvg-name="Vidol TV" tvg-logo="https://i.ytimg.com/vi/Z0Nz1cAAUIY/hqdefault.jpg" group-title="马拉松",Vidol TV
+#EXTINF:-1 tvg-name="Vidol TV 1" tvg-logo="https://i.ytimg.com/vi/LbA6ncKcUX0/hqdefault.jpg" group-title="马拉松",Vidol TV 1
+https://www.youtube.com/watch?v=LbA6ncKcUX0
+#EXTINF:-1 tvg-name="Vidol TV 2" tvg-logo="https://i.ytimg.com/vi/Z0Nz1cAAUIY/hqdefault.jpg" group-title="马拉松",Vidol TV 2
 https://www.youtube.com/watch?v=Z0Nz1cAAUIY
 #EXTINF:-1 tvg-name="終極系列 1" tvg-logo="https://i.ytimg.com/vi/HKDuzWlyGts/hqdefault.jpg" group-title="马拉松",終極系列 1
 https://www.youtube.com/watch?v=HKDuzWlyGts
 #EXTINF:-1 tvg-name="終極系列 2" tvg-logo="https://i.ytimg.com/vi/_XrgiTb4B40/hqdefault.jpg" group-title="马拉松",終極系列 2
 https://www.youtube.com/watch?v=_XrgiTb4B40
-#EXTINF:-1 tvg-name="華視綜藝" tvg-logo="https://i.ytimg.com/vi/0ePhPlTJbGo/hqdefault.jpg" group-title="马拉松",華視綜藝
-https://www.youtube.com/watch?v=0ePhPlTJbGo
+#EXTINF:-1 tvg-name="華視綜藝" tvg-logo="https://i.ytimg.com/vi/hZG9_ju6Erc/hqdefault.jpg" group-title="马拉松",華視綜藝
+https://www.youtube.com/watch?v=hZG9_ju6Erc
 #EXTINF:-1 tvg-name="中国达人秀 24/7" tvg-logo="https://i.ytimg.com/vi/sfoFFg4mvAg/hqdefault.jpg" group-title="大陆其他",中国达人秀 24/7
 https://www.youtube.com/watch?v=sfoFFg4mvAg
 #EXTINF:-1 tvg-name="鳳凰衛視 24小時直播間" tvg-logo="https://i.ytimg.com/vi/Ry--eMIjYLQ/hqdefault.jpg" group-title="香港普通话",鳳凰衛視 24小時直播間
@@ -55,8 +57,8 @@ https://www.youtube.com/watch?v=yeYC0mbSIOo
 https://www.youtube.com/watch?v=wM0g8EoUZ_E
 #EXTINF:-1 tvg-name="非凡財經新聞" tvg-logo="https://i.ytimg.com/vi/eA6Aczd3FZM/hqdefault.jpg" group-title="台湾",非凡財經新聞
 https://www.youtube.com/watch?v=eA6Aczd3FZM
-#EXTINF:-1 tvg-name="Sky News" tvg-logo="https://i.ytimg.com/vi/53SxFKpbKDE/hqdefault.jpg" group-title="国际",Sky News
-https://www.youtube.com/watch?v=53SxFKpbKDE
+#EXTINF:-1 tvg-name="Sky News" tvg-logo="https://i.ytimg.com/vi/p88oZ2-0AOk/hqdefault.jpg" group-title="国际",Sky News
+https://www.youtube.com/watch?v=p88oZ2-0AOk
 #EXTINF:-1 tvg-name="Al Jazeera English（官方直连）" group-title="国际",Al Jazeera English（官方直连）
 https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8
 #EXTINF:-1 tvg-name="Al Jazeera 阿拉伯语（官方直连）" group-title="国际",Al Jazeera 阿拉伯语（官方直连）
@@ -83,16 +85,16 @@ https://live.france24.com/hls/live/2037179-b/F24_FR_HI_HLS/master_5000.m3u8
 https://www.youtube.com/watch?v=HvZt-nh9sGg
 #EXTINF:-1 tvg-name="ABC News Australia（官方直连）" group-title="国际",ABC News Australia（官方直连）
 https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index.m3u8
-#EXTINF:-1 tvg-name="ABC News Australia" tvg-logo="https://i.ytimg.com/vi/vOTiJkg1voo/hqdefault.jpg" group-title="国际",ABC News Australia
-https://www.youtube.com/watch?v=vOTiJkg1voo
+#EXTINF:-1 tvg-name="ABC News Australia" tvg-logo="https://i.ytimg.com/vi/AkZLjXrqcJI/hqdefault.jpg" group-title="国际",ABC News Australia
+https://www.youtube.com/watch?v=AkZLjXrqcJI
 #EXTINF:-1 tvg-name="CBS News 24/7（官方直连）" group-title="国际",CBS News 24/7（官方直连）
 https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8
-#EXTINF:-1 tvg-name="NBC News NOW" tvg-logo="https://i.ytimg.com/vi/UnziRR1jGk8/hqdefault.jpg" group-title="国际",NBC News NOW
-https://www.youtube.com/watch?v=UnziRR1jGk8
+#EXTINF:-1 tvg-name="NBC News NOW" tvg-logo="https://i.ytimg.com/vi/5c2jgEqDPAc/hqdefault.jpg" group-title="国际",NBC News NOW
+https://www.youtube.com/watch?v=5c2jgEqDPAc
 #EXTINF:-1 tvg-name="LiveNOW from FOX" tvg-logo="https://i.ytimg.com/vi/C96oohpWBGw/hqdefault.jpg" group-title="国际",LiveNOW from FOX
 https://www.youtube.com/watch?v=C96oohpWBGw
-#EXTINF:-1 tvg-name="ABC News Live (US)" tvg-logo="https://i.ytimg.com/vi/5rQo_x8nbew/hqdefault.jpg" group-title="国际",ABC News Live (US)
-https://www.youtube.com/watch?v=5rQo_x8nbew
+#EXTINF:-1 tvg-name="ABC News Live (US)" tvg-logo="https://i.ytimg.com/vi/KQhNZQ_Uag8/hqdefault.jpg" group-title="国际",ABC News Live (US)
+https://www.youtube.com/watch?v=KQhNZQ_Uag8
 #EXTINF:-1 tvg-name="TRT World（官方直连）" group-title="国际",TRT World（官方直连）
 https://tv-trtworld.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-name="TRT World" tvg-logo="https://i.ytimg.com/vi/inJSphFFhaw/hqdefault.jpg" group-title="国际",TRT World
